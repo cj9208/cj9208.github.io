@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-21T12:13:49+08:00",
+ "generated_at": "2026-11-23T21:19:01+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "a8a00430febdb2bf893ed2c95265be4e7d5b766e",
+ "source_fingerprint": "4bbc88bc8a613dfa85e4634694e513a437931023",
  "count": 239,
  "articles": [
   {
@@ -445,7 +445,7 @@
     "Intent Language"
    ],
    "date": "2026-07-08T11:27:59+08:00",
-   "lastmod": "2026-08-23T21:39:10+08:00",
+   "lastmod": "2026-11-23T21:15:53+08:00",
    "excerpt": "在之前的一系列文章（见Reference）中，我探讨了 AI 时代的程序员应该怎么走，得出了两个点： 1. 往客户这边：做产品工程师，架构工程师，解决客户的需求； 2. 往硬件这边：做 Infra 工程师。 但是最近 Claude Fable 5 的表现让我更新了一个认知：即使是纯底层的优化，人类也竞争不过 AI。只要有 Spec，AI 就可以不断自我迭代。复杂度对人类是负担，但是对 AI 却不是",
    "out_links": [
     "investment/ai-bubble-financial-logic",
@@ -4806,13 +4806,13 @@
     "Platform Regulation"
    ],
    "date": "2026-11-21T11:38:42+08:00",
-   "lastmod": "2026-11-21T11:38:42+08:00",
-   "excerpt": "一条规则能不能立住，不看它写得多严，看它同时答应了几件事：该做的交易全做成、人肯说真话、没人被迫参加、也没人从外面贴钱。 这四件事是一张桌子的四条腿。《未来的影子》量过支付那根——罚款加到法定上限，说明这根杠杆已经用到头。《昂贵不等于可分离》量过信息那根——一个信号能分开人，靠的是成本对不同人贵得不一样。《绑住才可信》量过承诺那根——可信不是把话说重，是当场关掉一扇门。三根都在，桌子还是塌，因为定",
+   "lastmod": "2026-11-22T22:36:30+08:00",
+   "excerpt": "机制设计把提问方向反过来：不再给定规则算结果，而是给定结果反推规则，于是目标必须写成四条能互相矛盾的性质：事后效率、说真话、自愿参加、不贴钱。Myerson–Satterthwaite 证明四条最多立三条，而塌掉那条的损失全落在买卖双方只差一点的那档交易上——钱由最弱的一方垫付。放弃哪一条，得到的是四种不同的机制，而声明放弃的那条与实际付账的那条可以不是同一条。三场局各测一处：仅退款的成本归属、打",
    "out_links": [
-    "systems_and_governance/game_theory/discount-factor-retroactive-enforcement",
-    "systems_and_governance/game_theory/costly-signals-are-not-separating",
     "systems_and_governance/game_theory/tied-hands-credible-commitment",
     "systems_and_governance/corporate/mechanism-design-governance",
+    "systems_and_governance/game_theory/discount-factor-retroactive-enforcement",
+    "systems_and_governance/game_theory/costly-signals-are-not-separating",
     "systems_and_governance/goodharts-law-protocol-reconstruction",
     "systems_and_governance/chinese_government/retroactive-audit-malicious-compliance"
    ],
