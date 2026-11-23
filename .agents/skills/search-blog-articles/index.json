@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-23T21:19:01+08:00",
+ "generated_at": "2026-11-23T23:11:46+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "4bbc88bc8a613dfa85e4634694e513a437931023",
+ "source_fingerprint": "8772c9ffad0de4a8d269ec5ecd112e5194555349",
  "count": 239,
  "articles": [
   {
@@ -4806,8 +4806,8 @@
     "Platform Regulation"
    ],
    "date": "2026-11-21T11:38:42+08:00",
-   "lastmod": "2026-11-22T22:36:30+08:00",
-   "excerpt": "机制设计把提问方向反过来：不再给定规则算结果，而是给定结果反推规则，于是目标必须写成四条能互相矛盾的性质：事后效率、说真话、自愿参加、不贴钱。Myerson–Satterthwaite 证明四条最多立三条，而塌掉那条的损失全落在买卖双方只差一点的那档交易上——钱由最弱的一方垫付。放弃哪一条，得到的是四种不同的机制，而声明放弃的那条与实际付账的那条可以不是同一条。三场局各测一处：仅退款的成本归属、打",
+   "lastmod": "2026-11-23T23:10:58+08:00",
+   "excerpt": "机制设计把提问方向反过来：不再给定规则算结果，而是给定结果反推规则，于是目标写成四条性质——一条管东西归谁（事后效率），三条管钱怎么走（说真话、自愿参加、不贴钱）。Myerson–Satterthwaite 证明后三条一起守住时，第一条必然让，而漏掉那笔的损失全落在买卖双方只差一点的那档交易上——钱由最弱的一方垫付。反过来，换一条腿放弃，得到的是四种不同的机制，而声明放弃的那条与实际付账的那条可以",
    "out_links": [
     "systems_and_governance/game_theory/tied-hands-credible-commitment",
     "systems_and_governance/corporate/mechanism-design-governance",
