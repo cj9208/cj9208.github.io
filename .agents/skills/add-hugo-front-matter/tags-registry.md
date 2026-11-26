@@ -34,7 +34,7 @@ Finance, Investment, Value Investing, Valuation, Mean Reversion, Financial Produ
 Geopolitics, US-China, Structural Rivalry, China-Singapore, Singapore, China-Japan, Globalization, Migration Choice, Migration Strategy, Comparative Systems, Space-Time Framework, Elite Dynamics, Historical Analysis
 
 ## Healthcare / Public Policy
-Healthcare System, Healthcare Pricing, Healthcare Reform, Medical Law, Malpractice, Criminal Liability, Food Safety, Housing Policy, Urban Governance, Sports Governance, Pandemic Governance
+Healthcare System, Healthcare Pricing, Healthcare Reform, Medical Law, Malpractice, Criminal Liability, Food Safety, Housing Policy, Building Standards, Urban Governance, Sports Governance, Pandemic Governance
 
 ## Life / Personal
 Life, Annual Review, Work-Life Balance

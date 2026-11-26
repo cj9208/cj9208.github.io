@@ -1,7 +1,7 @@
 ---
 title: "Systems, Incentives, and Governance"
 date: 2026-07-15T09:00:00+08:00
-lastmod: 2026-10-24T23:17:35+08:00
+lastmod: 2026-11-26T21:58:50+08:00
 draft: false
 
 description: "A section on systems, incentives, trust, welfare, and governance across teams, firms, and public institutions."
@@ -65,6 +65,7 @@ tags:
 * [声明式与过程式：系统工程视角下“人治”与“法治”的四大差异]({{< relref "./声明式与过程式-系统工程视角下人治与法治的四大差异.md" >}})
 * [免于提防的自由：论”默认安全”与中产社会的制度成本]({{< relref "./免于提防的自由-论默认安全与中产社会的制度成本.md" >}})
 * [从预期理论到社会秩序：规则的确定性如何塑造文明与冷漠]({{< relref "./从预期理论到社会秩序-规则的确定性如何塑造文明与冷漠.md" >}})
+* [楼板厚度救不了住宅隔音：从一个小误区看中国高层的效率与治理]({{< relref "./楼板厚度救不了住宅隔音-从一个小误区看中国高层的效率与治理.md" >}})
 
 ## Organizational Systems
 * [架构的宿命：康威定律下的组织基因与系统演进]({{< relref "./架构的宿命-康威定律下的组织基因与系统演进.md" >}})

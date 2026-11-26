@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-23T23:11:46+08:00",
+ "generated_at": "2026-11-26T23:28:00+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "8772c9ffad0de4a8d269ec5ecd112e5194555349",
- "count": 239,
+ "source_fingerprint": "1d09575ef311db3e9a59b4d86d1d7f707476bfc3",
+ "count": 240,
  "articles": [
   {
    "title": "AI 时代的商业困境：从分发共赢到“答案经济”的结构性矛盾",
@@ -4694,6 +4694,32 @@
    "out_links": []
   },
   {
+   "title": "楼板厚度救不了住宅隔音：从一个小误区看中国高层的效率与治理",
+   "slug": "floor-slab-noise-and-housing-governance",
+   "url": "https://cj9208.github.io/blog/systems_and_governance/floor-slab-noise-and-housing-governance/",
+   "path": "systems_and_governance/floor-slab-noise-and-housing-governance",
+   "dir": "content/blog/systems_and_governance",
+   "section": "systems_and_governance",
+   "categories": [
+    "Systems and Governance"
+   ],
+   "tags": [
+    "Urban Governance",
+    "Housing Policy",
+    "Building Standards",
+    "Institutional Design"
+   ],
+   "date": "2026-11-26T21:58:50+08:00",
+   "lastmod": "2026-11-26T23:28:00+08:00",
+   "excerpt": "网上有一种很有市场的论调：住宅隔音差，是因为楼板太薄。商场和写字楼的楼板做到20–30cm，所以在里面跳几下都感觉像踩在石头上；商品房楼板只有8–10cm，跺跺脚楼下就像打鼓。结论顺理成章——把国标最低厚度提到20cm，邻里噪音问题就解决了。至于成本，房价已经这么高了，建筑成本占比不到两成，开发商不该省这个钱。 这段话的情绪起点是真实的：住宅隔音确实是个真问题，邻里噪音确实是高频投诉。但它给出的技",
+   "out_links": [
+    "systems_and_governance/chinese_government/affordable-housing-megacities",
+    "systems_and_governance/financial-anomalies",
+    "systems_and_governance/grand-chess-explanation-cognitive-mechanism"
+   ],
+   "shorttitle": "楼板厚度救不了住宅隔音"
+  },
+  {
    "title": "免于提防的自由：论“默认安全”与中产社会的制度成本",
    "slug": "freedom-from-vigilance",
    "url": "https://cj9208.github.io/blog/systems_and_governance/freedom-from-vigilance/",
@@ -4806,7 +4832,7 @@
     "Platform Regulation"
    ],
    "date": "2026-11-21T11:38:42+08:00",
-   "lastmod": "2026-11-23T23:10:58+08:00",
+   "lastmod": "2026-11-24T08:32:54+08:00",
    "excerpt": "机制设计把提问方向反过来：不再给定规则算结果，而是给定结果反推规则，于是目标写成四条性质——一条管东西归谁（事后效率），三条管钱怎么走（说真话、自愿参加、不贴钱）。Myerson–Satterthwaite 证明后三条一起守住时，第一条必然让，而漏掉那笔的损失全落在买卖双方只差一点的那档交易上——钱由最弱的一方垫付。反过来，换一条腿放弃，得到的是四种不同的机制，而声明放弃的那条与实际付账的那条可以",
    "out_links": [
     "systems_and_governance/game_theory/tied-hands-credible-commitment",
