@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-26T23:38:21+08:00",
+ "generated_at": "2026-11-27T09:13:33+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "555612348a0a3519e05ea8ffaa89b150ba0219ee",
- "count": 240,
+ "source_fingerprint": "ff658049fcad29ed2759da55188d09a085ccfb60",
+ "count": 241,
  "articles": [
   {
    "title": "AI 时代的商业困境：从分发共赢到“答案经济”的结构性矛盾",
@@ -5393,6 +5393,29 @@
     "systems_and_governance/chinese_government/identity-post-career-security",
     "systems_and_governance/singapore-tech-middle-class"
    ]
+  },
+  {
+   "title": "往上长，还是摊开：给定人口下的城市形态算术",
+   "slug": "urban-form-arithmetic-density",
+   "url": "https://cj9208.github.io/blog/systems_and_governance/urban-form-arithmetic-density/",
+   "path": "systems_and_governance/urban-form-arithmetic-density",
+   "dir": "content/blog/systems_and_governance",
+   "section": "systems_and_governance",
+   "categories": [
+    "Systems and Governance"
+   ],
+   "tags": [
+    "Urban Governance",
+    "Housing Policy",
+    "Institutional Design"
+   ],
+   "date": "2026-11-27T08:27:16+08:00",
+   "lastmod": "2026-11-27T09:13:27+08:00",
+   "excerpt": "“中国为什么不能像美国那样住独栋？”常见的回答是四个字：人多地少。这四个字不算错，只是不够——日本同样人多地少，大城市里仍然是大量一户建。所以决定形态的不是“人多地少”这句话本身，而是一道联立题：给定人口、给定可以建设的土地、给定一个人能忍受的通勤时间，城市只能解出有限的几种形态。 三种解都成立，账单记在不同的科目上。 美国郊区的独栋，物质底子是土地充裕、汽车普及，塑形的是三项政策：1934 年的",
+   "out_links": [
+    "systems_and_governance/chinese_government/affordable-housing-megacities"
+   ],
+   "shorttitle": "往上长，还是摊开"
   },
   {
    "title": "巨象破局：中美结构性博弈的底层逻辑与非线性出路",
