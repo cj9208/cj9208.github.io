@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-27T09:13:33+08:00",
+ "generated_at": "2026-11-27T09:43:07+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "ff658049fcad29ed2759da55188d09a085ccfb60",
+ "source_fingerprint": "84c5def8025188584d5000065426430388860ad5",
  "count": 241,
  "articles": [
   {
@@ -4694,7 +4694,7 @@
    "out_links": []
   },
   {
-   "title": "楼板厚度救不了住宅隔音：从一个小误区看中国高层的效率与治理",
+   "title": "楼板厚度救不了住宅隔音：从一个小误区看中国高层的成本与治理",
    "slug": "floor-slab-noise-and-housing-governance",
    "url": "https://cj9208.github.io/blog/systems_and_governance/floor-slab-noise-and-housing-governance/",
    "path": "systems_and_governance/floor-slab-noise-and-housing-governance",
@@ -4710,9 +4710,10 @@
     "Institutional Design"
    ],
    "date": "2026-11-26T21:58:50+08:00",
-   "lastmod": "2026-11-26T23:38:15+08:00",
+   "lastmod": "2026-11-27T09:42:11+08:00",
    "excerpt": "网上有一种很有市场的论调：住宅隔音差，是因为楼板太薄。商场和写字楼的楼板做到20–30cm，所以在里面跳几下都感觉像踩在石头上；商品房楼板只有8–10cm，跺跺脚楼下就像打鼓。结论顺理成章——把国标最低厚度提到20cm，邻里噪音问题就解决了。至于成本，房价已经这么高了，建筑成本占比不到两成，开发商不该省这个钱。 这段话的情绪起点是真实的：住宅隔音确实是个真问题，邻里噪音确实是高频投诉。但它给出的技",
    "out_links": [
+    "systems_and_governance/urban-form-arithmetic-density",
     "systems_and_governance/chinese_government/affordable-housing-megacities",
     "systems_and_governance/financial-anomalies",
     "systems_and_governance/grand-chess-explanation-cognitive-mechanism"
@@ -5410,10 +5411,11 @@
     "Institutional Design"
    ],
    "date": "2026-11-27T08:27:16+08:00",
-   "lastmod": "2026-11-27T09:13:27+08:00",
+   "lastmod": "2026-11-27T09:42:24+08:00",
    "excerpt": "“中国为什么不能像美国那样住独栋？”常见的回答是四个字：人多地少。这四个字不算错，只是不够——日本同样人多地少，大城市里仍然是大量一户建。所以决定形态的不是“人多地少”这句话本身，而是一道联立题：给定人口、给定可以建设的土地、给定一个人能忍受的通勤时间，城市只能解出有限的几种形态。 三种解都成立，账单记在不同的科目上。 美国郊区的独栋，物质底子是土地充裕、汽车普及，塑形的是三项政策：1934 年的",
    "out_links": [
-    "systems_and_governance/chinese_government/affordable-housing-megacities"
+    "systems_and_governance/chinese_government/affordable-housing-megacities",
+    "systems_and_governance/floor-slab-noise-and-housing-governance"
    ],
    "shorttitle": "往上长，还是摊开"
   },
