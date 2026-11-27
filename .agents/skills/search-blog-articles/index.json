@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-27T13:09:10+08:00",
+ "generated_at": "2026-11-27T13:12:03+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "3cd1f335d056191f608b7ed3628670ac55109ed0",
+ "source_fingerprint": "b8509262dac1349c4c30c1fab4803ce1c2268828",
  "count": 241,
  "articles": [
   {
@@ -4710,7 +4710,7 @@
     "Institutional Design"
    ],
    "date": "2026-11-26T21:58:50+08:00",
-   "lastmod": "2026-11-27T13:04:51+08:00",
+   "lastmod": "2026-11-27T13:11:55+08:00",
    "excerpt": "网上有一种很有市场的论调：住宅隔音差，是因为楼板太薄。商场和写字楼的楼板做到20–30cm，所以在里面跳几下都感觉像踩在石头上；商品房楼板只有8–10cm，跺跺脚楼下就像打鼓。结论顺理成章——把国标最低厚度提到20cm，邻里噪音问题就解决了。至于成本，房价已经这么高了，建筑成本占比不到两成，开发商不该省这个钱。 这段话的情绪起点是真实的：住宅隔音确实是个真问题，邻里噪音确实是高频投诉。但它给出的技",
    "out_links": [
     "systems_and_governance/urban-form-arithmetic-density",
