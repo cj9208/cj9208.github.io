@@ -13,14 +13,14 @@
 ## 页序
 
 1. 简历是怎么被读的
-2. 你收到的是哪一种回信
-3. 过线的几百份，剩下几份
-4. 先归类，再问哪里不一样
-5. 不一样，而且查得到（DeepSeek）
-6. 刷出来的不算，能核的才算
-7. 同一份材料，换个入口就翻面
-8. FDE：去客户现场，把它跑起来（唯一一张截图）
-9. 三条要求，背后只有一件事（三列表）
+2. 回信只有三种：拒绝、无回音、下一步
+3. 机器先筛一遍，人只读最前面一叠
+4. 归类靠字段，挑选看不一样
+5. DeepSeek 给开源贡献、个人博客和书籍加分
+6. 博客要能看出判断，开源要真的被合过
+7. 同一份简历，三个入口三种回信
+8. FDE 把 AI 能力搬进客户真实系统（唯一一张 JD 原文摘录图）
+9. 咨询看判断，工程看代码，监管看流程（三栏）
 
 不设目录页：页二就是开场，块与块的过渡由每页的出口句完成。
 
@@ -28,17 +28,17 @@
 
 ## 页一｜简历是怎么被读的
 
-**屏上**：标题「简历是怎么被读的」；名字。没有副标题，没有二维码。
+**屏上**：标题「简历是怎么被读的」；「陈杰」；「HSBC, AI Solution Lead」。没有副标题，没有二维码。
 
-**口头**：「我是 XXX，现在在 HSBC。」
+**口头**：「我是陈杰，现在在 HSBC。」
 
 **出口**：「开始之前，先看你们手上正在发生的事。」
 
 ---
 
-## 页二｜你收到的是哪一种回信
+## 页二｜回信只有三种：拒绝、无回音、下一步
 
-**屏上**：三个问题依次上屏，每题下面一行小字是口径。
+**屏上**：三个问题依次上屏；第 2、3 问下面各有一行小字标口径。
 
 1. 开始投了吗？
 2. 投了多少封？　0 ／ 1–10 ／ 10+
@@ -52,7 +52,7 @@
 
 ---
 
-## 页三｜过线的几百份，剩下几份
+## 页三｜机器先筛一遍，人只读最前面一叠
 
 **屏上**：横排三个 box、两个箭头。第一格写「所有投递」，第二、三格是空的问号；箭头下各标「机器筛」「人筛」。数量只标量级，不写精确数：几百～上千 →（空）→（空）。
 
@@ -68,7 +68,7 @@
 
 ---
 
-## 页四｜先归类，再问哪里不一样
+## 页四｜归类靠字段，挑选看不一样
 
 **屏上**：两问，逐条上屏，每条之间停 15–20 秒。
 
@@ -83,7 +83,7 @@
 
 ---
 
-## 页五｜不一样，而且查得到
+## 页五｜DeepSeek 给开源贡献、个人博客和书籍加分
 
 **屏上**：引用块，DeepSeek（幻方）社招 JD 原文两句，加粗要引的部分：
 
@@ -93,17 +93,17 @@
 
 不截屏，用文字——截图只留一张，给页八。
 
-**口头**：它挑的不是「更像标准件」的人，是跟别人不一样、而且有东西可查的人。
+**口头**：第一句说它给什么加分；第二句说为什么——它按你的兴趣和才能路由。路由的前提，是读得出你哪里不一样；光不一样还不够，还得有东西能核。
 
-**落点（屏上最后一行）**：可验证的区分度。
+**落点（屏上最后一行）**：加分项不是名头，是能查到的作品。
 
-**口头（这一页唯一的论点句）**：顶尖是排名，区分度是信息——排名只留几个位置，信息每一层都用得上。
+**出口**：「那'能查到'，到底查什么？」
 
 **页脚**：DeepSeek（幻方）社招 JD https://app.mokahr.com/social-recruitment/high-flyer/140576#/job/efc2a5d0-ac4b-431d-a86a-c23521d8dfdc
 
 ---
 
-## 页六｜刷出来的不算，能核的才算
+## 页六｜博客要能看出判断，开源要真的被合过
 
 **屏上**：两个例子，一行说明。
 
@@ -111,23 +111,25 @@
 - 开源贡献：真改过、被合过
 - 形式不止这两种；地方本身不算数，里面的东西才算数
 
-**口头（判据）**：不一样是内容，可验证是别人能自己核。为什么不按「花了多少时间」「过程写得多细」——时间和过程只在你自己的叙述里，就只能自述；别人能核的，才是真差别。
+**口头（判据）**：查两样：不一样，是内容；可验证，是别人能自己核。两样合起来，才是可验证的区分度。博客和开源，是两个最直接的样子。为什么不按「花了多少时间」「过程写得多细」——时间和过程只在你自己的叙述里，就只能自述；别人能核的，才是真差别。
 
 **口头（不是刷量）**：万星项目里一个没人读的 PR、一个只会搬运的博客，都是指标。有的公司组织过批量提交：每个补丁都正确，但维护者得逐个读、逐个拒。区分度它有，可核性它没有。
 
-**出口**：「那当下最火的 FDE，到底是什么？」
+**口头（为什么值得）**：顶尖公司筛人靠排名，你能给的是信息——排名只留几个位置，信息每一层都用得上。
+
+**出口**：「东西是真的，还得有人读到。换个入口呢？」
 
 **页脚**：《昂贵不等于可分离：信号与筛选》 https://cj9208.github.io/blog/systems_and_governance/game_theory/costly-signals-are-not-separating/
 
 ---
 
-## 页七｜同一份材料，换个入口就翻面
+## 页七｜同一份简历，三个入口三种回信
 
 **屏上**：三行对照，不加评论。
 
 | 入口 | 经过 | 回信 |
 |---|---|---|
-| 直接投（两封） | 一封石沉大海；一封几天内出结果 | 无回音；拒绝 |
+| 直接投 | 石沉大海 | 无回音 |
 | 一家大厂内推 | 拿到面试，一路走到最后一轮 | 下一步，卡在最后一轮的沟通 |
 | HSBC | 老板在 LinkedIn 写他正在想的问题，我把同类的思考发过去 | 先对上话，再走流程 |
 
@@ -139,35 +141,33 @@
 
 ---
 
-## 页八｜FDE：去客户现场，把它跑起来
+## 页八｜FDE 把 AI 能力搬进客户真实系统
 
-**屏上**：一句定义 + 唯一一张截图（JD 原文）。
+**屏上**：左侧一句定义，右侧唯一一张 JD 原文摘录图；图下注明「HSBC JD 原文摘录（非官网截图；官网已关闭，点此看全文镜像）」，文字可点击跳转 JustJoin 镜像。
 
 定义：**Forward Deployed Engineer，前线部署工程师**——去客户现场、帮客户把问题解决掉的工程师。不是从零造模型，是把已经做出来的 AI 能力，弄进客户真实的系统里跑起来；交付的是跑在生产里的系统，不是一份报告。
 
-**口头**：不念 JD 全文，只说一句：这页是它自己写的，下面这页是我从里面读出来的。补一句可核：这条 JD 今年 11 月还挂在 HSBC 官网，Kraków，链接在本页下面。
-
-**页脚**：HSBC JD https://apply.careers.hsbc.com/job/Krak%C3%B3w-AVP%2C-FC-DETECTION-AND-DE-%28Forward-Deployment-Engineer%29-MA%C5%81O-30-347/1376151757/
+**口头**：不念 JD 全文，只说一句：这页是它自己写的，下面这页是我从里面读出来的。补一句可核：这是 HSBC 在 Kraków 的 AVP FDE 岗位原文摘录；官网岗位页现已关闭，图下链接是 JustJoin 的全文镜像。
 
 **出口**：「先看它要哪三样。」
 
 ---
 
-## 页九｜三条要求，背后只有一件事
+## 页九｜咨询看判断，工程看代码，监管看流程
 
-**屏上**：一句价值 + 三列表 + 尾注。表对着讲，不念。
+**屏上**：一句价值 + 三栏卡片 + 开源书尾注。卡片只保留「现场约束 → 能力」，英文 JD 已删除；尾注可点击跳转开源书。卡片对着讲，不念。
 
 > 模型能做的事，和客户需要的事之间隔着一截——那一截只能在客户现场填。
 
-| 现场长什么样 | 能力 | JD 里长这样 |
-|---|---|---|
-| 问题在客户嘴里是模糊的；出了事要先稳住人 | 咨询 | `Translate user needs into practical technical solutions`；`Collaborate with Product Owners, investigators, subject-matter experts, Technology and control teams` |
-| 底下压着老系统，需求一直变，交付物要真跑起来 | 工程 | `support the delivery of safe, production-ready AI capabilities`；`Hands-on Python engineering experience with exposure to PyTorch ... through professional, academic or substantial personal projects` |
-| 不能出错，出事要能退 | 监管 | `monitoring, incident response, rollback, change and decommissioning` |
+| 现场长什么样 | 能力 |
+|---|---|
+| 问题在客户嘴里是模糊的；出了事要先稳住人 | 咨询 |
+| 底下压着老系统，需求一直变，交付物要真跑起来 | 工程 |
+| 不能出错，出事要能退 | 监管 |
 
-尾注：`Interest in financial crime investigations`——最不像能力的一条，恰恰证明前面三条不是模板。
+尾注：延伸阅读：《前线部署工程师：人工智能时代的客户价值交付秘籍》（范冰）。
 
-**口头（一行一句，对着表讲）**：
+**口头（一行一句，对着三栏讲）**：
 
 1. **价值**：客户买的不是模型，是模型在他自己的系统里跑起来那一下；中间那一截没人替他填，于是多出一个到现场的岗位。
 2. **咨询**：问题在客户嘴里是模糊的，得问出真需求；出了事，先把人稳住。同一件事要会用两种语言说：跟业务讲 business value，跟技术讲这里该上什么。
@@ -177,7 +177,7 @@
 
 **收束（最后一句，说完就停）**：这三条，各对应一种能被核的方式——判断在对话里被核，代码在生产里被核，流程在审计里被核。它把「可验证的区分度」写成了岗位要求。
 
-**页脚**：开源书《前线部署工程师：人工智能时代的客户价值交付秘籍》（范冰）https://github.com/xdash/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer
+**尾注（可点击）**：延伸阅读：《前线部署工程师：人工智能时代的客户价值交付秘籍》（范冰）。
 
 **口头（书，补一句就够）**：想再往下读，有一本开源的书，讲的就是这条价值交付的完整旅程。
 
@@ -223,11 +223,11 @@
 - 描述，不教导：不说"你应该／你必须"；"怎么做"只在 Q&A 被问时讲。
 - 措辞说**美化／生成／写滥**，不说"造假"。
 - 实名只留渣打与 HSBC；其余称"一家大厂"；现任老板只称角色，接触只说 LinkedIn 沟通。
-- 页一只报"我现在在 HSBC"；学历与 HSBC 细节只在 Q&A 讲。若提"科班"，说"计算机科班"。
+- 页一只报「我现在在 HSBC，AI Solution Lead」；学历与 HSBC 细节只在 Q&A 讲。若提「科班」，说「计算机科班」。
 - 不报篇数，不报"需求涨 N 倍"，不报该 JD 的薪资。
-- 书只在页九页脚与口头一句出现；口头说《前线部署工程师》，不念全名，不做推荐语。
-- 三行经历只在页七（表）与 Q&A 第 25 条讲，只报不展开。
-- 全场只有一张 JD 截图（页八）；页五用文字引用，其余零图片／截图／二维码。
+- 书只在页九尾注与口头一句出现；口头说《前线部署工程师》，不念全名，不做推荐语。
+- 三行经历只在页七（三行对照）与 Q&A 第 25 条讲，只报不展开。
+- 全场只有一张 JD 原文摘录图（页八），明确标注非官网截图；页五用文字引用，其余零图片／截图／二维码。
 - 只有一处静默：页四停 15–20 秒。
 - 页二、页三、页四都不点人；页三的填空最多问两轮，两轮没答上来自答往下走。
 
@@ -235,8 +235,8 @@
 
 - **FDE 的定位**：驻扎客户现场、填补"产品能做的事"与"客户需要的事"之间鸿沟的工程师；"工程师"是最要紧的限定——写生产环境的代码，不是报告，也不是售前。[定义来源](https://github.com/ForceInjection/AI-fundamentals/blob/main/11_ai_native_everything/fde/forward-deployed-engineer.md)、[Wikipedia](https://en.wikipedia.org/wiki/Forward_Deployed_Engineer)。
 - **DeepSeek（幻方）社招 JD（文字均摘自 JD 原文，链接 as-of 2026-11-29，页五主例）**：加分项含"有著名开源项目贡献、个人技术博客或书籍"；原文"我们会根据你的兴趣和才能，将你的简历路由到最适合的团队"；实习/全职都在这一类下，不设专业限制。[JD 页](https://app.mokahr.com/social-recruitment/high-flyer/140576#/job/efc2a5d0-ac4b-431d-a86a-c23521d8dfdc)。
-- **HSBC FDE 真实 JD（一手，as-of 2026-11-29，页八截图、页九原句）**：AVP, FC Detection and DE (Forward Deployment Engineer)，Kraków。[岗位页](https://apply.careers.hsbc.com/job/Krak%C3%B3w-AVP%2C-FC-DETECTION-AND-DE-%28Forward-Deployment-Engineer%29-MA%C5%81O-30-347/1376151757/)。可照读原句：`support the delivery of safe, production-ready AI capabilities`；`Translate user needs into practical technical solutions`；`Collaborate with Product Owners, investigators, subject-matter experts, Technology and control teams`；`monitoring, incident response, rollback, change and decommissioning`；`Hands-on Python engineering experience with exposure to PyTorch ... through professional, academic or substantial personal projects`；`Interest in financial crime investigations`。AVP 非校招口；月薪 15,775–23,000 PLN（台上不报）；链接会过期。
-- **FDE 开源书（as-of 2026-11-29，页九页脚）**：范冰（XDash）《前线部署工程师：人工智能时代的客户价值交付秘籍》，GitHub 5.7k star / 677 fork，官网 fde4.ai（大陆访问更快）；纸质版 2026 年 10 月由人民邮电出版社出版。目录即一条客户价值交付链：解决正确的问题／赢得客户／激活部署／守住续约／扩大收入／规模化复制。台上只报书名与作者，不做推荐语。
+- **HSBC FDE 真实 JD（一手，as-of 2026-11-29；官网岗位页已于 2026-11-30 关闭；全文镜像 as-of 2026-11-30）**：AVP, FC Detection and DE (Forward Deployment Engineer)，Kraków。页八使用大纲存档原句制作的摘录图，并非官网截图；图下链接指向 JustJoin 全文镜像（第三方，可能过期），官网链接仅作为原文出处保留；页九只保留咨询／工程／监管的能力归纳，不再重复英文原句。[岗位页（已关闭）](https://apply.careers.hsbc.com/job/Krak%C3%B3w-AVP%2C-FC-DETECTION-AND-DE-%28Forward-Deployment-Engineer%29-MA%C5%81O-30-347/1376151757/)、[全文镜像（JustJoin）](https://justjoin.it/job-offer/hsbc-service-delivery-avp-fc-detection-and-de-forward-deployment-engineer--krakow-python)。可照读原句：`support the delivery of safe, production-ready AI capabilities`；`Translate user needs into practical technical solutions`；`Collaborate with Product Owners, investigators, subject-matter experts, Technology and control teams`；`monitoring, incident response, rollback, change and decommissioning`；`Hands-on Python engineering experience with exposure to PyTorch ... through professional, academic or substantial personal projects`；`Interest in financial crime investigations`。AVP 非校招口；月薪 15,775–23,000 PLN（台上不报）；两条链接都会过期。
+- **FDE 开源书（as-of 2026-11-29，页九尾注）**：范冰（XDash）《前线部署工程师：人工智能时代的客户价值交付秘籍》，[GitHub](https://github.com/xdash/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer) 5.7k star / 677 fork，官网 fde4.ai（大陆访问更快）；纸质版 2026 年 10 月由人民邮电出版社出版。目录即一条客户价值交付链：解决正确的问题／赢得客户／激活部署／守住续约／扩大收入／规模化复制。台上只报书名与作者，不做推荐语。
 - **页六的"批量提交"只讲机制，不点名**：若要点名，先找到一条能一手引用的公开记录；没有就继续说机制（每个补丁都正确，但维护者得逐个读、逐个拒）。
 - **需求体量（口径不一，不上台报数）**：Lightcast/CNBC 口径，美国 FDE 广告岗位 2023 年不足 200 个、2026 年前九个月超过 7,300 个。[转述](https://www.jiangyou-ai.com/insights/daily)。
 - **"一个岗位真正被读完的只有最前面那一叠"**：机制推论，不引投递数据。被追问就说：你自己算——一个 HR 一天有多少小时，一个岗位收多少份。
@@ -244,8 +244,8 @@
 
 ## 待办
 
-- [ ] 上台前把五条页脚链接（页四、页五、页六、页八、页九）都测一遍 200；JD 失效就换一条同类的在招岗（银行优先）。
+- [ ] 上台前把页四、页五、页六、页八、页九五处来源链接点开检查；HSBC 官网岗位页已关闭，只作为原文来源；页八链接指向 JustJoin 全文镜像（第三方，可能过期），若失效则退回“官网已关闭”标注与截图。
 - [ ] 页二、页三的问法与提示背下来，包括两处答错分支和"没人投过"的替代问法。
 - [ ] 排练一遍：按九页顺序走；页四停满；页九最后一句说完直接停。
 - [ ] 逐页查：这句能不能被听众核（或第一人称所见）；有没有"你该／你应该"。
-- [ ] 定稿后写屏级逐字稿与 pptx：页八只做一张截图；页九的英文原句用等宽字体。
+- [ ] 核对现有 pptx 与本大纲一致：页八只放一张 JD 原文摘录图；页九不再放英文原句，五处来源文字均已加超链接。
