@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-27T13:12:03+08:00",
+ "generated_at": "2026-12-01T15:41:25+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "b8509262dac1349c4c30c1fab4803ce1c2268828",
- "count": 241,
+ "source_fingerprint": "601dee7fabc96fe4fbb0ded6d2b7f849e8122afc",
+ "count": 242,
  "articles": [
   {
    "title": "AI 时代的商业困境：从分发共赢到“答案经济”的结构性矛盾",
@@ -4360,6 +4360,37 @@
    "lastmod": "2026-08-08T14:27:50+08:00",
    "excerpt": "在商业竞争史上，一个常见的现象是：一家拥有顶尖人才和海量资金的企业，却在技术浪潮中逐渐被边缘化。 管理学大师克莱顿·克里斯坦森（Clayton Christensen）在《创新者的窘境》中指出：绝大多数巨头的倒下，恰恰是因为他们每一步都做出了符合当前商业逻辑的理性决策。 要理解这个概念，首先要区分两种不同的技术创新： 延续性创新： 沿着既有指标改进产品（如更快的芯片、容量更大的硬盘）。巨头对此极度",
    "out_links": []
+  },
+  {
+   "title": "当知识社区无法拥有自己的规则：从知乎的内容生态到 ACL 与公共讨论的制度边界",
+   "slug": "knowledge-community-rules-acl",
+   "url": "https://cj9208.github.io/blog/systems_and_governance/corporate/knowledge-community-rules-acl/",
+   "path": "systems_and_governance/corporate/knowledge-community-rules-acl",
+   "dir": "content/blog/systems_and_governance/corporate",
+   "section": "systems_and_governance",
+   "categories": [
+    "Systems and Governance",
+    "Organizational Systems"
+   ],
+   "tags": [
+    "Systems and Governance",
+    "Rule of Law",
+    "Trust Architecture",
+    "Institutional Design",
+    "Governance"
+   ],
+   "date": "2026-12-01T15:12:25+08:00",
+   "lastmod": "2026-12-01T15:36:24+08:00",
+   "excerpt": "知乎早期的价值，很大程度上来自它建立的知识发现机制。关注答主、收藏夹以及关注他人的收藏夹，这些功能看似简单，实际上形成了一套分布式的信息筛选网络。 关注答主意味着用户将一部分信息筛选工作委托给值得信任的人。一个优秀答主的价值不仅在于已经发布的回答，还在于他长期积累的知识、判断能力，以及未来持续发现有价值信息的能力——这正是\"意见领袖\"的实质：不是粉丝多，而是长期判断可以被信任。收藏夹则进一步扩展了",
+   "out_links": [
+    "systems_and_governance/corporate/rule-of-man-gravity-acl",
+    "systems_and_governance/declarative-imperative-governance",
+    "systems_and_governance/minimal-institutionalism-certainty",
+    "systems_and_governance/expectation-certainty-civilization",
+    "systems_and_governance/white-box-black-box-icac-disciplinary-inspection",
+    "systems_and_governance/chinese_government/cyber-era-newsspeak",
+    "systems_and_governance/chinese_government/bayberry-censorship-trust"
+   ]
   },
   {
    "title": "破局：告别宏大对抗，用“机制设计”重塑企业治理",
