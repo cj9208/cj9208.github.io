@@ -1,7 +1,7 @@
 ---
 title: "Systems, Incentives, and Governance"
 date: 2026-07-15T09:00:00+08:00
-lastmod: 2026-11-26T21:58:50+08:00
+lastmod: 2026-12-01T15:44:54+08:00
 draft: false
 
 description: "A section on systems, incentives, trust, welfare, and governance across teams, firms, and public institutions."
@@ -47,6 +47,9 @@ tags:
 ## Game Theory
 * [game_theory：博弈论模型系列——δ 与重复博弈、结构诊断、信号与筛选、多任务激励、机制设计、承诺、演化、AI 作为玩家]({{< relref "./game_theory/_index.md" >}})
 
+## Corporate / 企业组织与治理
+* [企业组织与治理：公司案例与组织病理分析]({{< relref "./corporate/_index.md" >}})
+
 ## Systems and Governance
 * [极简制度论：确定性作为社会秩序的底层协议]({{< relref "./极简制度论-确定性作为社会秩序的底层协议.md" >}})
 * [混沌中的信任重构：从拜占庭将军到企业通信架构]({{< relref "./混沌中的信任重构-从拜占庭将军到企业通信架构.md" >}})
@@ -74,9 +77,6 @@ tags:
 * [从分布式系统视角，看远程办公的解构、神话与最终收敛]({{< relref "./从分布式系统视角-看远程办公的解构-神话与最终收敛.md" >}})
 * [拒绝充当系统的缓冲垫：从"有意识伪盲"到"恶意合规"的组织博弈]({{< relref "./拒绝充当系统的缓冲垫-从有意识伪盲到恶意合规的组织博弈.md" >}})
 * [组织如何筛选"高解题、零阻力"的人：招聘端与应试教育的共构]({{< relref "./组织如何筛选高解题零阻力的人-招聘端与应试教育的共构.md" >}})
-
-## Corporate / 企业组织与治理
-* [企业组织与治理：公司案例与组织病理分析]({{< relref "./corporate/_index.md" >}})
 
 ## Labor and Welfare
 * [48小时周均工时悖论：工作时间长 $\neq$ 产出高]({{< relref "./48小时周均工时悖论-工作时间长-neq-产出高.md" >}})
