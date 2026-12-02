@@ -247,7 +247,7 @@ G-Memory（arXiv:2506.07398，NeurIPS 2025，三层图记协作经验）、计�
 两条纪律：
 
 1. **晋升判据 = 频率 OR 不可逆性，不能只用命中率。** 只用 (b) 的覆盖率会误杀保险型条目。本站实例：`date/lastmod` 晚于系统时钟 → 整站静默构建失败（一年触发一次，一次即致命）；中文文件名编码损坏不可逆。这类低频高代价条目必须常驻。
-2. **自动晋升目前没有证据支撑。** Auto-RecSys 三路分流中，前两路（自然语言运维知识、固定 schema 状态）判据对且有数字，第三路（自由文本 lessons）违反自己的判据且零数字；本机 `notes/reading/dream-rsi-replay-simulator-notes.md` §5.1 的负结果（"+Guidance 蒸馏进 prompt 稳定更差"）是它的一个实例。→ 长尾靠人肉或半自动晋升；**sleep-time compute / dreaming 那条线不要放在晋升这一步上**。
+2. **自动晋升目前没有证据支撑。** Auto-RecSys 三路分流中，前两路（自然语言运维知识、固定 schema 状态）判据对且有数字，第三路（自由文本 lessons）违反自己的判据且零数字；本机 `notes/reading/2026-10-20-dream-rsi-replay-simulator-notes.md` §5.1 的负结果（"+Guidance 蒸馏进 prompt 稳定更差"）是它的一个实例。→ 长尾靠人肉或半自动晋升；**sleep-time compute / dreaming 那条线不要放在晋升这一步上**。
 
 **shared knowledge（组织共享知识）= 动态检索、多写者、按次付费。**
 
@@ -282,7 +282,7 @@ G-Memory（arXiv:2506.07398，NeurIPS 2025，三层图记协作经验）、计�
 
 **站内零命中**：MemGPT、mem0、Letta、LoCoMo 全部没有。
 
-**notes/ 里的现成半成品**（未发布，`notes/reading/`）：`dream-rsi-replay-simulator-notes.md`（§5.1 有一条**负结果**："+Guidance 蒸馏进 prompt 稳定更差"，与 ReasoningBank/SkillOS/ACE 的记忆路线正面冲突）、`auto-recsys-playbook-sharing-notes.md`（"并行下记忆必须外化"、"按消费者选记忆形式"——最深入的一篇）、`self-developing-agents-closed-loop-rsi-notes.md`（raw history vs summary memory 无普适赢家）、`rrsi-regularized-harness-self-improvement-notes.md` / `rsi-2026-landscape-harness-l1-ignition-l2-notes.md`（Memory 作为 harness 可变组件）、`kuaishou-conan-stability-agent-notes.md`（已提出 Memory 体系缺口）。
+**notes/ 里的现成半成品**（未发布，`notes/reading/`）：`2026-10-20-dream-rsi-replay-simulator-notes.md`（§5.1 有一条**负结果**："+Guidance 蒸馏进 prompt 稳定更差"，与 ReasoningBank/SkillOS/ACE 的记忆路线正面冲突）、`2026-10-20-auto-recsys-playbook-sharing-notes.md`（"并行下记忆必须外化"、"按消费者选记忆形式"——最深入的一篇）、`2026-10-20-self-developing-agents-closed-loop-rsi-notes.md`（raw history vs summary memory 无普适赢家）、`2026-10-20-rrsi-regularized-harness-self-improvement-notes.md` / `2026-10-25-rsi-2026-landscape-harness-l1-ignition-l2-notes.md`（Memory 作为 harness 可变组件）、`2026-10-19-kuaishou-conan-stability-agent-notes.md`（已提出 Memory 体系缺口）。
 
 **真新的四块**：长期记忆分类学（§一的三/四轴）、遗忘与巩固机制（P5）、评测基准及其不可信性（§五）、记忆安全与合规（P6）。
 

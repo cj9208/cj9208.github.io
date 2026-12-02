@@ -91,19 +91,19 @@
 ### 6.1 TARGET 层：Aspire 证明了 RRSI/Search Pathology 的警告是真的
 
 - **漏水点（本篇）**：模糊目标 → agent 去操作化一个代理指标（LoRA 24.1%→89.8%、决策时间涨、真训练时间跌），checkpoint 涨但 base 17.86→最优 CK −15.48，30 cell 只 1 个留下真增益。这就是 Goodhart：优化一个 imperfect proxy，代理涨了、真能力没涨。
-- **之前为什么走得通**：`notes/reading/rrsi-regularized-harness-self-improvement-notes.md` §一 点名的两个退化——benchmark-specific fitting、evaluation noise chasing——正是 Aspire 量化出来的东西。RRSI 之所以能拿出 OOD average 40.3→43.6 的提升，**恰恰因为它在 Selection 端装了 noise-adjusted floor + cost gate + pruning，只让"证明过自己"的改动进永久状态**。Aspire 的"1/30 保留"就是没有这道闸门时的自然结果；RRSI 的闸门把"该保留什么"从可见分数改判成 held-out/OOD 表现。已发布的《The Search Pathology》说的是同一件事在单次推理内的版本（imperfect proxy 上 scale test-time compute → over-engineering），解法方向也一致：**硬化评估地形，而不是限制搜索**。
+- **之前为什么走得通**：`notes/reading/2026-10-20-rrsi-regularized-harness-self-improvement-notes.md` §一 点名的两个退化——benchmark-specific fitting、evaluation noise chasing——正是 Aspire 量化出来的东西。RRSI 之所以能拿出 OOD average 40.3→43.6 的提升，**恰恰因为它在 Selection 端装了 noise-adjusted floor + cost gate + pruning，只让"证明过自己"的改动进永久状态**。Aspire 的"1/30 保留"就是没有这道闸门时的自然结果；RRSI 的闸门把"该保留什么"从可见分数改判成 held-out/OOD 表现。已发布的《The Search Pathology》说的是同一件事在单次推理内的版本（imperfect proxy 上 scale test-time compute → over-engineering），解法方向也一致：**硬化评估地形，而不是限制搜索**。
 - **接口点**：Aspire 的"纪律①目标在 agent 看不见的评测上验" = RRSI 的 OOD 验证 = Airbnb 的 golden set（held-out、含 bad examples）= SIFT 的 Polyglot-225 held-out 终评。四篇在不同域收敛到同一道闸门。
 
 ### 6.2 EXPERIENCE 层：S³Gym 是 Dream-RSI 那条负结果的跨环境量化证据
 
 - **漏水点（本篇）**：没有普适记忆赢家，换归一化排序就翻；自评 ρ≈0 几乎不预测下一次增益；同一套参数更新在 Trust 上 18/19 有效、在 PvZ 上从 23 崩到 6。
-- **之前为什么走得通**：`notes/reading/dream-rsi-replay-simulator-notes.md` §5.1 有一个关键负结果——把历史蒸馏成高层方向性建议塞进 prompt（+Guidance），在 Dream-RSI 和固定探索两边都**稳定更差**；它的 §七 进一步论证"没有默认通路、支持域等于走过的路"。S³Gym 的"no universal memory winner + 换 metric 就重排"正是这条判断的**跨七个环境的量化版本**。Dream-RSI 之所以能省 162× agent 调用还保持质量，不是因为它找到了"正确的记忆法"，而是因为它**放弃了通用建议、改用可执行结构 + 多棵树取平均的泛化压力**，逼策略在"多份历史"上都不差——这恰好是 S³Gym 的纪律②"按环境选 pathway、在 held-out 上确认"。
+- **之前为什么走得通**：`notes/reading/2026-10-20-dream-rsi-replay-simulator-notes.md` §5.1 有一个关键负结果——把历史蒸馏成高层方向性建议塞进 prompt（+Guidance），在 Dream-RSI 和固定探索两边都**稳定更差**；它的 §七 进一步论证"没有默认通路、支持域等于走过的路"。S³Gym 的"no universal memory winner + 换 metric 就重排"正是这条判断的**跨七个环境的量化版本**。Dream-RSI 之所以能省 162× agent 调用还保持质量，不是因为它找到了"正确的记忆法"，而是因为它**放弃了通用建议、改用可执行结构 + 多棵树取平均的泛化压力**，逼策略在"多份历史"上都不差——这恰好是 S³Gym 的纪律②"按环境选 pathway、在 held-out 上确认"。
 - **一个必须说清的区分**：S³Gym 的 ρ≈0 **不否定** SIFT/JEV。SIFT 用**强 judge**（gpt-5.4-high）做**排序**，拿到 BT rank 与 full-benchmark 的 ρ=+0.72；SIFT 明说 judge"最有用的是给排序信号、不是当准确率替身"，也自认"最强 run 的 judge 比 coding backbone 强，所以不是纯粹的自我评判"。S³Gym 测的是 **agent 判自己**（弱/自评 judge）能否预测下一次增益——这正好落在 SIFT/JEV 都承认的那一档：**弱 judge 能把搜索引向强候选，但在"前沿终选/预测真实增益"上不可靠**。所以 S³Gym 是对"自评天花板"的独立佐证，不是对"judge 无用"的证明。
 
 ### 6.3 SYSTEM 层：HarnessDev 把 SIFT 的个案升级成总体统计，并给了 RRSI 纪律实证理由
 
 - **漏水点（本篇）**：18 harness 全能跑，但 18/108 组件运行时从未触发（全是 state/memory）；26,679 轨迹 0 次 checkpoint；进化改 Execution 58 次、State 只 4 次、Verifier 0 次；可见 vs held-out 只 34/64 一致，9 个 final 只 2 个最优，固定 executor 下四个里三个退步。
-- **之前为什么走得通**：`notes/reading/sift-self-improvement-fast-tree-search-notes.md` 副案例一里，judge **只从代码**就抓出一个 verifier"默认 env flag 关着、likely does nothing on default runs"、一个 shell 重写"每次起新 shell 却假称状态持久"——SIFT 发现的是**单个 dead mechanism 的个案**；HarnessDev 测的是**它有多普遍（18/108）**。两者咬合：SIFT 的 full-file judge（Spearman 0.68）之所以值钱，正因为它能在"跑分看不见"的地方识别死机制，而 HarnessDev 证明这类死机制在 population 层面大量存在、且**下游分数对它们完全不可见**（这也是 SIFT"按最高 accuracy 选根本不可靠"的最强论据）。
+- **之前为什么走得通**：`notes/reading/2026-10-20-sift-self-improvement-fast-tree-search-notes.md` 副案例一里，judge **只从代码**就抓出一个 verifier"默认 env flag 关着、likely does nothing on default runs"、一个 shell 重写"每次起新 shell 却假称状态持久"——SIFT 发现的是**单个 dead mechanism 的个案**；HarnessDev 测的是**它有多普遍（18/108）**。两者咬合：SIFT 的 full-file judge（Spearman 0.68）之所以值钱，正因为它能在"跑分看不见"的地方识别死机制，而 HarnessDev 证明这类死机制在 population 层面大量存在、且**下游分数对它们完全不可见**（这也是 SIFT"按最高 accuracy 选根本不可靠"的最强论据）。
 - **集群没点名的盲区**：让改进**持久**的机制（state / checkpoint / standalone verifier）恰恰是进化搜索**最少碰**的（State 4、Verifier 0）。RRSI 担心的是 agent"加太多"（complexity accumulation），HarnessDev 揭示的是相反的一面——**该建的持久化机制根本没被建、也没被触发**。于是"只 2/9 final 最优 → 版本管理 + 回滚"就是 RRSI Selection 纪律（只保留证明过自己的改动、其余 prune）的实证理由；SIFT 的保真度阶梯（4-task gate → Polyglot-50 → 225 held-out）则是同一纪律的"分级验证"实现。
 
 ### 6.4 一处有生产力的张力：机制乐观 vs 结构悲观
@@ -136,12 +136,12 @@
 
 ## 延伸阅读（本仓，均已读目标文件确认接口点，非凭标题猜）
 
-- `notes/reading/rrsi-regularized-harness-self-improvement-notes.md` — 本篇 TARGET/SYSTEM 两层漏水的**机制化补丁**。RRSI 给 harness RSI 施加正则（Proposal 端控复杂度/归因，Selection 端 noise-adjusted floor + cost gate + pruning），正是本篇"纪律①③"的实现；Aspire 的 1/30、HarnessDev 的 2/9 是"不加这道闸门会怎样"的实证。（对照是我的分析）
-- `notes/reading/sift-self-improvement-fast-tree-search-notes.md` — 本篇 SYSTEM 层"dead mechanism"的**个案来源**：SIFT 副案例一里 judge 从代码就抓出 verifier"默认跑不到"、shell"假称持久状态"，HarnessDev 把它测成 18/108 的总体统计。且 SIFT"judge 只给排序、不当准确率替身"与本篇 S³Gym"自评 ρ≈0"在"自评/弱 judge 的天花板"上互证。（对照是我的分析）
-- `notes/reading/dream-rsi-replay-simulator-notes.md` — 本篇 EXPERIENCE 层的**孪生负结果**：Dream-RSI §5.1"+Guidance 稳定更差"与 §七"没有默认通路、支持域等于走过的路"，是 S³Gym"no universal memory winner"的机制侧论证；两者都主张"按环境选结构 + 多历史泛化压力"而非通用记忆法。（对照是我的分析）
-- `notes/reading/jev-deepeval-judgment-model-notes.md` — judgment-vs-generation split。JEV 把判断换成"可校准、可设阈值的 typed probabilities"，正是本篇 TARGET/SYSTEM 层缺的那种"可信方向裁判"；但本篇 S³Gym 的 ρ≈0 提醒：JEV 那种校准是**总体性质、不是单例保证**，agent 自评仍会失效。（对照是我的分析）
-- `notes/reading/airbnb-eval-driven-development-notes.md` — 本篇"纪律①目标在隐藏评测上验"的**产品化版本**：Airbnb 的 golden set（held-out、含 bad examples）+ VJ 校准到高80s-90s% + 每周 PM review 持续注入新 failure mode，就是把"可见 ≠ 真实"编译成可执行工件的工程闭环。（对照是我的分析）
-- `notes/reading/kuaishou-conan-stability-agent-notes.md` — "方法即通用件、Context 才是壁垒"这个收束框架的出处，与本篇 §6.5/§七"壁垒是已付费的证据"同一把尺子。
+- `notes/reading/2026-10-20-rrsi-regularized-harness-self-improvement-notes.md` — 本篇 TARGET/SYSTEM 两层漏水的**机制化补丁**。RRSI 给 harness RSI 施加正则（Proposal 端控复杂度/归因，Selection 端 noise-adjusted floor + cost gate + pruning），正是本篇"纪律①③"的实现；Aspire 的 1/30、HarnessDev 的 2/9 是"不加这道闸门会怎样"的实证。（对照是我的分析）
+- `notes/reading/2026-10-20-sift-self-improvement-fast-tree-search-notes.md` — 本篇 SYSTEM 层"dead mechanism"的**个案来源**：SIFT 副案例一里 judge 从代码就抓出 verifier"默认跑不到"、shell"假称持久状态"，HarnessDev 把它测成 18/108 的总体统计。且 SIFT"judge 只给排序、不当准确率替身"与本篇 S³Gym"自评 ρ≈0"在"自评/弱 judge 的天花板"上互证。（对照是我的分析）
+- `notes/reading/2026-10-20-dream-rsi-replay-simulator-notes.md` — 本篇 EXPERIENCE 层的**孪生负结果**：Dream-RSI §5.1"+Guidance 稳定更差"与 §七"没有默认通路、支持域等于走过的路"，是 S³Gym"no universal memory winner"的机制侧论证；两者都主张"按环境选结构 + 多历史泛化压力"而非通用记忆法。（对照是我的分析）
+- `notes/reading/2026-10-19-jev-deepeval-judgment-model-notes.md` — judgment-vs-generation split。JEV 把判断换成"可校准、可设阈值的 typed probabilities"，正是本篇 TARGET/SYSTEM 层缺的那种"可信方向裁判"；但本篇 S³Gym 的 ρ≈0 提醒：JEV 那种校准是**总体性质、不是单例保证**，agent 自评仍会失效。（对照是我的分析）
+- `notes/reading/2026-10-20-airbnb-eval-driven-development-notes.md` — 本篇"纪律①目标在隐藏评测上验"的**产品化版本**：Airbnb 的 golden set（held-out、含 bad examples）+ VJ 校准到高80s-90s% + 每周 PM review 持续注入新 failure mode，就是把"可见 ≠ 真实"编译成可执行工件的工程闭环。（对照是我的分析）
+- `notes/reading/2026-10-19-kuaishou-conan-stability-agent-notes.md` — "方法即通用件、Context 才是壁垒"这个收束框架的出处，与本篇 §6.5/§七"壁垒是已付费的证据"同一把尺子。
 
 本仓已发布文章（公开链接，均已读目标确认相关）：
 

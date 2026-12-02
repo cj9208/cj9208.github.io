@@ -52,6 +52,7 @@ Personal blog site rendered with Hugo and deployed to GitHub Pages.
 - 在 `notes/` 下可以用子目录归类（现有的如 `interview/`、`zhimap/`、`archive/`）；新主题文件多时，优先建子目录而不是继续平铺。
 - `notes/archive/` 专门记录**讨论过但决定不写**的选题：判断依据、残差清单（哪些组件站内已写过、哪几块是真新的）与重开触发条件。格式见 `notes/archive/README.md`，产生这类结论的流程在 `search-blog-articles` 技能 §4。与 `blog-todo.md` 互补——那里放要写的，这里放决定不写的，避免同一话题几个月后被当成新想法重讨论。
 - 文件名仍遵循仓库既有习惯：英文 kebab-case，或中文标题直接使用；含中文或特殊 Unicode 的文件名必须从文件系统读取，不要手写（见下文 Key rule）。
+- `notes/reading/` 的阅读笔记文件名以**阅读日期** `YYYY-MM-DD-` 开头（与 `docs/research/` 同一理由：as-of 文档过期不会自己报错）；重命名时同步更新全仓引用与 `digest-article` 技能里的约定。
 - 当一篇 `notes/` 草稿成熟到要发布时，再迁移到 `content/` 对应栏目，并按发布规则补齐 front matter 与站内链接。
 
 ## 项目决策记录：`docs/decisions/`

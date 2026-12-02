@@ -30,13 +30,13 @@
 
 **推到底的表述（我的分析）**：这套方法本质上是 **hill-climbing with LLM as the mutation operator**——帕累托筛选把它从单目标变成多目标，测试合成器把评估判据从 LLM 自评换成可执行 unittest。但 **mutation 本身的质量还是取决于 LLM 能不能看诊断报告想出合理补丁**，这就是能力的天花板。所以论文的核心贡献不是"发明了新原理"，是**把 heuristic 优化闭环工程化，并用帕累托筛选暴露多档方案**。是工程贡献，不是理论贡献。
 
-**在本仓 RSI 集群里的定位（我的分析，非源文）**：`notes/reading/rsi-2026-landscape-harness-l1-ignition-l2-notes.md` §3.2 已把 HarnessPro 挂在"其它大厂入场"的位置，标签是"label-free Pareto"。按那篇地图的 L0–L3 尺子，HarnessPro 是**冻结权重改外壳的 L0 机制提案**，还没有一手 L2 点火证据；它的独特角度是**首次把帕累托多目标引入 RSI**——从"单点最优"到"暴露整条前沿"，是这个集群里少见的多目标视角。
+**在本仓 RSI 集群里的定位（我的分析，非源文）**：`notes/reading/2026-10-25-rsi-2026-landscape-harness-l1-ignition-l2-notes.md` §3.2 已把 HarnessPro 挂在"其它大厂入场"的位置，标签是"label-free Pareto"。按那篇地图的 L0–L3 尺子，HarnessPro 是**冻结权重改外壳的 L0 机制提案**，还没有一手 L2 点火证据；它的独特角度是**首次把帕累托多目标引入 RSI**——从"单点最优"到"暴露整条前沿"，是这个集群里少见的多目标视角。
 
 ## 二、域背景：为什么"越进化越贵"是硬问题（我的分析，非源文）
 
 源文给了痛点陈述（"以往的 RSI 方法往往通过更广泛的探索和更繁琐的验证来换取高分，Token 消耗量和延迟原地爆炸"），但没展开它为什么在物理上这么硬。这一节是我的领域推理，用来交代后面困难集从哪来。
 
-**RSI 的评估函数本身就是主要成本。** 这一点在 `notes/reading/sift-self-improvement-fast-tree-search-notes.md` §二里已经论证过：普通 MCTS/A\* 在任务状态空间里搜，评估一个节点＝读一个状态、算一个 `h(n)`，便宜；RSI 搜的是 agent harness 的设计空间——每个节点是一份会去调度 coding model 的**源码**，评估一个节点＝把改过的 agent 拿去**跑一整套基准**。于是"评估函数"从一次前向变成一次完整的 agent×benchmark 运行，成本抬了几个数量级。
+**RSI 的评估函数本身就是主要成本。** 这一点在 `notes/reading/2026-10-20-sift-self-improvement-fast-tree-search-notes.md` §二里已经论证过：普通 MCTS/A\* 在任务状态空间里搜，评估一个节点＝读一个状态、算一个 `h(n)`，便宜；RSI 搜的是 agent harness 的设计空间——每个节点是一份会去调度 coding model 的**源码**，评估一个节点＝把改过的 agent 拿去**跑一整套基准**。于是"评估函数"从一次前向变成一次完整的 agent×benchmark 运行，成本抬了几个数量级。
 
 **"越进化越贵"是这条成本的复合效应。** 以往方法（如 RHO）用"更广泛的探索 + 更繁琐的验证"换高分，本质是**在评估函数已经很贵的前提下，继续加码评估次数与评估深度**。分是高了，但 Token 消耗和延迟跟着原地爆炸。这不是工程细节问题，是搜索策略与评估成本耦合的结构性问题。
 
@@ -44,8 +44,8 @@
 
 **同一域背景下的三条平行路线（我的分析，非源文）**：
 
-- **SIFT**（`notes/reading/sift-self-improvement-fast-tree-search-notes.md`）：让 judge 便宜——成对比较 + BT 排序，把评估做成"排序信号"，让搜索与慢评估解耦。
-- **RRSI**（`notes/reading/rrsi-regularized-harness-self-improvement-notes.md`）：让进化不过拟合——Proposal 端控复杂度、Selection 端 noise-adjusted floor + cost gate + pruning。
+- **SIFT**（`notes/reading/2026-10-20-sift-self-improvement-fast-tree-search-notes.md`）：让 judge 便宜——成对比较 + BT 排序，把评估做成"排序信号"，让搜索与慢评估解耦。
+- **RRSI**（`notes/reading/2026-10-20-rrsi-regularized-harness-self-improvement-notes.md`）：让进化不过拟合——Proposal 端控复杂度、Selection 端 noise-adjusted floor + cost gate + pruning。
 - **HarnessPro**：让筛选多目标化 + 让判据可执行——帕累托前沿 + 测试合成器。
 
 三条都在处理"评估层"的问题，但方向正交：SIFT 走"便宜排序"，RRSI 走"正则化筛选"，HarnessPro 走"多目标前沿 + 可执行判据"。
@@ -74,7 +74,7 @@
 | 没有官方测试用例和标准答案（Label-free） | 测试合成器根据任务描述直接编写 **10 个固定可执行 unittest** | 取代 LLM 裁判——LLM 裁判"盲目乐观"，经常把有缺陷的代码判为成功，对失败案例的召回率只有 **41.7%**；合成器达到 **83.3%**（+41.7 pp） |
 | 单次 rollout 偶然性大 | 每候选 Harness 在训练集上独立跑 **3 次 rollouts**，诊断师同时调取 3 次完整轨迹 | 稳定性 + 能对比不同 rollout 找共性浪费（如那个 251 万 token 的邮件服务器案例） |
 
-**A 层原则一句话（我的分析）**：判据形态从"LLM 自评"换成"可执行 unittest"，是评估机制的替换——可执行判据比 LLM 自评更可靠这条原则跨域成立，与 `notes/reading/airbnb-eval-driven-development-notes.md` "把'什么叫好'编译成可执行工件"同一思路，只是 Airbnb 编译成 rubric + golden set + VJ，HarnessPro 编译成 unittest。
+**A 层原则一句话（我的分析）**：判据形态从"LLM 自评"换成"可执行 unittest"，是评估机制的替换——可执行判据比 LLM 自评更可靠这条原则跨域成立，与 `notes/reading/2026-10-20-airbnb-eval-driven-development-notes.md` "把'什么叫好'编译成可执行工件"同一思路，只是 Airbnb 编译成 rubric + golden set + VJ，HarnessPro 编译成 unittest。
 
 ### B 层 · 进化：怎么让改造有方向、有多样性、可回滚
 
@@ -158,24 +158,24 @@
 - **帕累托选拔的具体准则参数**（归一化加权平方距离的权重设定）——这些是在具体底座+基准上标定出来的。
 - **与 Git/Workspace 基建的深度集成**——编辑器的独立 workspace + 自动 Git 提交，依赖具体工程基建。
 
-**与集群收束的同构（我的分析）**：这个"方法即通用件、mutation operator 才是壁垒"的收束，与 `notes/reading/kuaishou-conan-stability-agent-notes.md` "方法即通用件、Context 才是壁垒"同一把尺子，也与 `notes/reading/self-developing-agents-closed-loop-rsi-notes.md` §6.5 "壁垒是已付费的证据"同构——**算法/方法论是通用件，能持续产出好补丁的底座 + 已累积的算力/数据/基建才是护城河**。
+**与集群收束的同构（我的分析）**：这个"方法即通用件、mutation operator 才是壁垒"的收束，与 `notes/reading/2026-10-19-kuaishou-conan-stability-agent-notes.md` "方法即通用件、Context 才是壁垒"同一把尺子，也与 `notes/reading/2026-10-20-self-developing-agents-closed-loop-rsi-notes.md` §6.5 "壁垒是已付费的证据"同构——**算法/方法论是通用件，能持续产出好补丁的底座 + 已累积的算力/数据/基建才是护城河**。
 
 ### 迁移到其他域的通用启示（我的分析）
 
 **任何"越优化越贵"的自动化闭环（不止 Agent），帕累托前沿 + 一次生成多档方案是可以借的通用模式**——从单点最优改成暴露整条前沿，让用户按预算选档位，这个 framing 跨域成立。
 
-**测试合成器代替 LLM 裁判也是无标签评估的通用解法**——当没有官方测试用例时，用 LLM 根据任务描述合成可执行 unittest，比让 LLM 自评更可靠（召回率 41.7%→83.3% 是直接证据）。这条与 `notes/reading/airbnb-eval-driven-development-notes.md` "把'什么叫好'编译成可执行工件"同一思路。
+**测试合成器代替 LLM 裁判也是无标签评估的通用解法**——当没有官方测试用例时，用 LLM 根据任务描述合成可执行 unittest，比让 LLM 自评更可靠（召回率 41.7%→83.3% 是直接证据）。这条与 `notes/reading/2026-10-20-airbnb-eval-driven-development-notes.md` "把'什么叫好'编译成可执行工件"同一思路。
 
 **但要警惕 heuristic patches 的不可拆分性**——源文消融实验证明单独抽一个 patch 会掉点，说明这些补丁互相咬合、只有组合起来才 work。换域时不能只抄一个机制，要整套重标。
 
 ## 延伸阅读（本仓，均已读目标文件确认接口点，非凭标题猜）
 
-- `notes/reading/rsi-2026-landscape-harness-l1-ignition-l2-notes.md` — 地图综述层。§3.2 已把 HarnessPro 挂在"其它大厂入场：清华/Zhipu HarnessPro（2610.26770，label-free Pareto）"的位置；按那篇的 L0–L3 尺子，HarnessPro 是**冻结权重改外壳的 L0 机制提案**，还没有一手 L2 点火证据。本篇是那篇地图里一个具体坐标的展开。（对照是我的分析）
-- `notes/reading/rrsi-regularized-harness-self-improvement-notes.md` — 同族但方向正交。RRSI 处理"自进化会过拟合"（Proposal 端控复杂度 + Selection 端 noise-adjusted floor / cost gate / pruning），HarnessPro 处理"越进化越贵"（帕累托多目标 + 测试合成器）。两者都在 harness 层做文章，但 RRSI 关心"该保留什么"，HarnessPro 关心"怎么同时推进性能和成本"。RRSI §3.2 提到的 Google Harness²（2610.14224，同一组人）是 RRSI 的直接续集，与 HarnessPro 平行。（对照是我的分析）
-- `notes/reading/sift-self-improvement-fast-tree-search-notes.md` — 评估层的另一条路线。SIFT 让 judge 便宜（成对比较 + BT 排序，把评估做成"排序信号"），HarnessPro 让 judge 变成可执行 unittest（测试合成器）。两者都在处理"评估太贵"，但 SIFT 走"便宜排序"，HarnessPro 走"可执行判据"。SIFT §二"评估函数就是主要成本"的域背景论证直接适用于本篇。（对照是我的分析）
-- `notes/reading/self-developing-agents-closed-loop-rsi-notes.md` — 审计层。那篇的三处漏水（TARGET/EXPERIENCE/SYSTEM）里，HarnessPro 主要补 **SYSTEM 层**（harness 怎么改、怎么筛），测试合成器部分沾到 **EXPERIENCE 层**的判据问题（用可执行 unittest 代替 LLM 自评——S³Gym 的 ρ≈0 就是 LLM 自评失败的量化证据）。但 HarnessPro **没有触及 TARGET 层**（模糊目标怎么变成具体行动）。审计层 §6.5 "壁垒是已付费的证据"与本篇 §七收束同构。（对照是我的分析）
-- `notes/reading/airbnb-eval-driven-development-notes.md` — "把'什么叫好'编译成可执行工件"的产品化版本。Airbnb 编译成 rubric + golden set + VJ，HarnessPro 编译成 unittest——同一思路在 RSI 域的具体实现。Airbnb 的 VJ 校准到高80s-90s% agreement，与 HarnessPro 测试合成器把召回率从 41.7% 拉到 83.3% 是同一类"判据形态替换"的直接效果。（对照是我的分析）
-- `notes/reading/kuaishou-conan-stability-agent-notes.md` — "方法即通用件、Context 才是壁垒"这个收束框架的出处，与本篇 §七"能自动出好补丁的 LLM 底座才是壁垒"同一把尺子。（对照是我的分析）
+- `notes/reading/2026-10-25-rsi-2026-landscape-harness-l1-ignition-l2-notes.md` — 地图综述层。§3.2 已把 HarnessPro 挂在"其它大厂入场：清华/Zhipu HarnessPro（2610.26770，label-free Pareto）"的位置；按那篇的 L0–L3 尺子，HarnessPro 是**冻结权重改外壳的 L0 机制提案**，还没有一手 L2 点火证据。本篇是那篇地图里一个具体坐标的展开。（对照是我的分析）
+- `notes/reading/2026-10-20-rrsi-regularized-harness-self-improvement-notes.md` — 同族但方向正交。RRSI 处理"自进化会过拟合"（Proposal 端控复杂度 + Selection 端 noise-adjusted floor / cost gate / pruning），HarnessPro 处理"越进化越贵"（帕累托多目标 + 测试合成器）。两者都在 harness 层做文章，但 RRSI 关心"该保留什么"，HarnessPro 关心"怎么同时推进性能和成本"。RRSI §3.2 提到的 Google Harness²（2610.14224，同一组人）是 RRSI 的直接续集，与 HarnessPro 平行。（对照是我的分析）
+- `notes/reading/2026-10-20-sift-self-improvement-fast-tree-search-notes.md` — 评估层的另一条路线。SIFT 让 judge 便宜（成对比较 + BT 排序，把评估做成"排序信号"），HarnessPro 让 judge 变成可执行 unittest（测试合成器）。两者都在处理"评估太贵"，但 SIFT 走"便宜排序"，HarnessPro 走"可执行判据"。SIFT §二"评估函数就是主要成本"的域背景论证直接适用于本篇。（对照是我的分析）
+- `notes/reading/2026-10-20-self-developing-agents-closed-loop-rsi-notes.md` — 审计层。那篇的三处漏水（TARGET/EXPERIENCE/SYSTEM）里，HarnessPro 主要补 **SYSTEM 层**（harness 怎么改、怎么筛），测试合成器部分沾到 **EXPERIENCE 层**的判据问题（用可执行 unittest 代替 LLM 自评——S³Gym 的 ρ≈0 就是 LLM 自评失败的量化证据）。但 HarnessPro **没有触及 TARGET 层**（模糊目标怎么变成具体行动）。审计层 §6.5 "壁垒是已付费的证据"与本篇 §七收束同构。（对照是我的分析）
+- `notes/reading/2026-10-20-airbnb-eval-driven-development-notes.md` — "把'什么叫好'编译成可执行工件"的产品化版本。Airbnb 编译成 rubric + golden set + VJ，HarnessPro 编译成 unittest——同一思路在 RSI 域的具体实现。Airbnb 的 VJ 校准到高80s-90s% agreement，与 HarnessPro 测试合成器把召回率从 41.7% 拉到 83.3% 是同一类"判据形态替换"的直接效果。（对照是我的分析）
+- `notes/reading/2026-10-19-kuaishou-conan-stability-agent-notes.md` — "方法即通用件、Context 才是壁垒"这个收束框架的出处，与本篇 §七"能自动出好补丁的 LLM 底座才是壁垒"同一把尺子。（对照是我的分析）
 
 本仓已发布文章（公开链接，均已读目标确认相关）：
 

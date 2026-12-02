@@ -55,8 +55,8 @@ description: 把外部文章（尤其微信 mp.weixin.qq.com、InfoQ、技术博
 
 ### Step 3 — 确认后写进 notes/reading/
 
-- **位置**：`notes/reading/` 子目录（与 `jev-deepeval-judgment-model-notes.md`、`kuaishou-conan-stability-agent-notes.md`、`instagram-direct-compose-ai-native-notes.md` 一致）。**不要平铺到 `notes/` 根目录**——根目录放的是进度/待办/私人记录（`blog-todo.md`、`*-progress.md`、`sponsor-*.md` 等），不是阅读笔记；`rag-orchestration-architecture-progress.md` 虽在根目录但它是状态记录，不是本技能的产物，别当成同类。
-- **文件名**：英文 kebab-case，以 `-notes.md` 结尾（如 `kuaishou-conan-stability-agent-notes.md`）。**不要手写含特殊 Unicode 的中文文件名**（本仓头号坑）。
+- **位置**：`notes/reading/` 子目录（与 `2026-10-19-jev-deepeval-judgment-model-notes.md`、`2026-10-19-kuaishou-conan-stability-agent-notes.md`、`2026-10-19-instagram-direct-compose-ai-native-notes.md` 一致）。**不要平铺到 `notes/` 根目录**——根目录放的是进度/待办/私人记录（`blog-todo.md`、`*-progress.md`、`sponsor-*.md` 等），不是阅读笔记；`rag-orchestration-architecture-progress.md` 虽在根目录但它是状态记录，不是本技能的产物，别当成同类。
+- **文件名**：`YYYY-MM-DD-`（阅读/落盘日期，与 `docs/research/` 同一理由：as-of 笔记会静默过期）+ 英文 kebab-case + `-notes.md`，如 `2026-10-19-kuaishou-conan-stability-agent-notes.md`。改文件名时必须同步更新全仓引用（正文回指、延伸阅读）与本节示例。**不要手写含特殊 Unicode 的中文文件名**（本仓头号坑）。
 - **落盘工具**：用 `Write` 工具（UTF-8 安全）。**不要用 PowerShell `Set-Content`/`Out-File`**（无 `-Encoding UTF8` 会毁中文）。
 - `notes/` 不受 front matter / lastmod / slug / 公开链接规则约束，无需补这些。
 
@@ -96,6 +96,7 @@ description: 把外部文章（尤其微信 mp.weixin.qq.com、InfoQ、技术博
 - ❌ 数字用约数或编造。
 - ❌ 延伸阅读凭标题猜、没读目标文件（含凭记忆复述目标文章的判据）。
 - ❌ 落盘到 `notes/` 根目录 → 应在 `notes/reading/`。
+- ❌ 文件名漏掉 `YYYY-MM-DD-` 日期前缀 → 文件树按名字排会失去阅读时间序。
 - ❌ WebFetch 失败就放弃 → 应降级 browser-use（不止微信"环境异常"；`android-developers.googleblog.com` 这类普通站点也会 fetch failed，`navigate_page` + `evaluate_script` 取 `innerText` 即可）。
 - ❌ 用 PowerShell 落盘中文 → 编码损坏不可逆。同理，用 Bash 跑 python 打印中文时要带 `PYTHONIOENCODING=utf-8`，否则 GBK 控制台会把输出打成乱码（文件本身没坏，但读不出内容）。
 - ❌ 对观点/资讯类硬套咬合表 → 应走降级模式。

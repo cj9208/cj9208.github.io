@@ -23,7 +23,7 @@
 
 **核心不变量【我的分析】：** 把两轴交叉，2026 年 9–10 月所有可信证据都堆在**"冻结权重 × L1（净正向）"**这一格——Third Moment、智谱、MiniMax、Hermes、Karpathy、Replit、Harness²，无一例外都是外壳级、且都停在"比一个公平人类基线更好"。而**"L2（点火：v2 是比 v1 更强的改进者）"这一格是空的**，且不是"没人试"，是"试了、做了 held-out 诚实检验、没过"（§五）。权重级递归（NeoHorse、Evo²、Harness-Zero）目前在 arxiv 上是机制提案，**没有一篇给出生产环境的 held-out 证据**——它们大多还停在 L0。
 
-这篇在本仓里的定位【我的分析】：已有的 5 篇笔记每篇是"让闭环某一段转起来"的机制或审计；`self-developing-agents-closed-loop-rsi-notes.md` 是站在闭环之上做体检的**审计层**。本篇再往上一层，是**地图层/综述层**——它不新增机制，而是用 L0–L3 这把尺子把机制层（arxiv）与实操层（博客）摆进同一张图，并命名两层之间的张力。
+这篇在本仓里的定位【我的分析】：已有的 5 篇笔记每篇是"让闭环某一段转起来"的机制或审计；`2026-10-20-self-developing-agents-closed-loop-rsi-notes.md` 是站在闭环之上做体检的**审计层**。本篇再往上一层，是**地图层/综述层**——它不新增机制，而是用 L0–L3 这把尺子把机制层（arxiv）与实操层（博客）摆进同一张图，并命名两层之间的张力。
 
 ---
 
@@ -172,7 +172,7 @@ MASS（2610.12176，10-12）：一个共享 27B 开源权重模型扮 solver/opt
 | `self-developing-agents-...notes.md` | —— | **审计层**（三处漏水、可见≠held-out） | 本篇 §五 L2 空缺的**理论预言**就是它 |
 | `jev-deepeval-...notes.md` | 冻结权重（判断层） | 补 TARGET（可信方向裁判） | §五"verifier 瓶颈"正面撞上它：JEV 的校准是总体性质、非单例保证 |
 
-（另有 `airbnb-eval-driven-development-notes.md`、`kuaishou-conan-stability-agent-notes.md`、`auto-recsys-playbook-sharing-notes.md`、`instagram-direct-compose-ai-native-notes.md` 属工业实操侧，与 §四同源，本篇不重复展开。）
+（另有 `2026-10-20-airbnb-eval-driven-development-notes.md`、`2026-10-19-kuaishou-conan-stability-agent-notes.md`、`2026-10-20-auto-recsys-playbook-sharing-notes.md`、`2026-10-19-instagram-direct-compose-ai-native-notes.md` 属工业实操侧，与 §四同源，本篇不重复展开。）
 
 ### 6.2 命名那处有生产力的张力
 
@@ -217,13 +217,13 @@ MASS（2610.12176，10-12）：一个共享 27B 开源权重模型扮 solver/opt
 
 ### 本仓已有笔记（均已读目标文件确认接口点，非凭标题猜；对照皆为我的分析）
 
-- `notes/reading/self-developing-agents-closed-loop-rsi-notes.md` — 本篇 §五 L2 空缺的**理论预言**（审计层：可见增益 ≠ held-out）。本篇是它上面一层的地图层。
-- `notes/reading/rrsi-regularized-harness-self-improvement-notes.md` — §3.2 Google 那条线（Harness²/Harmony）的**起点**；本篇把它定位成"一条研究计划"而非孤立论文。
-- `notes/reading/sift-self-improvement-fast-tree-search-notes.md` — §3.2 verifier 线（Who Verifies the Verifier）的**个案来源**；SIFT"judge 只给排序、不当准确率替身"与本篇 L2 瓶颈互证。
-- `notes/reading/dream-rsi-replay-simulator-notes.md` — §四 Replit"错误累积"的**机制侧论证**（支持域 = 走过的路）。
-- `notes/reading/jev-deepeval-judgment-model-notes.md` — §五"verifier 瓶颈"正面撞上它：JEV 的校准是总体性质、非单例保证。
-- `notes/reading/kuaishou-conan-stability-agent-notes.md` — §七"壁垒是已付费证据"这把尺子的出处。
-- `notes/reading/airbnb-eval-driven-development-notes.md` — §七 held-out 纪律的产品化版本（golden set）。
+- `notes/reading/2026-10-20-self-developing-agents-closed-loop-rsi-notes.md` — 本篇 §五 L2 空缺的**理论预言**（审计层：可见增益 ≠ held-out）。本篇是它上面一层的地图层。
+- `notes/reading/2026-10-20-rrsi-regularized-harness-self-improvement-notes.md` — §3.2 Google 那条线（Harness²/Harmony）的**起点**；本篇把它定位成"一条研究计划"而非孤立论文。
+- `notes/reading/2026-10-20-sift-self-improvement-fast-tree-search-notes.md` — §3.2 verifier 线（Who Verifies the Verifier）的**个案来源**；SIFT"judge 只给排序、不当准确率替身"与本篇 L2 瓶颈互证。
+- `notes/reading/2026-10-20-dream-rsi-replay-simulator-notes.md` — §四 Replit"错误累积"的**机制侧论证**（支持域 = 走过的路）。
+- `notes/reading/2026-10-19-jev-deepeval-judgment-model-notes.md` — §五"verifier 瓶颈"正面撞上它：JEV 的校准是总体性质、非单例保证。
+- `notes/reading/2026-10-19-kuaishou-conan-stability-agent-notes.md` — §七"壁垒是已付费证据"这把尺子的出处。
+- `notes/reading/2026-10-20-airbnb-eval-driven-development-notes.md` — §七 held-out 纪律的产品化版本（golden set）。
 
 ### 本篇新增、值得单独 digest 的源（按 §七优先级）
 

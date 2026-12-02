@@ -374,4 +374,4 @@ deepeval set-eval-mode system_one   # JEV 用预设整体问题直接判，零 L
 
 ## 十、延伸阅读
 
-- `notes/reading/sift-self-improvement-fast-tree-search-notes.md` —— **同一个动作的另一个变体**（《SIFT》，arXiv:2609.19526）。JEV 把"判断"从"生成"里拆出来、交给更便宜稳定的模型 + 公式聚合层；SIFT 把"判断哪个 agent 补丁值得花钱做完整验证"从"跑基准"里拆出来、交给成对 LLM judge + Bradley-Terry 聚合层，且**只消费 rank**。差别在动手的层：JEV 换的是**模型**（非语言的 System-One 决策模型），SIFT 换的是**问题形态**（绝对打分 → 成对比较）；但两者的聚合层——JEV 的 `Σwv/Σw`、SIFT 的 BT——都是把一堆便宜判断组装成一个可用信号的确定性代码，且都信奉同一条：判断只需给出有界概率 / 排序，不必校准、不必生成。SIFT 里"弱 judge 仍能引导搜索、却在前沿终选上掉链子"（gpt-5 的 top-5 成对一致率 0.50 vs gpt-5.4-high 的 1.00），正是本篇 §九"校准是总体性质、不是单例保证"那条的一个具体回声。
+- `notes/reading/2026-10-20-sift-self-improvement-fast-tree-search-notes.md` —— **同一个动作的另一个变体**（《SIFT》，arXiv:2609.19526）。JEV 把"判断"从"生成"里拆出来、交给更便宜稳定的模型 + 公式聚合层；SIFT 把"判断哪个 agent 补丁值得花钱做完整验证"从"跑基准"里拆出来、交给成对 LLM judge + Bradley-Terry 聚合层，且**只消费 rank**。差别在动手的层：JEV 换的是**模型**（非语言的 System-One 决策模型），SIFT 换的是**问题形态**（绝对打分 → 成对比较）；但两者的聚合层——JEV 的 `Σwv/Σw`、SIFT 的 BT——都是把一堆便宜判断组装成一个可用信号的确定性代码，且都信奉同一条：判断只需给出有界概率 / 排序，不必校准、不必生成。SIFT 里"弱 judge 仍能引导搜索、却在前沿终选上掉链子"（gpt-5 的 top-5 成对一致率 0.50 vs gpt-5.4-high 的 1.00），正是本篇 §九"校准是总体性质、不是单例保证"那条的一个具体回声。
