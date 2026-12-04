@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:41:19+08:00",
+ "generated_at": "2026-12-04T22:43:36+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "9521b4e5664f6b8506553b1176c860e923603b2d",
+ "source_fingerprint": "2d242f35642709848ea796adc48f580a34350b2e",
  "count": 246,
  "articles": [
   {
@@ -3924,6 +3924,34 @@
    ]
   },
   {
+   "title": "向家底征税：房产税背后的财政契约",
+   "slug": "property-tax-fiscal-contract",
+   "url": "https://cj9208.github.io/blog/systems_and_governance/chinese_government/property-tax-fiscal-contract/",
+   "path": "systems_and_governance/chinese_government/property-tax-fiscal-contract",
+   "dir": "content/blog/systems_and_governance/Chinese_government",
+   "section": "systems_and_governance",
+   "categories": [
+    "Political Economy"
+   ],
+   "tags": [
+    "Tax System",
+    "Fiscal System",
+    "Public Finance",
+    "Chinese Government"
+   ],
+   "date": "2026-12-04T21:43:53+08:00",
+   "lastmod": "2026-12-04T22:43:13+08:00",
+   "excerpt": "对家庭而言，房产税首先是一项年度现金支出。房屋市值再高，也不意味着家庭拥有相应的现金流——税款最终要从工资、经营收入或其他收入中支付，而住房又承担基本居住功能，家庭很难通过停止使用来规避。它与许多间接税最大的不同，正在于这种直接性：消费税藏在商品价格里，个人通常感觉不到自己为政府付了多少；房产税则直接告诉家庭，每年要拿出多少钱。 正因为付得清楚，税款用途和财政分配就变成无法回避的问题：钱用在什么上",
+   "out_links": [
+    "systems_and_governance/tax-anchor-and-contract",
+    "systems_and_governance/chinese_government/tech-utopia-second-best",
+    "systems_and_governance/chinese_government/aging-crisis-china-japan",
+    "systems_and_governance/chinese_government/infrastructure-hidden-cost-opportunity-cost",
+    "systems_and_governance/chinese_government/evergrande-crisis-review",
+    "systems_and_governance/chinese_government/affordable-housing-megacities"
+   ]
+  },
+  {
    "title": "《双重逻辑下的公立医疗演变：行政管制、市场对冲与“不可能三角”》",
    "slug": "public-healthcare-impossible-trinity",
    "url": "https://cj9208.github.io/blog/systems_and_governance/chinese_government/public-healthcare-impossible-trinity/",
@@ -5277,34 +5305,6 @@
    "lastmod": "2026-08-08T14:27:50+08:00",
    "excerpt": "在当今全球经济格局重塑的语境下，一个深刻的悖论正日益凸显：人类社会正在经历前所未有的技术飞跃与物资繁荣，但个体的生存感与安全感却没有随之提升。当我们审视当下的竞争模式时，有必要抛开情绪化的宏大叙事，重新厘清生产力、公共福祉与经济发展终极目标之间的逻辑关系。 当前，欧洲等发达经济体在面对全球产业竞争加剧的冲击下，正遭遇结构性的财政与产业压力。为了保持外贸竞争力与财政可持续性，部分国家不得不选择收紧长",
    "out_links": []
-  },
-  {
-   "title": "向家底征税：房产税背后的财政契约",
-   "slug": "property-tax-fiscal-contract",
-   "url": "https://cj9208.github.io/blog/systems_and_governance/property-tax-fiscal-contract/",
-   "path": "systems_and_governance/property-tax-fiscal-contract",
-   "dir": "content/blog/systems_and_governance",
-   "section": "systems_and_governance",
-   "categories": [
-    "Political Economy"
-   ],
-   "tags": [
-    "Tax System",
-    "Fiscal System",
-    "Public Finance",
-    "Chinese Government"
-   ],
-   "date": "2026-12-04T21:43:53+08:00",
-   "lastmod": "2026-12-04T22:40:06+08:00",
-   "excerpt": "对家庭而言，房产税首先是一项年度现金支出。房屋市值再高，也不意味着家庭拥有相应的现金流——税款最终要从工资、经营收入或其他收入中支付，而住房又承担基本居住功能，家庭很难通过停止使用来规避。它与许多间接税最大的不同，正在于这种直接性：消费税藏在商品价格里，个人通常感觉不到自己为政府付了多少；房产税则直接告诉家庭，每年要拿出多少钱。 正因为付得清楚，税款用途和财政分配就变成无法回避的问题：钱用在什么上",
-   "out_links": [
-    "systems_and_governance/tax-anchor-and-contract",
-    "systems_and_governance/chinese_government/tech-utopia-second-best",
-    "systems_and_governance/chinese_government/aging-crisis-china-japan",
-    "systems_and_governance/chinese_government/infrastructure-hidden-cost-opportunity-cost",
-    "systems_and_governance/chinese_government/evergrande-crisis-review",
-    "systems_and_governance/chinese_government/affordable-housing-megacities"
-   ]
   },
   {
    "title": "从分布式系统视角，看远程办公的解构、神话与最终收敛",

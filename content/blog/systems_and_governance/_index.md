@@ -1,7 +1,7 @@
 ---
 title: "Systems, Incentives, and Governance"
 date: 2026-07-15T09:00:00+08:00
-lastmod: 2026-12-04T21:45:26+08:00
+lastmod: 2026-12-04T22:43:13+08:00
 draft: false
 
 description: "A section on systems, incentives, trust, welfare, and governance across teams, firms, and public institutions."
@@ -96,6 +96,5 @@ tags:
 * [建制化精英的致命回旋：为什么全球最聪明的人总在接周期的盘？]({{< relref "./建制化精英的致命回旋-为什么全球最聪明的人总在接周期的盘.md" >}})
 * [一些金融异象的思考]({{< relref "./一些金融异象的思考.md" >}})
 * [钱落在哪一侧，激励就钉在哪一侧：一辆车、两种税与“该归谁”]({{< relref "./钱落在哪一侧-激励就钉在哪一侧-一辆车两种税与该归谁.md" >}})
-* [向家底征税：房产税背后的财政契约]({{< relref "./向家底征税-房产税背后的财政契约.md" >}})
 
 
