@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-04T22:43:36+08:00",
+ "generated_at": "2026-12-04T23:09:04+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "2d242f35642709848ea796adc48f580a34350b2e",
- "count": 246,
+ "source_fingerprint": "21ed7c49f22024b6c302a99b5aa6ac5b6fb88f43",
+ "count": 244,
  "articles": [
   {
    "title": "AI 时代的商业困境：从分发共赢到“答案经济”的结构性矛盾",
@@ -681,29 +681,6 @@
    "excerpt": "在硬科技、先进制程、新能源和光伏被捧上神坛的今天，“全球领先”与“自主可控”的宏大叙事让无数顶级理工科人才对晶圆厂（Fab）和硬科技大厂趋之若鹜。然而，掀开商业鸡汤的面纱，把半导体制造这个重资产行业放到现代商业与社会学的账本上精算后，你会发现一个令人窒息的底层悖论：这是一个入局门槛上千亿美金、技术难度堪称神迹的“高维赛道”，却在产业生态、职业生命周期和个人回报上，陷入了全人类历史上最惨烈、最没有尊",
    "out_links": [],
    "shorttitle": "为什么不建议重仓半导体"
-  },
-  {
-   "title": "斜率与积分：从“选择最优解”到“把事做成”的执行断层",
-   "slug": "slope-and-integral-execution-gap",
-   "url": "https://cj9208.github.io/blog/ai_era_engineering_careers/slope-and-integral-execution-gap/",
-   "path": "ai_era_engineering_careers/slope-and-integral-execution-gap",
-   "dir": "content/blog/ai_era_engineering_careers",
-   "section": "ai_era_engineering_careers",
-   "categories": [
-    "AI-Era Engineering Careers"
-   ],
-   "tags": [
-    "Career Strategy",
-    "Execution",
-    "Decision Making"
-   ],
-   "date": "2026-09-24T10:00:00+08:00",
-   "lastmod": "2026-09-24T11:00:00+08:00",
-   "excerpt": "在职场与人生的很多阶段，我们极其容易陷入一种沉浸式的“决策焦虑”： 面对多个 offer，反复对比薪资、涨幅、赛道与团队，试图精算出一条“最优解”； 面对新的技术浪潮，观望再三，生怕选错了方向，白白浪费了青春。 这种心态的背后，隐藏着一个极其普遍的假设：人生是一场做选择题的考试，只要选对了那个“完美选项”，后面的成功便会顺理成章。 然而，现实往往残酷地击碎这种幻想。许多被奉为“选对了”的传奇，在事",
-   "out_links": [
-    "ai_era_engineering_careers/stagnation-vs-increment-career-choice",
-    "ai_era_engineering_careers/staff-accountability-ai-era"
-   ]
   },
   {
    "title": "定义 AI 时代的 Staff：从交付负责到确定性负责",
@@ -1804,33 +1781,6 @@
    "lastmod": "2026-08-17T14:41:13+08:00",
    "excerpt": "在近年的网络公共讨论中，“高认知穷人”这一概念频繁出现。该词汇通常被用来指代一类特定群体：他们熟知宏观经济学词汇、地缘政治流行语、商业模式黑话以及各种高阶社会学理论，但在现实的职业路径、资源配置与个人发展中，却长期处于低效率竞争与高摩擦损耗的困境之中。 网友常将这种现象归因于“普惠教育的普及”——即教育降低了高阶概念的获取门槛。然而，若从系统分析与组织行为学的角度审视，这一现象揭示了更深层次的认知",
    "out_links": []
-  },
-  {
-   "title": "承诺写在哪一层：央行预期工具的六次返工",
-   "slug": "commitment-layer-six-reworkings",
-   "url": "https://cj9208.github.io/blog/investment/commitment-layer-six-reworkings/",
-   "path": "investment/commitment-layer-six-reworkings",
-   "dir": "content/blog/investment",
-   "section": "investment",
-   "categories": [
-    "Investment"
-   ],
-   "tags": [
-    "Macroeconomics",
-    "Federal Reserve",
-    "Game Theory",
-    "Monetary Policy"
-   ],
-   "date": "2026-11-10T20:26:49+08:00",
-   "lastmod": "2026-11-10T20:26:49+08:00",
-   "excerpt": "2012 年 12 月 12 日，FOMC 在声明里写下三个条件：只要失业率维持在 6½% 以上、一至两年后的通胀预测不超过 2½%、长期通胀预期继续得到良好锚定，就维持异常低的联邦基金利率区间。2026 年 10 月 28 日的声明里没有这类句子。两份文件相隔不到十四年，同一个变量的方向相反：一份把未来的行动写成条件，另一份把条件的表述删掉。 这中间发生的事通常被叙述成\"央行沟通越来越透明\"。这",
-   "out_links": [
-    "systems_and_governance/game_theory/tied-hands-credible-commitment",
-    "systems_and_governance/game_theory/costly-signals-are-not-separating",
-    "systems_and_governance/expectation-certainty-civilization",
-    "investment/fiscal-dominance-crash",
-    "systems_and_governance/game_theory/discount-factor-retroactive-enforcement"
-   ]
   },
   {
    "title": "具身智能的泡沫：通用形态的商业悖论与“聪明专机”的真相",
