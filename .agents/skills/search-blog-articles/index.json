@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-01T15:41:25+08:00",
+ "generated_at": "2026-12-04T22:41:19+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "601dee7fabc96fe4fbb0ded6d2b7f849e8122afc",
- "count": 242,
+ "source_fingerprint": "9521b4e5664f6b8506553b1176c860e923603b2d",
+ "count": 246,
  "articles": [
   {
    "title": "AI 时代的商业困境：从分发共赢到“答案经济”的结构性矛盾",
@@ -2175,7 +2175,7 @@
    "out_links": []
   },
   {
-   "title": "2026年终总结",
+   "title": "2026年终总结：人生篇——二十年回顾",
    "slug": "annual-review-2026",
    "url": "https://cj9208.github.io/blog/life/annual-review-2026/",
    "path": "life/annual-review-2026",
@@ -2188,18 +2188,64 @@
     "Life",
     "Annual Review"
    ],
-   "date": "2026-08-22T15:59:41+08:00",
-   "lastmod": "2026-11-03T13:26:02+08:00",
-   "excerpt": "某天突发奇想，让我自己的 blog 来评价我这个人。不是想要夸奖，而是想看看：一个人写下的几百篇文章，能不能拼出一张诚实的自画像。 结果拼出来的画像，比我自己以为的要清晰得多： 1. 用工程/系统语言翻译一切——拜占庭将军解释信任（见《拜占庭的信任重建》），分布式共识解释科层，Reward Hacking 解释聪明人的自毁（见《聪明人的自毁，不过是一场人类版的 Reward Hacking》）。",
+   "date": "2026-12-02T15:59:41+08:00",
+   "lastmod": "2026-12-04T13:03:22+08:00",
+   "excerpt": "我出身在一个普通家庭，没见过什么世面。回看前半生，我总觉得自己一直在追——追价值，追方向，追\"我到底该成为什么样的人\"。可每走到一个阶段末尾，才发现追错了：以为要的是 A，走完才明白真正想要的是 B。 \"追错—发现—再调整\"反复发生。很长一段时间，我以为这只是迷茫，是被事情推着走。但把二十多年摊开看，它更像一条缓慢的校准曲线：每个阶段我都在追一种东西，而每一次看清\"追错了\"，都离自己更近一点。 但",
    "out_links": [
-    "systems_and_governance/byzantine-trust-reconstruction",
-    "investment/smart-self-destruction-reward-hacking",
-    "systems_and_governance/singapore-tech-middle-class",
-    "ai_era_engineering_careers/state-machine-technical-research",
-    "ai_era_engineering_careers/dragon-boat-engineering-debug",
-    "ai_era_engineering_careers/disenchantment-tech-management",
+    "life/annual-review-2026-family",
+    "life/annual-review-2024",
+    "life/annual-review-2025",
+    "life/annual-review-2026-work",
+    "systems_and_governance/chinese_government",
+    "systems_and_governance/singapore-tech-middle-class"
+   ]
+  },
+  {
+   "title": "2026年终总结：家人篇",
+   "slug": "annual-review-2026-family",
+   "url": "https://cj9208.github.io/blog/life/annual-review-2026-family/",
+   "path": "life/annual-review-2026-family",
+   "dir": "content/blog/life",
+   "section": "life",
+   "categories": [
+    "Life"
+   ],
+   "tags": [
+    "Life",
+    "Annual Review",
+    "Family"
+   ],
+   "date": "2026-12-01T17:32:00+08:00",
+   "lastmod": "2026-12-04T13:04:07+08:00",
+   "excerpt": "我和媳妇认识在新东方代课的时候。我们一起备课、磨课、写题，一起吃饭聊天，甚至是一起锻炼，日子一长，就走到了一起。接下来的十年，她因为信任我，从老家来到深圳，做过辅导班、临聘教师。这条路并不顺：深圳的教师社招停了两年多，我们一度决定回合肥；可就在准备回去之前，社招突然重开，学校愿意给她设岗，她不肯放弃这个认可，我们就决定留下来。之后她一边当班主任一边备考，并顺利拿到了笔试第一名；可惜资格审核时却被一",
+   "out_links": []
+  },
+  {
+   "title": "2026年终总结：工作篇——历练、转折与新生",
+   "slug": "annual-review-2026-work",
+   "url": "https://cj9208.github.io/blog/life/annual-review-2026-work/",
+   "path": "life/annual-review-2026-work",
+   "dir": "content/blog/life",
+   "section": "life",
+   "categories": [
+    "Life"
+   ],
+   "tags": [
+    "Life",
+    "Annual Review",
+    "Career Strategy"
+   ],
+   "date": "2026-12-01T16:51:16+08:00",
+   "lastmod": "2026-12-02T12:26:23+08:00",
+   "excerpt": "今年的职场是复杂多变的。年初我还在上一家补工程，三月公司开始 reorg，年底到了现在这家。 年初，我靠一篇分析已有项目的报告和新老板搭上了线，换到了他手下。很开心，新老板的技术和管理都很强，我接下来的快速成长就是从这里开始的。 首先是工程能力。开头几次，老板逐行 review，还专门开会讲设计背后的思路；之后是常规 review，我自己先判断，借 AI 分析、提高，实在不理解再约个会。三个月下来",
+   "out_links": [
+    "ai_era_engineering_careers/distributed-symbiosis-tit-for-tat",
+    "ai_era_engineering_careers",
+    "ai_study/blog-system-evolution",
     "ai_era_engineering_careers/staff-accountability-ai-era",
-    "systems_and_governance/chinese_government/great-cleaning-sword-bearers"
+    "ai_era_engineering_careers/beyond-the-code-workflow-design",
+    "ai_study/system_design/good-system-design-and-good-presentations-both-hide-complexity",
+    "ai_study/ai-coding-evolution"
    ]
   },
   {
@@ -3851,6 +3897,33 @@
    "out_links": []
   },
   {
+   "title": "为谁生产：工业化的目的与代价",
+   "slug": "production-for-whom",
+   "url": "https://cj9208.github.io/blog/systems_and_governance/chinese_government/production-for-whom/",
+   "path": "systems_and_governance/chinese_government/production-for-whom",
+   "dir": "content/blog/systems_and_governance/Chinese_government",
+   "section": "systems_and_governance",
+   "categories": [
+    "Political Economy"
+   ],
+   "tags": [
+    "Industrial Policy",
+    "Welfare",
+    "Macroeconomics",
+    "Incentive Design"
+   ],
+   "date": "2026-12-01T20:06:13+08:00",
+   "lastmod": "2026-12-02T09:07:54+08:00",
+   "excerpt": "关于工业化，公共讨论里长期流行着一组判断。它们说法各异，却踩在同一个次序错误上：把生产端的能力当成了目的本身，把人的生活当成了为生产服务的副产品。 工业化无疑是现代社会最重要的经济变革之一。它通过技术进步、规模化生产、专业化分工和组织效率的提升，使社会能够以更少的资源生产更多、更好、更可靠的商品。工业化不仅提高了劳动生产率，也创造了新的产业、就业机会和技术积累，增强了国家应对外部冲击、保障关键物资",
+   "out_links": [
+    "systems_and_governance/chinese_government/targeted-subsidy-deadlock",
+    "systems_and_governance/why-ubi-wont-cause-inflation",
+    "systems_and_governance/productivity-surplus-involution-absurdity",
+    "systems_and_governance/tax-anchor-and-contract",
+    "systems_and_governance/chinese_government/infrastructure-fiscal-transfer-economic-truth"
+   ]
+  },
+  {
    "title": "《双重逻辑下的公立医疗演变：行政管制、市场对冲与“不可能三角”》",
    "slug": "public-healthcare-impossible-trinity",
    "url": "https://cj9208.github.io/blog/systems_and_governance/chinese_government/public-healthcare-impossible-trinity/",
@@ -4380,7 +4453,7 @@
     "Governance"
    ],
    "date": "2026-12-01T15:12:25+08:00",
-   "lastmod": "2026-12-01T15:36:24+08:00",
+   "lastmod": "2026-12-04T07:49:15+08:00",
    "excerpt": "知乎早期的价值，很大程度上来自它建立的知识发现机制。关注答主、收藏夹以及关注他人的收藏夹，这些功能看似简单，实际上形成了一套分布式的信息筛选网络。 关注答主意味着用户将一部分信息筛选工作委托给值得信任的人。一个优秀答主的价值不仅在于已经发布的回答，还在于他长期积累的知识、判断能力，以及未来持续发现有价值信息的能力——这正是\"意见领袖\"的实质：不是粉丝多，而是长期判断可以被信任。收藏夹则进一步扩展了",
    "out_links": [
     "systems_and_governance/corporate/rule-of-man-gravity-acl",
@@ -5204,6 +5277,34 @@
    "lastmod": "2026-08-08T14:27:50+08:00",
    "excerpt": "在当今全球经济格局重塑的语境下，一个深刻的悖论正日益凸显：人类社会正在经历前所未有的技术飞跃与物资繁荣，但个体的生存感与安全感却没有随之提升。当我们审视当下的竞争模式时，有必要抛开情绪化的宏大叙事，重新厘清生产力、公共福祉与经济发展终极目标之间的逻辑关系。 当前，欧洲等发达经济体在面对全球产业竞争加剧的冲击下，正遭遇结构性的财政与产业压力。为了保持外贸竞争力与财政可持续性，部分国家不得不选择收紧长",
    "out_links": []
+  },
+  {
+   "title": "向家底征税：房产税背后的财政契约",
+   "slug": "property-tax-fiscal-contract",
+   "url": "https://cj9208.github.io/blog/systems_and_governance/property-tax-fiscal-contract/",
+   "path": "systems_and_governance/property-tax-fiscal-contract",
+   "dir": "content/blog/systems_and_governance",
+   "section": "systems_and_governance",
+   "categories": [
+    "Political Economy"
+   ],
+   "tags": [
+    "Tax System",
+    "Fiscal System",
+    "Public Finance",
+    "Chinese Government"
+   ],
+   "date": "2026-12-04T21:43:53+08:00",
+   "lastmod": "2026-12-04T22:40:06+08:00",
+   "excerpt": "对家庭而言，房产税首先是一项年度现金支出。房屋市值再高，也不意味着家庭拥有相应的现金流——税款最终要从工资、经营收入或其他收入中支付，而住房又承担基本居住功能，家庭很难通过停止使用来规避。它与许多间接税最大的不同，正在于这种直接性：消费税藏在商品价格里，个人通常感觉不到自己为政府付了多少；房产税则直接告诉家庭，每年要拿出多少钱。 正因为付得清楚，税款用途和财政分配就变成无法回避的问题：钱用在什么上",
+   "out_links": [
+    "systems_and_governance/tax-anchor-and-contract",
+    "systems_and_governance/chinese_government/tech-utopia-second-best",
+    "systems_and_governance/chinese_government/aging-crisis-china-japan",
+    "systems_and_governance/chinese_government/infrastructure-hidden-cost-opportunity-cost",
+    "systems_and_governance/chinese_government/evergrande-crisis-review",
+    "systems_and_governance/chinese_government/affordable-housing-megacities"
+   ]
   },
   {
    "title": "从分布式系统视角，看远程办公的解构、神话与最终收敛",
