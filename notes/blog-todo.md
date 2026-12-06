@@ -109,16 +109,52 @@ A/B/C 框架的应用侧已在 `notes/interview/`（银行 Director 岗位面试
 
 ---
 
-## 草稿：股权财政接不了土地财政的班——存量被社保认领，增量也走不通
+## 草稿：股权财政的幻觉——地方收益不等于全国增量，也接不了土地财政的班
 
 - 位置：`content/blog/systems_and_governance/Chinese_government/股权财政接不了土地财政的班-存量被社保认领-增量也走不通.md`
-- 状态：**原为已发布（`draft: false`），2026-10-31 主动拉回 `draft: true` 做进一步修订**——下次部署会把线上文章下线，改完再翻回 `false` 重新发布（slug 未变，链接不受影响）
+- 状态：**原为已发布（`draft: false`），2026-10-31 主动拉回 `draft: true` 做进一步修订**；2026-12-06 又按 commit `66ebe25` 重写为长文（325 行）并拆出《合肥模式与生产税的悖论》（见下方专节）。题目改为《股权财政的幻觉：地方收益不等于全国增量，也接不了土地财政的班》，slug 仍为 `exit-rights-lag-equity-finance-impossibility`。改完再翻回 `false` 重新发布（文件名未动，公开链接不变）
 - 背景（2026-10-31）：正文与附注两轮重构已完成并合并——附注分红改为"让步→动态天花板→三刀"结构、QE 类比补入"政府是否拥有生产企业决定管道、但可观测性不同"；正文引言收成单一论点、§一 改标题为"土地财政的洞有多大"、§二 删"打发"引文块只留兜底指针＋改 mermaid、§三 合肥改为幸存者偏差＋VC 幂律出清框架、§四 精简为"两个零件＋退出权表＋信任核"、结语去解决方案只留结论
 - 待进一步修订（发布前）：
   - [ ] 附注措辞存疑项：正文/附注里"洞张大的速度远快于天花板收缩的速度"——两端绝对变动量其实可比（缺口 −28.6% vs 利润 −6.3%），拟软化为"两端相向而行、交点正在消失"，尚未定夺
   - [ ] 通读合并后全文，核对 §四 信任段与结语信任核口径一致（"信任宣布不出来 vs 信任是退出权是否被行使的可观测状态"）、交叉引用（零件一/附注/§五）无悬空
   - [ ] 复核数字口径（4.04 万亿已统一为"全部非金融国企利润总额"）、Hugo 构建、翻回 `draft: false` 重新发布
-  - [ ] **翻回 `draft: false` 时必须同步恢复栏目页链接**：`content/blog/systems_and_governance/Chinese_government/_index.md` 里那条 relref 已在拉回草稿时删除（否则生产构建 `REF_NOT_FOUND` 失败）。恢复位置：`## 人口、老龄化与财政挤压` 之前那一段列表的末尾，原文为 `* [股权财政接不了土地财政的班：存量被社保认领，增量也走不通]({{< relref "./股权财政接不了土地财政的班-存量被社保认领-增量也走不通.md" >}})`
+  - [ ] **翻回 `draft: false` 时必须同步恢复栏目页链接**：`content/blog/systems_and_governance/Chinese_government/_index.md` 里那条 relref 已在拉回草稿时删除（否则生产构建 `REF_NOT_FOUND` 失败）。恢复位置：`## 人口、老龄化与财政挤压` 之前那一段列表的末尾，原文链接文字改为新题 `* [股权财政的幻觉：地方收益不等于全国增量，也接不了土地财政的班]({{< relref "./股权财政接不了土地财政的班-存量被社保认领-增量也走不通.md" >}})`；同时给《合肥模式与生产税的悖论》补栏目页 relref。**发布顺序**：本篇正文已用公开链接回指合肥篇，合肥篇未上线会 404，两篇应同轮发布（或先发合肥篇）
+
+---
+
+## 草稿：合肥模式与生产税的悖论（2026-12-06 从股权财政拆出）
+
+- 位置：`content/blog/systems_and_governance/Chinese_government/合肥模式与生产税的悖论-地方理性为什么导致全国错配.md`
+- 状态：`draft: true`；2026-12-06 从《股权财政》拆分单独成篇（commit `66ebe25`），186 行，八节＋结语＋延伸阅读，slug `hefei-model-production-tax-irony`
+- 背景：不评价合肥成败，把问题前移——地方政府为什么愿意用财政资金组织产业落地；结论落在**生产税**（争的是企业本地持续经营的税源，股权只是把项目拉进来的工具）。§三 用 Reward Hacking 解释全国复制、§四 越成功越负和、§六 软预算约束
+- 待办：
+  - [ ] 发布前通读、核对数字口径（三笔投资均为二手媒体口径，只说明量级）、Hugo 构建
+  - [ ] 翻 `draft: false`；与《股权财政》同轮或先于它发布（《股权财政》正文已公开链接回指本篇，本篇未上线会 404）
+  - [ ] `Chinese_government/_index.md` 补本篇 relref
+
+---
+
+## 草稿：戴上镣铐的央行（预期管理两篇之一，2026-12-06 拆分起稿）
+
+- 位置：`content/blog/investment/戴上镣铐的央行-预期管理工具的五次重写.md`
+- 状态：`draft: true`；历史篇全文（156 行，五轮＋小结＋延伸阅读＋事实与来源），slug `shackled-central-bank-five-rewritings`。原《承诺写在哪一层》拆分后的第一篇（commit `8c7d805`），只写 1970s–2024 已定型的五轮，第六轮整体移到第二篇
+- 配套：`notes/fed-expectations-management-outline.md`（v4，198 行）是两篇的总大纲；第二篇《不交点阵：2026 年新任美联储主席的沟通重置与遗留问题》（slug `no-dot-plot-fed-communication-reset-2026`）目前**只有大纲，未建正文**
+- 待办：
+  - [ ] 发布前通读、核对判据（"承诺写在条件层"）与五轮表口径，Hugo 构建
+  - [ ] 翻 `draft: false`；`investment/_index.md` 补链接
+  - [ ] 第二篇：按大纲起稿（已核事实／我们的分析／我们的预测三分），补第一篇缺的制度与政治维度
+
+---
+
+## 草稿：不是逃离，是退出（2026-09-11 起稿，长期搁置）
+
+- 位置：`content/blog/systems_and_governance/不是逃离是退出-论润作为一种个体权利.md`
+- 状态：`draft: true`；154 行，2026-09-13 最后修改后再无进展，slug `exit-as-individual-right`
+- 背景：把"要不要润"换成"我的目标函数与系统默认值是否兼容"；用 Hirschman 的 Exit／Voice／Loyalty 加制度摩擦可定价、退出成本，推出退出权作为 Voice 失效后的最后谈判
+- 关联：`notes/archive/2026-11-07-外资小圈子与归因到个人的年度代价.md` 把"抗辩与救济渠道"（权责对称三条件③）引到本篇，但该话题已判"不写"；本篇自身未被该判定覆盖
+- 待办：
+  - [ ] 决定去留：补完发布，或按 `notes/archive/` 格式归档"决定不写"（先确认与《免于提防的自由》《威权治理系统总纲》的边界不重复）
+  - [ ] 若发布：通读、核对站内链接（开头已链《免于提防的自由》）、翻 `draft: false`、`systems_and_governance/_index.md` 补 relref
 
 ---
 
@@ -131,10 +167,12 @@ A/B/C 框架的应用侧已在 `notes/interview/`（银行 Director 岗位面试
 ### 系列本体（先做完这一组，下面的修订轮显式挂起）
 
 - [ ] 卡 2《先认结构再开药：五类 $(T,R,P,S)$ 排序》——诊断层，全篇最值钱的一张表；靶子是《官僚博弈》L197 的结构标签（囚徒困境 → 猎鹿／保证）
-- [ ] 卡 3《昂贵不等于可分离：信号与筛选》——名下三处（`diploma-opportunity-cost` L71、`architect-communication-protocol` L98/L102、`goodharts-law-protocol-reconstruction` L114）
+- [x] 卡 3《昂贵不等于可分离：信号与筛选》——已发布（2026-10-30）；名下三处（`diploma-opportunity-cost` L71、`architect-communication-protocol` L98/L102、`goodharts-law-protocol-reconstruction` L114）的修订仍挂起
 - [ ] 卡 4《多任务激励》——为什么加一个逆向指标不救你；靶子 `goodharts-law-protocol-reconstruction` L25
 - [ ] 卡 5《谁定规则：机制设计与它的不可能性》——靶子 `mechanism-design-governance` L63
-- [ ] 卡 6《承诺与时间不一致》——补 `goodharts-law-protocol-reconstruction` L99–107 缺的那半句（相机行事占优却得坏均衡，Kydland–Prescott）
+  - 成稿已落 `content/blog/systems_and_governance/game_theory/四条腿的桌子-定规则的人放弃了哪一条.md`（标题取 A 案，`draft: true`，246 行，2026-11-24 最后修改，slug `mechanism-design-who-sets-the-rules`）；**工作区仍有未提交改动**
+  - 发布轮同一 commit：翻 `draft: false`、`game_theory/_index.md` 加"已发布"、执行《破局》L63 修订。大纲与 v1 备份见 `notes/game-theory-series/05-卡5-谁定规则-大纲.md`、`附件-四条腿的桌子-v1开场备份.md`（两者目前均未被 git 跟踪）
+- [x] 卡 6《承诺与时间不一致》——已发布（2026-11-10）；补 `goodharts-law-protocol-reconstruction` L99–107 缺的那半句（相机行事占优却得坏均衡，Kydland–Prescott）
 - [ ] 卡 7《演化与 ESS》——靶子 `proof-of-work-trust-recruitment-endgame` L89/L101（涌现写成玩家意图）
 - [ ] 卡 8《AI 作为玩家》——唯一没有站内旧债要还的一篇
 - [ ] **八篇写完后补回 `game_theory/_index.md` 的逻辑段**（2026-10-24 定：现在这一页只留一段介绍＋"已发布"列表）。要补的是阅读顺序与各篇分工——推迟的理由是那时候排序依据是已验证的事实，现在写出来只是计划。补的时候按 `01` §2.6 那条 section 页约定写（不许出现站内／旧债／靶子／定档，不许写框架层级，不许自夸工艺）。

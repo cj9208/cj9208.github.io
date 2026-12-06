@@ -55,6 +55,15 @@ Personal blog site rendered with Hugo and deployed to GitHub Pages.
 - `notes/reading/` 的阅读笔记文件名以**阅读日期** `YYYY-MM-DD-` 开头（与 `docs/research/` 同一理由：as-of 文档过期不会自己报错）；重命名时同步更新全仓引用与 `digest-article` 技能里的约定。
 - 当一篇 `notes/` 草稿成熟到要发布时，再迁移到 `content/` 对应栏目，并按发布规则补齐 front matter 与站内链接。
 
+## 草稿与 `blog-todo.md` 同步
+判据是文章 front matter 的 `draft`：`draft: true` 即"未发表草稿"。
+
+- **新建** `content/` 下的 `draft: true` 文章时，同一次改动里到 `notes/blog-todo.md` 增加条目（位置、状态、背景/待办）；只建文件不登记不算完成。
+- **未加 front matter、也未进入 git 的文件不算草稿**，只是尚未纳入体系的思路：不登记 todo，先决定去留（补 front matter 并入库，或移到 `notes/` 继续打磨，或删除）。
+- **发布**（翻 `draft: false`）时，同一次改动里把对应条目勾选为 `[x]` 并注明发布日期；改题或改 slug 时同步更新条目。
+- 草稿决定不写时，按 `notes/archive/` 归档，并同步从 todo 的"未完成"中移除，避免僵尸条目。
+- 目标：`blog-todo.md` 始终是 `content/` 下全部未发表草稿的完整清单。需要核对时，用 `draft: true` 扫一遍 `content/`，其集合应与 todo 中未勾选的草稿条目一一对应。
+
 ## 项目决策记录：`docs/decisions/`
 一句话判据：**这份东西会不会被未来的 agent 或未来的自己拿来支撑决策？** 会 → `docs/decisions/`；其中短到可以 always-on 的部分直接写进本文件。不会、只是过程记录 → `notes/`。
 
