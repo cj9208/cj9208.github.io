@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-04T23:09:04+08:00",
+ "generated_at": "2026-12-08T21:11:41+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "21ed7c49f22024b6c302a99b5aa6ac5b6fb88f43",
- "count": 244,
+ "source_fingerprint": "b0466e81188551361c5197040a31e336cd6cc196",
+ "count": 246,
  "articles": [
   {
    "title": "AI 时代的商业困境：从分发共赢到“答案经济”的结构性矛盾",
@@ -713,26 +713,6 @@
    ]
   },
   {
-   "title": "评估框架祛魅：以 Staff 为目标的标准与行动清单",
-   "slug": "staff-standard-action-plan",
-   "url": "https://cj9208.github.io/blog/ai_era_engineering_careers/staff-standard-action-plan/",
-   "path": "ai_era_engineering_careers/staff-standard-action-plan",
-   "dir": "content/blog/ai_era_engineering_careers",
-   "section": "ai_era_engineering_careers",
-   "categories": [
-    "AI-Era Engineering Careers"
-   ],
-   "tags": [
-    "Evaluation Framework",
-    "Staff Level",
-    "Career Strategy"
-   ],
-   "date": "2026-08-16T11:06:48+08:00",
-   "lastmod": "2026-08-16T11:06:48+08:00",
-   "excerpt": "- Career Strategy ×10:护城河、角色定位、FDE 祛魅、防异化 - Engineering Method ×3:研究状态机、契约纪律、编程语言终局 - Communication ×7:分布式沟通、三层思维、同理心、亲密关系 - AI Economics ×3:重力回归、答案经济、契约分离 已覆盖审计师陷阱、算力经济学、Harness Engineering(6 篇)、防御性架",
-   "out_links": []
-  },
-  {
    "title": "存量陷阱与增量现实：基于“个人价值闭环”的职业系统选择",
    "slug": "stagnation-vs-increment-career-choice",
    "url": "https://cj9208.github.io/blog/ai_era_engineering_careers/stagnation-vs-increment-career-choice/",
@@ -811,6 +791,37 @@
     "ai_era_engineering_careers/workplace-decoupling-alignment",
     "systems_and_governance/corporate/samsung-systemic-ulcer",
     "systems_and_governance/corporate/mechanism-design-governance"
+   ]
+  },
+  {
+   "title": "技术负责人的三种能力：有限带宽下的注意力预算",
+   "slug": "tech-leader-attention-budget",
+   "url": "https://cj9208.github.io/blog/ai_era_engineering_careers/tech-leader-attention-budget/",
+   "path": "ai_era_engineering_careers/tech-leader-attention-budget",
+   "dir": "content/blog/ai_era_engineering_careers",
+   "section": "ai_era_engineering_careers",
+   "categories": [
+    "AI-Era Engineering Careers"
+   ],
+   "tags": [
+    "Tech Management",
+    "Engineering Management",
+    "Architecture",
+    "Staff Level"
+   ],
+   "date": "2026-12-08T19:41:24+08:00",
+   "lastmod": "2026-12-08T21:11:35+08:00",
+   "excerpt": "技术负责人常被要求同时具备三种能力：技术攻关、懂业务、团队管理。清单式表述默认带宽无限、能力可线性叠加，但负责人的时间是有限的，三种能力在注意力上互相挤占。真正要回答的是：注意力投在哪、何时切换、何时止损。 三种典型病理可反向定位：只埋头写代码，缺业务与管理；只谈业务，缺技术公信力；只带人，缺对物理失效模式的手感。每种能力都有\"不足\"与\"过度\"两个失效方向。 技术攻关就是做到别人做不到的难题，比如",
+   "out_links": [
+    "ai_era_engineering_careers/hardcore-worship-system-design",
+    "ai_era_engineering_careers/staff-accountability-ai-era",
+    "ai_era_engineering_careers/order-and-system-evolution",
+    "ai_era_engineering_careers/bug-fixer-to-tech-leader",
+    "ai_era_engineering_careers/polya-problem-solving-technical-expert",
+    "ai_era_engineering_careers/complete-architecture-vs-trial-and-error",
+    "ai_era_engineering_careers/distributed-symbiosis-tit-for-tat",
+    "systems_and_governance/48-hour-workweek-paradox",
+    "ai_era_engineering_careers/disenchantment-tech-management"
    ]
   },
   {
@@ -2000,6 +2011,33 @@
    "lastmod": "2026-08-17T15:21:01+08:00",
    "excerpt": "在今天的公共舆论场中，语言正在经历一种奇特的“通货膨胀”。 当美股在科技浪潮的推动下连创新高，媒体的标题赫然写着“上涨式崩盘”；而当西方智库面对中国经济数十年的体量跃升时，也曾发明出“可持续崩溃（Sustainable Collapse）”这种逻辑怪胎。 这些违背常理、莫名其妙的词汇，就像“胖到骨瘦如柴”一样，属于无法兼容的逻辑怪物。它们频繁出现的背后，折射出海内外媒体共同面临的系统性困境：当冰冷",
    "out_links": []
+  },
+  {
+   "title": "戴上镣铐的央行：预期管理工具的五次重写",
+   "slug": "shackled-central-bank-five-rewritings",
+   "url": "https://cj9208.github.io/blog/investment/shackled-central-bank-five-rewritings/",
+   "path": "investment/shackled-central-bank-five-rewritings",
+   "dir": "content/blog/investment",
+   "section": "investment",
+   "categories": [
+    "Investment"
+   ],
+   "tags": [
+    "Macroeconomics",
+    "Federal Reserve",
+    "Game Theory",
+    "Monetary Policy"
+   ],
+   "date": "2026-12-06T21:59:48+08:00",
+   "lastmod": "2026-12-06T22:16:44+08:00",
+   "excerpt": "早期对货币政策的理解里，预期是被动的：政策靠利率和信贷作用于产出与物价，公众的通胀预期跟着实际通胀慢慢调整。Muth（1961）把预期改成前瞻——人们会用一切可得信息，包括对政策的判断，来形成预期。Lucas（1976）进一步指出，政策效果因此取决于它被预期到什么程度；同一项政策被公开预期到，和被突然执行，结果不同。预期从此不再是噪音，而是传导机制的一部分。 这一步把\"管理预期\"变成了一个独立的政",
+   "out_links": [
+    "systems_and_governance/game_theory/tied-hands-credible-commitment",
+    "systems_and_governance/game_theory/costly-signals-are-not-separating",
+    "systems_and_governance/expectation-certainty-civilization",
+    "systems_and_governance/game_theory/discount-factor-retroactive-enforcement",
+    "investment/fiscal-dominance-crash"
+   ]
   },
   {
    "title": "聪明人的自毁，不过是一场人类版的 Reward Hacking",
@@ -3387,7 +3425,7 @@
    ]
   },
   {
-   "title": "股权财政接不了土地财政的班：存量被社保认领，增量也走不通",
+   "title": "股权财政的幻觉：地方收益不等于全国增量，也接不了土地财政的班",
    "slug": "exit-rights-lag-equity-finance-impossibility",
    "url": "https://cj9208.github.io/blog/systems_and_governance/chinese_government/exit-rights-lag-equity-finance-impossibility/",
    "path": "systems_and_governance/chinese_government/exit-rights-lag-equity-finance-impossibility",
@@ -3401,12 +3439,13 @@
     "Macro Transition",
     "State-owned Capital",
     "Exit Rights",
-    "Trust Collapse"
+    "Resource Misallocation"
    ],
    "date": "2026-10-22T09:45:00+08:00",
-   "lastmod": "2026-10-31T22:38:29+08:00",
-   "excerpt": "\"股权财政接棒土地财政\"这个提法近两年被反复提出。它的意思很具体：土地出让金坍塌之后，政府手里还有一笔庞大的国有资本股权——国资平台、政府引导基金直接或间接持有的企业股权——用它来填这个洞。说白了，就是从经营土地变成经营公司：过去卖地，现在当股东。 这个提法站不住。国资股权这条路其实是两问：手里那笔存量能不能拿来填，新的增量能不能造出来。存量先被一个排在财政前面的索取人——社保——认领出局；增量唯",
+   "lastmod": "2026-12-06T22:58:00+08:00",
+   "excerpt": "\"股权财政接棒土地财政\"这个提法近两年被反复提出。它的意思很具体：土地出让金坍塌之后，政府手里还有一笔庞大的国有资本股权——国资平台、政府引导基金直接或间接持有的企业股权——用它来填这个洞。说白了，就是从经营土地变成经营公司：过去卖地，现在当股东。 上一篇《合肥模式与生产税的悖论：地方理性为什么导致全国错配》已经处理了这套叙事里最常被拿来当证据的部分：合肥赚的是产业集群的系统收益（税基与产基），不",
    "out_links": [
+    "systems_and_governance/chinese_government/hefei-model-production-tax-irony",
     "systems_and_governance/chinese_government/no-settlement-social-security",
     "systems_and_governance/chinese_government/no-trading-no-accurate-pricing",
     "systems_and_governance/chinese_government/elastic-authoritarianism-arbitrage",
@@ -3552,6 +3591,35 @@
    "lastmod": "2026-08-27T10:20:00+08:00",
    "excerpt": "医疗体系的核心矛盾，在于如何为全社会最稀缺的资源——医生的脑力与技术——进行定价。两国的系统设计（Spec）在此处分道扬镳。 国内公立医院体制在前端强行管制、严重低估了医生的劳动力资产（例如极廉价的挂号费与诊疗费）。一个培养周期长达 11 年、拥有海量临床经验的主任专家，其面诊价值被强行压制在几十元人民币。 违背规律的代价： 医院和医生作为经济理性人，在核心服务无法明码标价赚钱时，系统为了能量守恒",
    "out_links": []
+  },
+  {
+   "title": "合肥模式与生产税的悖论：地方理性为什么导致全国错配",
+   "slug": "hefei-model-production-tax-irony",
+   "url": "https://cj9208.github.io/blog/systems_and_governance/chinese_government/hefei-model-production-tax-irony/",
+   "path": "systems_and_governance/chinese_government/hefei-model-production-tax-irony",
+   "dir": "content/blog/systems_and_governance/Chinese_government",
+   "section": "systems_and_governance",
+   "categories": [
+    "Systems and Governance"
+   ],
+   "tags": [
+    "Local Government Incentives",
+    "Production Tax",
+    "Industrial Policy",
+    "Reward Hacking",
+    "Soft Budget Constraint",
+    "Resource Misallocation"
+   ],
+   "date": "2026-12-06T22:58:00+08:00",
+   "lastmod": "2026-12-06T22:58:00+08:00",
+   "excerpt": "\"合肥模式\"近两年被反复当作证据使用：地方政府用国资股权投资培育龙头、聚集产业链，于是有人据此论证\"股权财政\"可以接替土地财政。这个论证的第一步往往被跳过——没有先问合肥赚的到底是什么钱，就把\"做成了产业集群\"直接等同于\"股权投资获得了高回报\"。 本文不评价合肥的成败，而是把问题往前挪一格：地方政府为什么愿意用财政资金去组织产业落地？当这套做法被全国普遍采用时会发生什么？答案不在一笔笔股权退出的账",
+   "out_links": [
+    "investment/smart-self-destruction-reward-hacking",
+    "systems_and_governance/productivity-surplus-involution-absurdity",
+    "systems_and_governance/corporate/chinese-involution-runtime",
+    "systems_and_governance/chinese_government/authoritarian-governance-overview",
+    "systems_and_governance/chinese_government/all-in-war-of-attrition"
+   ]
   },
   {
    "title": "从“身份编”到“岗位编”：为什么我们缺乏真正的职业安全感？",
@@ -4607,7 +4675,7 @@
     "ByteDance"
    ],
    "date": "2026-08-06T22:37:54+08:00",
-   "lastmod": "2026-08-17T14:41:13+08:00",
+   "lastmod": "2026-12-06T21:40:51+08:00",
    "excerpt": "近日，据媒体报道，张一鸣在字节跳动内部会议上明确表态：字节跳动不会依靠“蒸馏”（Distillation）技术来提升自研模型能力，即便这会导致现阶段落后于竞争对手，也愿意牺牲短期利益。 这一表态迅速引发行业热议。作为国内用户量最大的 AI 应用“豆包”的母公司，字节跳动此举看似展现了破釜沉舟的研发定力，但若从技术与管理的双重维度审视，这场“禁令”背后有着深层的技术矛盾与组织考量。 在公共舆论中，蒸",
    "out_links": []
   },
