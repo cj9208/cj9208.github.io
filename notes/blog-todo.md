@@ -195,9 +195,9 @@ A/B/C 框架的应用侧已在 `notes/interview/`（银行 Director 岗位面试
 
 ---
 
-## 草稿：技术负责人的三种能力——有限带宽下的注意力预算（2026-12-08 起稿）
+## 草稿：技术负责人的三种能力——从个人贡献到组织杠杆（2026-12-08 起稿）
 
-- 位置：`content/blog/ai_era_engineering_careers/tech-leader-organizational-leverage.md`
+- 位置：`content/blog/ai_era_engineering_careers/技术负责人的三种能力-从个人贡献到组织杠杆.md`
 - 状态：草稿（`draft: true`），待发布；slug `tech-leader-organizational-leverage`
 - 背景（2026-12-08）：对"tech leader 三能力（技术攻关 / 懂业务 / 团队管理）"做综述。主线：中层负责人从个人贡献到组织杠杆——三能力＝三个放大方向，收在"别做组织的万能补丁"。
 - 综述纪律：叙事优先（钩子→三个放大方向→互相挤占/最强即盲区→收束）；每节一个具体例子，结尾一张对照表。
