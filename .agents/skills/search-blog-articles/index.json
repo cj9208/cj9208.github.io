@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-08T21:11:41+08:00",
+ "generated_at": "2026-12-08T21:49:20+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "b0466e81188551361c5197040a31e336cd6cc196",
+ "source_fingerprint": "b606aa75e34089a1a1b2aaf138c7f3413308c017",
  "count": 246,
  "articles": [
   {
@@ -794,10 +794,10 @@
    ]
   },
   {
-   "title": "技术负责人的三种能力：有限带宽下的注意力预算",
-   "slug": "tech-leader-attention-budget",
-   "url": "https://cj9208.github.io/blog/ai_era_engineering_careers/tech-leader-attention-budget/",
-   "path": "ai_era_engineering_careers/tech-leader-attention-budget",
+   "title": "技术负责人的三种能力：从个人贡献到组织杠杆",
+   "slug": "tech-leader-organizational-leverage",
+   "url": "https://cj9208.github.io/blog/ai_era_engineering_careers/tech-leader-organizational-leverage/",
+   "path": "ai_era_engineering_careers/tech-leader-organizational-leverage",
    "dir": "content/blog/ai_era_engineering_careers",
    "section": "ai_era_engineering_careers",
    "categories": [
@@ -810,15 +810,15 @@
     "Staff Level"
    ],
    "date": "2026-12-08T19:41:24+08:00",
-   "lastmod": "2026-12-08T21:11:35+08:00",
-   "excerpt": "技术负责人常被要求同时具备三种能力：技术攻关、懂业务、团队管理。清单式表述默认带宽无限、能力可线性叠加，但负责人的时间是有限的，三种能力在注意力上互相挤占。真正要回答的是：注意力投在哪、何时切换、何时止损。 三种典型病理可反向定位：只埋头写代码，缺业务与管理；只谈业务，缺技术公信力；只带人，缺对物理失效模式的手感。每种能力都有\"不足\"与\"过度\"两个失效方向。 技术攻关就是做到别人做不到的难题，比如",
+   "lastmod": "2026-12-08T21:49:08+08:00",
+   "excerpt": "很多技术最强的人，反而当不好技术负责人。 原因通常不在能力不够，而在他们继续用\"自己解决问题\"的方式工作：难题来了自己上，风险来了自己扛，团队出问题自己补位。短期有效，长期却把组织能力锁死在一个人身上——负责人越忙，团队越依赖，最后所有事都得他推。 技术负责人的价值，不是自己什么都做得了，而是让组织能持续解决更复杂的问题。技术攻关、懂业务、团队管理，就是三个放大的方向：一个放大解决问题的能力，一个",
    "out_links": [
     "ai_era_engineering_careers/hardcore-worship-system-design",
     "ai_era_engineering_careers/staff-accountability-ai-era",
     "ai_era_engineering_careers/order-and-system-evolution",
-    "ai_era_engineering_careers/bug-fixer-to-tech-leader",
     "ai_era_engineering_careers/polya-problem-solving-technical-expert",
     "ai_era_engineering_careers/complete-architecture-vs-trial-and-error",
+    "ai_era_engineering_careers/bug-fixer-to-tech-leader",
     "ai_era_engineering_careers/distributed-symbiosis-tit-for-tat",
     "systems_and_governance/48-hour-workweek-paradox",
     "ai_era_engineering_careers/disenchantment-tech-management"

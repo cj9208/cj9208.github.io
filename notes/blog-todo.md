@@ -197,10 +197,10 @@ A/B/C 框架的应用侧已在 `notes/interview/`（银行 Director 岗位面试
 
 ## 草稿：技术负责人的三种能力——有限带宽下的注意力预算（2026-12-08 起稿）
 
-- 位置：`content/blog/ai_era_engineering_careers/tech-leader-attention-budget.md`
-- 状态：草稿（`draft: true`），待发布；slug `tech-leader-attention-budget`
-- 背景（2026-12-08）：对"tech leader 三能力（技术攻关 / 懂业务 / 内部管理）"做综述。脊柱取"有限带宽下的注意力预算"：三能力零和挤占、按信号动态切换与止损。定位为管理岗能力组合，与《定义AI时代的Staff》（IC 级别跃迁）互补不替代。
-- 综述纪律：不重推机制，只做坐标＋对比＋连接；唯一实质增量为 L3「架构反哺业务可选集」（站内原为真空档）。
+- 位置：`content/blog/ai_era_engineering_careers/tech-leader-organizational-leverage.md`
+- 状态：草稿（`draft: true`），待发布；slug `tech-leader-organizational-leverage`
+- 背景（2026-12-08）：对"tech leader 三能力（技术攻关 / 懂业务 / 团队管理）"做综述。主线：中层负责人从个人贡献到组织杠杆——三能力＝三个放大方向，收在"别做组织的万能补丁"。
+- 综述纪律：叙事优先（钩子→三个放大方向→互相挤占/最强即盲区→收束）；每节一个具体例子，结尾一张对照表。
 - 待办：
   - [ ] 通读、核对站内公开链接与 slug、Hugo 构建
   - [ ] 翻 `draft: false`；`ai_era_engineering_careers/_index.md` 补本篇 relref 条目
