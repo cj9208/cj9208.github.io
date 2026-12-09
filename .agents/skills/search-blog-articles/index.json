@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-09T08:18:03+08:00",
+ "generated_at": "2026-12-09T08:46:34+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "3eb4e4743a4c4a97a3b5c3266c855718bfe3c2d6",
+ "source_fingerprint": "f99fb247e3e523bd283f02de23dfcba0e365ad42",
  "count": 247,
  "articles": [
   {
@@ -471,8 +471,8 @@
     "Staff Level"
    ],
    "date": "2026-12-08T19:41:24+08:00",
-   "lastmod": "2026-12-09T08:17:40+08:00",
-   "excerpt": "先说清楚：这不是一份完备的能力介绍，而是我对\"一个中层技术负责人该具备什么\"的理解。我在企业里的经历并不算好，正因如此，更清楚哪些能力缺了会塌。 很多技术最强的人反而当不好负责人。原因通常不在能力不够，而在他们继续用\"自己解决问题\"的方式工作：难题来了自己上，风险来了自己扛，团队出问题自己补位。短期有效，长期却把组织能力锁死在一个人身上。 我理解的中层，夹在三样东西之间：对上是业务目标，向内是技术",
+   "lastmod": "2026-12-09T08:46:17+08:00",
+   "excerpt": "技术最强的人常当不好负责人，因为他们还在用\"自己解决问题\"的方式工作，最后把组织能力锁死在一个人身上。 我理解的中层，夹在三样东西之间：对上是业务目标，向内是技术系统，向下是团队。技术攻关、懂业务、团队管理，就是这三个放大方向。跨团队影响力和向上沟通我不单列，它们贯穿其中。FDE 像特种兵，单兵深入客户就能打；中层 tech lead 更像带兵的指挥官——衡量你的不是自己多能打，而是这支队伍能不能",
    "out_links": [
     "ai_era_engineering_careers/hardcore-worship-system-design",
     "ai_era_engineering_careers/staff-accountability-ai-era",
@@ -480,6 +480,7 @@
     "ai_era_engineering_careers/polya-problem-solving-technical-expert",
     "ai_era_engineering_careers/complete-architecture-vs-trial-and-error",
     "ai_era_engineering_careers/bug-fixer-to-tech-leader",
+    "ai_era_engineering_careers/fde-consulting-playbook",
     "ai_era_engineering_careers/distributed-symbiosis-tit-for-tat",
     "systems_and_governance/48-hour-workweek-paradox",
     "ai_era_engineering_careers/disenchantment-tech-management"

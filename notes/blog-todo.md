@@ -198,12 +198,12 @@ A/B/C 框架的应用侧已在 `notes/interview/`（银行 Director 岗位面试
 ## 草稿：我理解的中层技术负责人——三条能力主线（2026-12-08 起稿）
 
 - 位置：`content/blog/ai_era_engineering_careers/我理解的中层技术负责人-三条能力主线.md`
-- 状态：草稿（`draft: true`），待发布；slug `mid-level-tech-lead-capabilities`
+- 状态：已发布（`draft: false`，2026-12-09）；slug `mid-level-tech-lead-capabilities`
 - 背景（2026-12-08）：对"tech leader 三能力（技术攻关 / 懂业务 / 团队管理）"做综述。主线：中层负责人从个人贡献到组织杠杆——三能力＝三个放大方向，收在"别做组织的万能补丁"。
 - 综述纪律：叙事优先（钩子→三个放大方向→互相挤占/最强即盲区→收束）；每节一个具体例子，结尾一张对照表。
 - 待办：
-  - [ ] 通读、核对站内公开链接与 slug、Hugo 构建
-  - [ ] 翻 `draft: false`；`ai_era_engineering_careers/_index.md` 补本篇 relref 条目
+  - [x] 通读、核对站内公开链接与 slug、Hugo 构建（2026-12-09）
+  - [x] 翻 `draft: false`；`ai_era_engineering_careers/_index.md` 补本篇 relref 条目（2026-12-09）
 
 ---
 

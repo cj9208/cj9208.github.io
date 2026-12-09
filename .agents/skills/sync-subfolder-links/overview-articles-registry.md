@@ -36,3 +36,10 @@
 - 链接格式: 公开链接 `[《标题》](https://cj9208.github.io/blog/systems_and_governance/<slug>/)`
 
 > 注：该综述以"阅读路径"方式指引，正文不逐篇列链接；加入新文章需以正文叙述语境判断，命中候选时人工确认。
+
+### 我理解的中层技术负责人
+- 目录: content/blog/ai_era_engineering_careers
+- slug: mid-level-tech-lead-capabilities
+- 覆盖目录:
+  - content/blog/ai_era_engineering_careers
+- 链接格式: 公开链接 `[《标题》](https://cj9208.github.io/blog/ai_era_engineering_careers/<slug>/)`
