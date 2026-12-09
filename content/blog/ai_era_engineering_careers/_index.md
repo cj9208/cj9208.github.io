@@ -1,7 +1,7 @@
 ---
 title: "AI-Era Engineering Careers"
 date: 2026-07-18T10:01:28+08:00
-lastmod: 2026-10-11T12:53:26+08:00
+lastmod: 2026-12-09T08:08:33+08:00
 draft: false
 
 categories:
@@ -49,6 +49,7 @@ slug: "career-development"
 * [龙舟破局：从"水上苦力"到"动作工程调试"]({{< relref "./龙舟破局-从水上苦力到动作工程调试.md" >}})
 * [The State Machine of Technical Research: Balancing Exploration and Bounded Execution]({{< relref "./The-State-Machine-of-Technical-Research-Balancing-Exploration-and-Bounded-Execution.md" >}})
 * [完备架构与快速试错：AI 落地双目标冲突的机制设计解法]({{< relref "./完备架构与快速试错-AI落地双目标冲突的机制设计解法.md" >}})
+* [两句被高估的工程名言："过早优化"与"先跑通"如何挡住了架构]({{< relref "./两句被高估的工程名言-过早优化与先跑通如何挡住架构.md" >}})
 * [秩序之重：从系统演进看"变通"的代价]({{< relref "./秩序之重-从系统演进看-变通-的代价.md" >}})
 * [编程语言的终局：从"人肉码农"到"意图流片"]({{< relref "./编程语言的终局-从人肉码农到意图流片.md" >}})
 * [破除"单测无用论"：代码不可测，是架构烂，不是单测错]({{< relref "./破除单测无用论-代码不可测是架构烂不是单测错.md" >}})

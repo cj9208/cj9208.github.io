@@ -204,3 +204,15 @@ A/B/C 框架的应用侧已在 `notes/interview/`（银行 Director 岗位面试
 - 待办：
   - [ ] 通读、核对站内公开链接与 slug、Hugo 构建
   - [ ] 翻 `draft: false`；`ai_era_engineering_careers/_index.md` 补本篇 relref 条目
+
+---
+
+## 草稿：两句被高估的工程名言——过早优化与先跑通如何挡住了架构（2026-12-09 起稿）
+
+- 位置：`content/blog/ai_era_engineering_careers/两句被高估的工程名言-过早优化与先跑通如何挡住架构.md`
+- 状态：已发布（2026-12-09）；slug `two-overrated-engineering-maxims`
+- 背景（2026-12-09）：短文，只拆两句高频名言——Knuth "premature optimization is the root of all evil" 与 Kent Beck "Make it work, make it right, make it fast"——指出被截短、换语境后的误用，收在"该早定的是架构（不可逆的结构决策），不是性能"。
+- 站内关系：与《AI Coding 的防御性进化》接"契约/边界"；与《破除"单测无用论"》接"可测性=架构镜子"；组织层同题交给《完备架构与快速试错》，本文不展开。《The State Machine of Technical Research》的 premature optimization 是"把方案做给错问题"，与 Knuth 原义不对应，故不引用。
+- 待办：
+  - [x] 通读、核对站内公开链接与 slug、Hugo 构建（2026-12-09）
+  - [x] 翻 `draft: false`；`ai_era_engineering_careers/_index.md` 补本篇 relref 条目（2026-12-09）
