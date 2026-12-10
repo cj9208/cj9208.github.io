@@ -216,3 +216,16 @@ A/B/C 框架的应用侧已在 `notes/interview/`（银行 Director 岗位面试
 - 待办：
   - [x] 通读、核对站内公开链接与 slug、Hugo 构建（2026-12-09）
   - [x] 翻 `draft: false`；`ai_era_engineering_careers/_index.md` 补本篇 relref 条目（2026-12-09）
+
+---
+
+## 草稿：The Long-Horizon Gap（harness-engineering 系列第 07 篇，英文，2026-12-10）
+
+- 位置：`content/blog/AI_study/harness-engineering/07-The-Long-Horizon-Gap-Dependency-Chains-Horizon-Compression-and-the-Limits-of-Context-Management.md`
+- 状态：草稿（`draft: true`），2026-12-10 建，未发布。
+- 背景：源自早期 `1.md` 与 long-running research 文件夹（已蒸馏进正文并删除源文件，五-harness 对比矩阵已并入 Synthesis）。作为 harness 系列第 07 篇，把系列从「边界设计」扩展到「时间 / horizon 长度」：核心是 r^H 依赖链 + horizon 压缩（最大空白），并对 02/04 已覆盖的 context 布局只回指、不重复。
+- 待办：
+  - [ ] 用户通读后翻 `draft: false`（`_index.md` 条目与 04 交叉链接已加）。
+  - [ ] §1 的 r^H 表已按 p=0.9/0.95/0.99 重算为示意模型；勿再使用旧 `1.md` 的 0.42/0.33/0.24（与 r=0.61 不自洽）。
+  - [ ] 原文 `1.md` 中无出处的断言（Google 7 天持久化 / 99.999% / 97.3% / trace 3x 等）本篇未采用；如要恢复须先补来源。
+- 关联：`notes/reading/2026-12-10-grok-bot-research-notes/` 去重后，技术路线指向本篇公开 URL。

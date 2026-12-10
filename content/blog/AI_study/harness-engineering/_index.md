@@ -1,7 +1,7 @@
 ---
 title: "Harness Engineering 合集"
 date: 2026-07-17T22:34:14+08:00
-lastmod: 2026-08-27T12:05:00+08:00
+lastmod: 2026-12-10T12:44:57+08:00
 draft: false
 
 categories:
@@ -20,7 +20,7 @@ The harness is the deterministic runtime wrapped around it.
 System reliability comes from better boundaries, not bigger models.
 ```
 
-The six articles progress from *why* to *what* to *how* to *closed-loop*: first arguing why the harness is the real key to reliability, then breaking down its two pillars (context management and deterministic guardrails), and finally landing on closed-loop control and comparator design — the two places where high-stakes systems most often fail.
+The seven articles progress from *why* to *what* to *how* to *closed-loop*, then extend the argument from boundary design to horizon length: first arguing why the harness is the real key to reliability, then breaking down its two pillars (context management and deterministic guardrails), landing on closed-loop control and comparator design, and finally treating the dependency-chain length of long-running agents as a problem that context engineering alone cannot solve.
 
 ## Articles
 
@@ -36,6 +36,8 @@ The six articles progress from *why* to *what* to *how* to *closed-loop*: first 
   Designing the harness like an operating system: deterministic prefix caching as memory layout optimization, unified graceful fallback as distributed exception management.
 * [06 · The Comparator Trap](https://cj9208.github.io/blog/ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails/)
   Why high-stakes domains fail: open-loop toaster designs versus closed-loop control; coding agents succeed because of an observability dividend, not easier tasks.
+* [07 · The Long-Horizon Gap](https://cj9208.github.io/blog/ai_study/harness-engineering/long-horizon-reliability-dependency-chains/)
+  An extension from boundary design to time: success decays as r^H, so context engineering is necessary but not sufficient. Introduces horizon compression as the underbuilt exponential lever, plus durable state, compaction and memory governance, recovery and attribution, and how to evaluate long-horizon systems. Built as the delta on articles 02 and 04, which already own context layout.
 
 ## Related Notes On This Site
 
@@ -44,4 +46,4 @@ This series is the worldview behind several architecture notes here:
 - The RAG orchestration architecture set ([overview](https://cj9208.github.io/blog/ai_study/rag-orchestration-architecture/)) applies these boundary and closed-loop principles to a retrieval-augmented system.
 - [A First-Principles Architecture for Agent Routing and Safety Harnesses](https://cj9208.github.io/blog/ai_study/agent-routing-safety-harness/) restates this series' principles as a formal first-principles derivation.
 
-Suggested order: start with 01 for the core concept, go deep on context with 02 and 04, add production hardening with 03, broaden to the OS view with 05, and close with 06 on the comparator trap in high-stakes domains.
+Suggested order: start with 01 for the core concept, go deep on context with 02 and 04, add production hardening with 03, broaden to the OS view with 05, close with 06 on the comparator trap in high-stakes domains, and extend to long-horizon reliability with 07.

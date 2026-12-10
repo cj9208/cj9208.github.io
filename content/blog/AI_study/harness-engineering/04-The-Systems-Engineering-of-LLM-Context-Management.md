@@ -1,7 +1,7 @@
 ---
 title: "The Systems Engineering of LLM Context Management"
 date: 2026-06-23T22:59:40+08:00
-lastmod: 2026-08-23T21:39:10+08:00
+lastmod: 2026-12-10T12:44:57+08:00
 draft: false
 
 description: "To keep an LLM agent from drowning in its own conversation history during an autonomous development loop, a modern harness must treat the context window like a structured system memory layout."
@@ -36,7 +36,7 @@ $$\text{Static Rules} \rightarrow \text{Tool Catalogs} \rightarrow \text{Project
 
 This locks down the top segment of the prompt sequence, ensuring it remains permanently warm in the provider's server-side **Key-Value (KV) prefix cache** to slash API latency and costs.
 * **The Progress Artifact (`plan.json`):** Instead of allowing the agent to track its to-do list in conversational text, the harness anchors the state to a structured JSON checklist on the local file system. The model reads and updates this file explicitly, offloading massive cognitive weight from the prompt.
-* **Context Re-Hydration & Amnesia Mitigation:** When a context window nears its limit, the harness flushes the LLM session, initializes a clean API container, and re-hydrates the state using only the current codebase state and the `plan.json`. To prevent the model from repeating past mistakes due to the resulting "history amnesia," the harness tracks a local **Directed Acyclic Graph (DAG)** of rejected hypotheses and injects them as hard negative constraints.
+* **Context Re-Hydration & Amnesia Mitigation:** When a context window nears its limit, the harness flushes the LLM session, initializes a clean API container, and re-hydrates the state using only the current codebase state and the `plan.json`. To prevent the model from repeating past mistakes due to the resulting "history amnesia," the harness tracks a local **Directed Acyclic Graph (DAG)** of rejected hypotheses and injects them as hard negative constraints. For the multi-session, long-horizon extension of this pattern — initializer/worker shift changes, crash durability, and approval freeze — see [The Long-Horizon Gap](https://cj9208.github.io/blog/ai_study/harness-engineering/long-horizon-reliability-dependency-chains/).
 
 ---
 
