@@ -229,3 +229,18 @@ A/B/C 框架的应用侧已在 `notes/interview/`（银行 Director 岗位面试
   - [ ] §1 的 r^H 表已按 p=0.9/0.95/0.99 重算为示意模型；勿再使用旧 `1.md` 的 0.42/0.33/0.24（与 r=0.61 不自洽）。
   - [ ] 原文 `1.md` 中无出处的断言（Google 7 天持久化 / 99.999% / 97.3% / trace 3x 等）本篇未采用；如要恢复须先补来源。
 - 关联：`notes/reading/2026-12-10-grok-bot-research-notes/` 去重后，技术路线指向本篇公开 URL。
+
+---
+
+## 计划：Memory 记忆系统（harness-engineering 系列第 08 篇，英文，2026-12-10 起意）
+
+- 状态：**计划（尚未建正文）**。拟作为 `content/blog/AI_study/harness-engineering/` 系列第 08 篇，承接 07《The Long-Horizon Gap》，把系列从「边界设计 / 时间 horizon」扩展到「跨会话持久记忆」。
+- 选题：从第一性原理讲记忆系统——**记忆 = 在固定容量下最小化未来决策损失的有损压缩（率失真视角）**；七条张力（容量 vs 保真 / 写时不知读时 / 稳定 vs 可塑 / 递推误差累积 / 保真 vs 读取代价 / 显式 vs 隐式 / 带增益的反馈环与治理）；六轴设计空间与家族横向；以 RecMem（固定容量隐式向量记忆）为 worked case，收在「**未来相关性先验 + 可删可审治理**才是承重墙」。
+- 写作参考（两个笔记）：
+  - `notes/reading/2026-12-10-memory-systems-first-principles-recmm-notes.md` —— 主分析：第一性原理框架、七张力、六轴、RecMem 咬合与源文数字、参考文献分级。
+  - `notes/reading/2026-10-27-agent-memory-landscape-notes.md` —— 上游骨架：表征 / 控制者 / 时机 / 治理四轴、P1–P6 问题树、家族矩阵、评测不可信性、受监管落地判断（含"删除请求通过率 <1.5%"一手实测）。
+  - （延伸：`notes/reading/2026-10-20-dream-rsi-replay-simulator-notes.md` 负责"dreaming 的支持域 = 已走过的路"这条边界。）
+- 待办：
+  - [ ] 定大纲（可走 `generate-outline`）：确认是综述式长文还是系列 08 单篇；与 02/04/05 已覆盖的 context 布局只回指、不重复。
+  - [ ] 建正文、补 front matter、`draft: true`，并在本条登记路径与 slug。
+  - [ ] 发布轮：翻 `draft: false`、`harness-engineering/_index.md` 加条目、复核交叉链接、Hugo 构建。
