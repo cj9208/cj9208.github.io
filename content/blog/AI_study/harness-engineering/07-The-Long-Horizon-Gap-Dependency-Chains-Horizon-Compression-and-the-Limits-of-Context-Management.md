@@ -1,7 +1,7 @@
 ---
 title: "The Long-Horizon Gap: Dependency Chains, Horizon Compression, and the Limits of Context Engineering"
 date: 2026-12-10T12:44:57+08:00
-lastmod: 2026-12-10T12:53:41+08:00
+lastmod: 2026-12-10T13:01:24+08:00
 draft: true
 
 description: "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thesis from boundary design to horizon length: success decays as r^H, context engineering is necessary but not sufficient, and the exponential lever is lowering the effective number of dependent steps rather than enlarging the window."
@@ -108,7 +108,7 @@ flowchart LR
 
 Compaction is treated as lossless housekeeping until it is measured. The *Compaction Cliff* study (Zerhoudi et al., 2026) quantifies the loss: on twenty production agent configurations, Claude Code's `/compact` on Sonnet 4.6 preserves **53% of safety rules after one compaction round and 10% after five**. A safety rule and an episodic log compete for the same tokens and get summarized at the same rate, but only the rule needs exact wording to remain enforceable. The proposed *Knowledge Triage* operators fix this by type: `TypeCompact` rewrites items under per-type fidelity (2–4× more safety-rule retention than the strongest single-shot LLM compactor, 96% recall across five rounds), `TypeDecompose` partitions oversized topics while replicating in-scope rules across partitions, and `TypeRetrieve` pins in-scope rules ahead of relevance on retrieval.
 
-This forces an explicit reconciliation with the reset-and-rehydrate strategy above. They are competing, not complementary: rehydration discards the working window and rebuilds from external truth, which sidesteps the compaction cliff but pays a full restart and depends on the external artifacts being complete; incremental type-aware compaction preserves continuity but must prove that invariants survive every round. A harness should pick one as primary and use the other only where its failure mode is acceptable.
+This forces an explicit reconciliation with the reset-and-rehydrate strategy above. The two are competing remedies, not complements, and the choice reduces to one question: can the required state be externalized? Rehydration discards the working window and rebuilds from external truth, which sidesteps the compaction cliff but pays a full restart and depends on the external artifacts being complete; incremental type-aware compaction preserves continuity but must prove that invariants survive every round. Pick one as primary and use the other only where its failure mode is acceptable. (Offloading large payloads to disk, frequently listed alongside these, is not a third remedy: it is prevention—it keeps the window from filling—and does nothing once it already has.)
 
 ### Long-term memory and its governance
 
