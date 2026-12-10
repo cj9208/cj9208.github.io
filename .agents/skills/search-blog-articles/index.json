@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T08:46:34+08:00",
+ "generated_at": "2026-12-10T13:46:14+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "f99fb247e3e523bd283f02de23dfcba0e365ad42",
- "count": 247,
+ "source_fingerprint": "5c6df90b0ad444ee859d27a690fbaafbe8f72ffa",
+ "count": 248,
  "articles": [
   {
    "title": "AI 时代的商业困境：从分发共赢到“答案经济”的结构性矛盾",
@@ -471,7 +471,7 @@
     "Staff Level"
    ],
    "date": "2026-12-08T19:41:24+08:00",
-   "lastmod": "2026-12-09T08:46:17+08:00",
+   "lastmod": "2026-12-10T13:46:10+08:00",
    "excerpt": "技术最强的人常当不好负责人，因为他们还在用\"自己解决问题\"的方式工作，最后把组织能力锁死在一个人身上。 我理解的中层，夹在三样东西之间：对上是业务目标，向内是技术系统，向下是团队。技术攻关、懂业务、团队管理，就是这三个放大方向。跨团队影响力和向上沟通我不单列，它们贯穿其中。FDE 像特种兵，单兵深入客户就能打；中层 tech lead 更像带兵的指挥官——衡量你的不是自己多能打，而是这支队伍能不能",
    "out_links": [
     "ai_era_engineering_careers/hardcore-worship-system-design",
@@ -483,7 +483,10 @@
     "ai_era_engineering_careers/fde-consulting-playbook",
     "ai_era_engineering_careers/distributed-symbiosis-tit-for-tat",
     "systems_and_governance/48-hour-workweek-paradox",
-    "ai_era_engineering_careers/disenchantment-tech-management"
+    "ai_era_engineering_careers/disenchantment-tech-management",
+    "ai_era_engineering_careers/dunning-kruger-ticket-driven",
+    "systems_and_governance/corporate/why-non-tech-giant-it-fails",
+    "ai_era_engineering_careers/two-overrated-engineering-maxims"
    ]
   },
   {
@@ -1109,6 +1112,29 @@
    "out_links": []
   },
   {
+   "title": "The Long-Horizon Gap: Dependency Chains, Horizon Compression, and the Limits of Context Engineering",
+   "slug": "long-horizon-reliability-dependency-chains",
+   "url": "https://cj9208.github.io/blog/ai_study/harness-engineering/long-horizon-reliability-dependency-chains/",
+   "path": "ai_study/harness-engineering/long-horizon-reliability-dependency-chains",
+   "dir": "content/blog/AI_study/harness-engineering",
+   "section": "AI_study",
+   "categories": [
+    "AI Study"
+   ],
+   "tags": [
+    "Harness Engineering",
+    "LLM",
+    "AI Agents"
+   ],
+   "date": "2026-12-10T12:44:57+08:00",
+   "lastmod": "2026-12-10T13:01:24+08:00",
+   "excerpt": "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thes",
+   "out_links": [
+    "ai_study/harness-engineering",
+    "ai_study/harness-engineering/the-systems-engineering-of-llm-context-management"
+   ]
+  },
+  {
    "title": "The Algorithm of Compute: Why Modern Agent Harnesses Focus 80% of Their Design on Context Management",
    "slug": "The-Algorithm-of-Compute-Why-Modern-Agent-Harnesses-Focus-80-of-Their-Design-on-Context-Management",
    "url": "https://cj9208.github.io/blog/ai_study/harness-engineering/the-algorithm-of-compute-why-modern-agent-harnesses-focus-80-of-their-design-on-context-management/",
@@ -1166,9 +1192,11 @@
     "LLM"
    ],
    "date": "2026-06-23T22:59:40+08:00",
-   "lastmod": "2026-08-23T21:39:10+08:00",
+   "lastmod": "2026-12-10T13:01:24+08:00",
    "excerpt": "To keep an LLM agent from drowning in its own conversation history during an autonomous development loop, a modern harness must treat the context window like a structured system memory layout. The ult",
-   "out_links": []
+   "out_links": [
+    "ai_study/harness-engineering/long-horizon-reliability-dependency-chains"
+   ]
   },
   {
    "title": "程序员的顶级“偷懒”秘籍：控制论视角的四大底层逻辑与现代 AI 工程实践",
@@ -1972,7 +2000,7 @@
     "LLM"
    ],
    "date": "2026-08-21T21:24:10+08:00",
-   "lastmod": "2026-08-21T21:42:42+08:00",
+   "lastmod": "2026-12-10T12:28:41+08:00",
    "excerpt": "本文想顺着这条线索，提出另一种更进一步的观点：即便“微观硬核”的判断完全成立，甚至把假设推到最乐观的物理极限——假定“全量替代白领”今天彻底成真——大模型基座厂商也未必能把这份生产力盈余装进自己的营收与估值里。 在资本市场的宏大叙事中，以 OpenAI、Anthropic 为代表的大模型巨头，其估值已相继跨过数千亿美元门槛，并全力冲击万亿美元关口。支持这一极高溢价的底层逻辑极其简单且诱人：大模型不",
    "out_links": [
     "investment/ai-bubble-financial-logic",
@@ -4390,9 +4418,10 @@
     "Contract Design"
    ],
    "date": "2026-06-19T15:30:29+08:00",
-   "lastmod": "2026-10-07T22:50:44+08:00",
+   "lastmod": "2026-12-10T12:11:23+08:00",
    "excerpt": "在软件工程与企业架构演进的河流中，“中台平台化（Infra Platformization）”与“业务定制化（Business Customization）”的战争从未停止。 近年来，业界从一窝蜂盲目“建中台”走向集体“拆中台”，业务线抱怨中台响应慢、不灵活，中台则委屈于沦为业务线的“高级外包”和非标需求的泥潭。这绝不仅是一个简单的代码重构问题，而是一场关于机制设计（Mechanism Desig",
    "out_links": [
+    "systems_and_governance/corporate/organizational-restructuring-context-over-control",
     "ai_era_engineering_careers/complete-architecture-vs-trial-and-error"
    ],
    "shorttitle": "约束、契约与博弈"
