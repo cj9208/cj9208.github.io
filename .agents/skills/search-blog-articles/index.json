@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-10T13:46:14+08:00",
+ "generated_at": "2026-12-11T13:12:30+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "5c6df90b0ad444ee859d27a690fbaafbe8f72ffa",
- "count": 248,
+ "source_fingerprint": "db0868d0e5c8bc1aac07cd20572267c94c72ac4f",
+ "count": 250,
  "articles": [
   {
    "title": "AI 时代的商业困境：从分发共赢到“答案经济”的结构性矛盾",
@@ -471,16 +471,16 @@
     "Staff Level"
    ],
    "date": "2026-12-08T19:41:24+08:00",
-   "lastmod": "2026-12-10T13:46:10+08:00",
-   "excerpt": "技术最强的人常当不好负责人，因为他们还在用\"自己解决问题\"的方式工作，最后把组织能力锁死在一个人身上。 我理解的中层，夹在三样东西之间：对上是业务目标，向内是技术系统，向下是团队。技术攻关、懂业务、团队管理，就是这三个放大方向。跨团队影响力和向上沟通我不单列，它们贯穿其中。FDE 像特种兵，单兵深入客户就能打；中层 tech lead 更像带兵的指挥官——衡量你的不是自己多能打，而是这支队伍能不能",
+   "lastmod": "2026-12-10T18:11:17+08:00",
+   "excerpt": "同一个问题，站在不同位置会问出两句话。 需求来了，交付者问\"这单怎么实现、怎么按时闭环、怎么不出错\"；owner 问\"这件事该不该做、做完能不能持续\"。 我理解的中层技术负责人，分水岭就在这一问之差，而不在技能表。绝大多数 IT，包括不少高职级，长期被岗位训练成只回答第一类问题：需求从上游来，你负责正确实现、按时交付。这套\"接单交付\"的逻辑不是能力缺陷，是站位。它能把人焊在流水线上——单子一直有，",
    "out_links": [
-    "ai_era_engineering_careers/hardcore-worship-system-design",
-    "ai_era_engineering_careers/staff-accountability-ai-era",
-    "ai_era_engineering_careers/order-and-system-evolution",
     "ai_era_engineering_careers/polya-problem-solving-technical-expert",
     "ai_era_engineering_careers/complete-architecture-vs-trial-and-error",
     "ai_era_engineering_careers/bug-fixer-to-tech-leader",
     "ai_era_engineering_careers/fde-consulting-playbook",
+    "ai_era_engineering_careers/hardcore-worship-system-design",
+    "ai_era_engineering_careers/staff-accountability-ai-era",
+    "ai_era_engineering_careers/order-and-system-evolution",
     "ai_era_engineering_careers/distributed-symbiosis-tit-for-tat",
     "systems_and_governance/48-hour-workweek-paradox",
     "ai_era_engineering_careers/disenchantment-tech-management",
@@ -1112,7 +1112,7 @@
    "out_links": []
   },
   {
-   "title": "The Long-Horizon Gap: Dependency Chains, Horizon Compression, and the Limits of Context Engineering",
+   "title": "The Long-Horizon Gap: Dependency Chains, Horizon Reduction, and the Limits of Context Engineering",
    "slug": "long-horizon-reliability-dependency-chains",
    "url": "https://cj9208.github.io/blog/ai_study/harness-engineering/long-horizon-reliability-dependency-chains/",
    "path": "ai_study/harness-engineering/long-horizon-reliability-dependency-chains",
@@ -1127,7 +1127,30 @@
     "AI Agents"
    ],
    "date": "2026-12-10T12:44:57+08:00",
-   "lastmod": "2026-12-10T13:01:24+08:00",
+   "lastmod": "2026-12-10T21:09:34+08:00",
+   "excerpt": "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thes",
+   "out_links": [
+    "ai_study/harness-engineering",
+    "ai_study/harness-engineering/the-systems-engineering-of-llm-context-management"
+   ]
+  },
+  {
+   "title": "The Long-Horizon Gap: Dependency Chains, Horizon Reduction, and the Limits of Context Engineering",
+   "slug": "long-horizon-reliability-dependency-chains",
+   "url": "https://cj9208.github.io/blog/ai_study/harness-engineering/long-horizon-reliability-dependency-chains/",
+   "path": "ai_study/harness-engineering/long-horizon-reliability-dependency-chains",
+   "dir": "content/blog/AI_study/harness-engineering",
+   "section": "AI_study",
+   "categories": [
+    "AI Study"
+   ],
+   "tags": [
+    "Harness Engineering",
+    "LLM",
+    "AI Agents"
+   ],
+   "date": "2026-12-10T12:44:57+08:00",
+   "lastmod": "2026-12-10T21:09:34+08:00",
    "excerpt": "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thes",
    "out_links": [
     "ai_study/harness-engineering",
@@ -3057,6 +3080,20 @@
    ]
   },
   {
+   "title": "1",
+   "slug": "1",
+   "url": "https://cj9208.github.io/blog/systems_and_governance/chinese_government/1/",
+   "path": "systems_and_governance/chinese_government/1",
+   "dir": "content/blog/systems_and_governance/Chinese_government",
+   "section": "systems_and_governance",
+   "categories": [],
+   "tags": [],
+   "date": "",
+   "lastmod": "",
+   "excerpt": "近年来，“合肥模式”频频被奉为招商引资的范本：地方政府动用国资撬动龙头、以产业基金与土地资源拉动产业链落地，似乎总结出了一套可复制的打法。然而，喧嚣背后很少有人追问一个更根本的问题——合肥赚的到底是什么钱？地方政府又为何愿意拿真金白银去组织产业落地？ 本文不评判合肥的成败，也不做投资组合的逐笔核算，而是顺着激励机制往下拆解：先看合肥做成了什么、回报从何而来；再看这套打法被全国普遍复制后，会演变成什",
+   "out_links": []
+  },
+  {
    "title": "从新加坡组屋到广州城中村：超大城市平民住房的算账逻辑",
    "slug": "affordable-housing-megacities",
    "url": "https://cj9208.github.io/blog/systems_and_governance/chinese_government/affordable-housing-megacities/",
@@ -3498,8 +3535,8 @@
     "Resource Misallocation"
    ],
    "date": "2026-10-22T09:45:00+08:00",
-   "lastmod": "2026-12-06T22:58:00+08:00",
-   "excerpt": "\"股权财政接棒土地财政\"这个提法近两年被反复提出。它的意思很具体：土地出让金坍塌之后，政府手里还有一笔庞大的国有资本股权——国资平台、政府引导基金直接或间接持有的企业股权——用它来填这个洞。说白了，就是从经营土地变成经营公司：过去卖地，现在当股东。 上一篇《合肥模式与生产税的悖论：地方理性为什么导致全国错配》已经处理了这套叙事里最常被拿来当证据的部分：合肥赚的是产业集群的系统收益（税基与产基），不",
+   "lastmod": "2026-12-11T12:09:50+08:00",
+   "excerpt": "\"股权财政接棒土地财政\"这个提法近两年被反复提出。它的意思很具体：土地出让金坍塌之后，政府手里还有一笔庞大的国有资本股权——国资平台、政府引导基金直接或间接持有的企业股权——用它来填这个洞。说白了，就是从经营土地变成经营公司：过去卖地，现在当股东。 上一篇《合肥模式与属地税制的悖论：地方理性为什么导致全国错配》已经处理了这套叙事里最常被拿来当证据的部分：合肥赚的是产业集群的系统收益（税基与产基），",
    "out_links": [
     "systems_and_governance/chinese_government/hefei-model-production-tax-irony",
     "systems_and_governance/chinese_government/no-settlement-social-security",
@@ -3649,7 +3686,7 @@
    "out_links": []
   },
   {
-   "title": "合肥模式与生产税的悖论：地方理性为什么导致全国错配",
+   "title": "合肥模式与属地税制的悖论：地方理性为什么导致全国错配",
    "slug": "hefei-model-production-tax-irony",
    "url": "https://cj9208.github.io/blog/systems_and_governance/chinese_government/hefei-model-production-tax-irony/",
    "path": "systems_and_governance/chinese_government/hefei-model-production-tax-irony",
@@ -3667,8 +3704,8 @@
     "Resource Misallocation"
    ],
    "date": "2026-12-06T22:58:00+08:00",
-   "lastmod": "2026-12-06T22:58:00+08:00",
-   "excerpt": "\"合肥模式\"近两年被反复当作证据使用：地方政府用国资股权投资培育龙头、聚集产业链，于是有人据此论证\"股权财政\"可以接替土地财政。这个论证的第一步往往被跳过——没有先问合肥赚的到底是什么钱，就把\"做成了产业集群\"直接等同于\"股权投资获得了高回报\"。 本文不评价合肥的成败，而是把问题往前挪一格：地方政府为什么愿意用财政资金去组织产业落地？当这套做法被全国普遍采用时会发生什么？答案不在一笔笔股权退出的账",
+   "lastmod": "2026-12-11T13:11:59+08:00",
+   "excerpt": "\"合肥模式\"近两年被反复当作样板引用：地方政府用国资撬动龙头、用产业基金和土地把产业链拉起来，推动经济发展。这被总结成一套可以复制的招商经验，反复引用，但很少有人先问一个更朴素的问题——合肥赚的到底是什么钱？地方政府又为什么愿意拿财政资金去组织产业落地？ 本文顺着这两个问题往下走：先看它做对了什么、回报从哪里来；再看这套打法被全国普遍采用时会变成什么。答案不在一笔笔股权退出的账面——而要从地方财政",
    "out_links": [
     "investment/smart-self-destruction-reward-hacking",
     "systems_and_governance/productivity-surplus-involution-absurdity",
