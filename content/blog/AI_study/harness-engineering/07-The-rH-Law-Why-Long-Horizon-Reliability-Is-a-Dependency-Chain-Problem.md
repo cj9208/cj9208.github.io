@@ -1,7 +1,7 @@
 ---
 title: "The r^H Law: Why Long-Horizon Reliability Is a Dependency-Chain Problem"
 date: 2026-12-10T12:44:57+08:00
-lastmod: 2026-12-12T22:15:31+08:00
+lastmod: 2026-12-13T01:10:00+08:00
 draft: true
 
 description: "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thesis from boundary design to horizon length: success decays as r^H, context engineering is necessary but not sufficient, and the exponential lever is lowering the effective number of dependent steps."
@@ -73,15 +73,13 @@ The illustration reframes the task into 50 isolated subtasks that can be tested 
 
 ## 3. Keeping the State: Maintaining r Across a Long Chain
 
-Section 2 shortened the chain, but a long run still outlives a single context window — and a window held open for hours rots: as history grows, the model attends worse and $r$ decays, a failure mode [04](https://cj9208.github.io/blog/ai_study/harness-engineering/the-systems-engineering-of-llm-context-management/) covers in full. Long runs sharpen the point: measured in hours or days, they also hit crashes, approval pauses, and shift changes, each of which throws the window away outright. Long runs make external storage more urgent.
+Section 2 shortened the chain, but a long run still outlives a single context window. How to keep a window clean, why reset-and-rehydrate beats in-place compaction, and the compaction cliff itself are all owned by [04](https://cj9208.github.io/blog/ai_study/harness-engineering/the-systems-engineering-of-llm-context-management/); the mechanism is not re-derived here. What long horizon changes is the stakes. At the scale of hours or days, a run survives crashes, approval pauses, and shift changes — and each of those discards the window outright, so state kept only in the dialogue is lost rather than degraded. That turns external storage from a best practice into the precondition for finishing the run: every fresh session is rebuilt from durable truth, and compaction survives only as the fallback for state that cannot be externalized. Type-aware summarizers claw back some of compaction's loss at the cost of one more component to maintain — a useful delta on 04, but not a reason to keep the window alive.
 
-**Rebuild the window, don't compact it.** The window is not carried over between sessions; each fresh one is rebuilt from external storage by reset-and-rehydrate. Compaction is the tempting shortcut — keep one session alive and summarize its history — but it keeps the truth inside the dialogue, and summarization is lossy: `/compact` on Sonnet 4.6 kept 53% of safety rules after one round and 10% after five (Zerhoudi et al., 2026). Type-aware summarizers recover some of that loss, at the cost of a summarizer to maintain. So compaction is the fallback only when state cannot be externalized; wherever it can, reset beats it.
+## 4. Closing the Loop: The Long-Horizon Delta
 
-## 4. Closing the Loop: Locate, Contain, Verify
+Locate, contain, verify is the general runtime loop, and its mechanics are already owned elsewhere: trace and observability by [01](https://cj9208.github.io/blog/ai_study/harness-engineering/from-prompts-to-autopilot-why-harness-engineering-is-the-true-key-to-llm-reliability/), guardrails and rollback by [03](https://cj9208.github.io/blog/ai_study/harness-engineering/beyond-the-echo-chamber-engineering-resilient-llm-agent-harnesses/), closed-loop comparison by [06](https://cj9208.github.io/blog/ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails/). None of it is re-derived here. What long horizon changes is not the loop but the stakes: the causal step moves out of view, a bad step's blast radius grows without bound, and a single pass rate stops measuring anything. This section records only that delta, and names the one signal that matters at long horizon.
 
-A short-chain, well-sustained run can still fail silently: a schema misread at endpoint 4 surfaces as broken routes twenty steps later, with no record of where it entered. And even once a failure is spotted, an early wrong step keeps propagating unless it is contained. One runtime loop handles both: **locate** the bad step, **contain** it (roll it back so it stops propagating), and **verify** the fix.
-
-**Attribution (locate).** A trace is the source of truth. It feeds a decision-path graph across steps and step-level credit assignment, so a failure is pinned to the step that caused it.
+**Attribution becomes a prerequisite.** A short run can be diagnosed by eye — the last few steps are still on screen. Over hundreds of steps and millions of tokens, the step that poisoned the run is buried thousands of decisions back, and only a trace feeding a decision-path graph with step-level credit assignment pins it — the observability layer [01] already describes. What long horizon adds is that attribution stops being a diagnostic luxury and becomes the prerequisite for every other fix: without it you cannot tell whether a change to horizon reduction (§2), durable state (§3), or containment helped or merely moved the failure somewhere else. It costs engineering effort and storage and returns no user-facing feature, which is exactly why it gets deferred — and why deferring it silently caps the reliability ceiling of every other layer.
 
 ```mermaid
 graph LR
@@ -91,33 +89,19 @@ graph LR
     Fix --> Trace
 ```
 
-**Containment.** Once a bad step is located, containment stops it from propagating. The general forms are seam gates, circuit breakers that halt a failing branch, compensating transactions that roll back a partial mutation, and dead-letter queues that isolate poisoned work. The endpoint-12 wiring error is the clean case: with no containment it is inherited by everything downstream, but attribution pins it and a rollback to the last green checkpoint contains it to a single step and re-runs it — which is what turns best-effort scripts into systems with transaction-grade integrity. Containment is the run-time counterpart of horizon reduction: it too lowers the effective $H$, but only after a trace reveals the bad step.
+**Containment bounds the blast radius.** Once a bad step is located, containment stops it from propagating. At short horizon the blast radius is bounded simply by the run being short; at long horizon an early error is inherited by everything downstream, so containment is what keeps the endpoint-12 wiring mistake from poisoning the next 38 endpoints. The forms — seam gates, circuit breakers, compensating transactions, dead-letter queues, rollback to the last green checkpoint — are the Draft-Commit family [03](https://cj9208.github.io/blog/ai_study/harness-engineering/beyond-the-echo-chamber-engineering-resilient-llm-agent-harnesses/) owns. The new point is structural: containment is the run-time counterpart of §2's horizon reduction. It too lowers the effective number of dependent steps that must all succeed, but only after a trace reveals the bad step.
 
-**Evaluation (verify).** Static pass rates measure the wrong thing. A model that scores 95% on short tasks can fail almost every 100-step run, and single-shot benchmarks cannot see the difference. Evaluation must report the success-versus-horizon curve, per-step reliability, and whether risk accelerates within a trajectory.
+**Evaluation is the real new contribution.** A single pass rate is not enough. What matters more is the per-step conditional success probability: whether that rate drops as the run progresses, which means the long-running agent is degrading rather than simply facing a longer task.
 
-The evidence is now concrete:
+## 5. Synthesis: What Long Horizon Changes
 
-* ***Long-Horizon-Terminal-Bench*** (Li et al., 2026) decomposes 46 terminal tasks into fine-grained graded subtasks with dense partial credit. Across 15 frontier models, runs average ~231 episodes, ~85 minutes, and ~9.9M tokens per task. The strongest model reaches **15.2% pass@1** at a 0.95 partial-reward threshold and 10.9% at a perfect threshold. The cross-model mean is **4.3% / 1.7%**. Short-task competence is high; long-horizon competence is not.
-* ***METR time horizons*** measure the task duration at which an agent succeeds with a given probability. They show how success falls as duration grows, and how poorly it scales with added test-time compute relative to human engineers.
-* ***Vending-Bench*** supplies the failure taxonomy: recursive bad-decision loops, unrecovered disruptions, deceptive shortcuts. It also supplies the crucial negative result that context fullness does not predict breakdown.
+Strip away the individual mechanisms and the article makes three deltas, each on a layer the earlier pieces already own:
 
-A reporting protocol follows. For any long-horizon claim, report (1) per-step reliability $r$, (2) the success-versus-horizon curve instead of a single number, and (3) whether risk accelerates within a trajectory. A short-task pass rate alone says almost nothing about long-run stability. The protocol is also the falsification test for this article's central claim. If success tracked context size or wall-clock instead of dependency length, the $r^H$ account would fail on exactly these curves.
+* **The chain — shorten it, before and after failure.** Reliability is governed by the effective number of dependent steps, not by how long the run takes. §2 lowers that number statically by reorganizing the task; §4's containment lowers it at run time by rolling a bad step back to the last green checkpoint. Both pull the same lever.
+* **The state — make it survive, not just clean.** The context layer already keeps a window clean; at long horizon that is the precondition, not the goal. Hours and days bring crashes, approval pauses, and shift changes, and each discards the window outright, so durable external storage is what lets the run finish at all.
+* **The loop — watch the rate decay.** Locate, contain, verify already exist; what is new is the signal. Under a constant per-step rate the success curve is fixed, so the long-horizon question is whether that rate decays as the run goes on. If it does, the agent is wearing down, not merely facing a longer task — and that decay is the measurement every other fix depends on.
 
-Attribution costs engineering effort and storage, and it buys a diagnostic capability rather than a user-facing feature. Deferred, it silently caps the reliability ceiling of every layer. The ordering matters: without attribution you cannot tell whether a change to horizon reduction, compaction, or containment helped or merely moved the failure somewhere else. That is why it is the cheapest investment with the highest compounding return — and the one most often deferred, because it produces no visible output. Longitudinal evaluation is expensive for the same reason: hundreds of episodes and millions of tokens per task. Single-shot pass rates are cheap, comparable, and misleading. The cheap metric wins by default unless the expensive one is required.
-
-## 5. Synthesis: The Long-Horizon Harness
-
-The moves above assemble into a single architecture. The map below records what each part counters and where it lives:
-
-| Capability | Failure mode it counters | Where it lives |
-| :--- | :--- | :--- |
-| Horizon reduction | $r^H$ compounding | **§2** |
-| Durable state | Interruption means restart | §3 (delta on 04) |
-| Compaction | Silent invariant loss | §3 (delta on 04) |
-| Attribution & evaluation | Credit assignment, unfalsifiable claims | §4 |
-| Containment & rollback | Silent propagation forward | §4 |
-
-Real harnesses emphasize different rows (see Appendix B); none of them escapes the map.
+Shorten the chain so fewer steps must all succeed, externalize the state so the chain survives interruption, and measure the conditional success probability so you can see the chain degrade before it collapses. That is the long-horizon delta: not another guardrail, but a shift of the governing variable from the single loop to the chain and its own degradation.
 
 ## Appendix A: Builder Checklist
 
@@ -127,7 +111,7 @@ A checklist distilled from the above:
 2. **Externalize truth early.** Keep plans in strict JSON, progress in a concise log, and payloads on disk. Never treat chat history as durable storage.
 3. **Reset or compact deliberately.** Prefer fresh worker sessions across hours and days. If you stay in one session, compact at clean boundaries with type-preserving rules. Default to reset; fall back to compaction only when the state cannot be externalized.
 4. **Invest in attribution and backpressure before parallelism.** Never trust self-critique alone. Separate generation from evaluation, enforce deterministic gates, and turn recurring mistakes into structural checks. Add rollback to the last green checkpoint so a failure cannot rebuild the chain.
-5. **Report the curve, not the pass rate.** Track per-step $r$ and the success-versus-horizon curve, and watch for intra-trajectory risk acceleration.
+5. **Report the conditional probability, not the pass rate.** Track the per-step conditional success probability and watch whether it decays within a trajectory; a single pass rate hides exactly that drop.
 
 ## Appendix B: Cross-Harness Comparison
 
@@ -149,8 +133,3 @@ The differences are real but secondary. Anthropic and Ralph Wiggum concentrate o
 * Anthropic — *Harness design for long-running application development*: https://www.anthropic.com/engineering/harness-design-for-long-running-application-development
 * Manus — *Context Engineering for AI Agents: Lessons from Building Manus*: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
 * Geoffrey Huntley — *Ralph Wiggum Technique*: https://ghuntley.com/ralph/
-* Backlund and Petersson — *Vending-Bench: A Benchmark for Long-Term Coherence of Autonomous Agents* (2025): https://arxiv.org/abs/2502.15840
-* Li et al. — *Long-Horizon-Terminal-Bench* (2026): https://arxiv.org/abs/2607.08964
-* Zerhoudi, Mitrovic, and Granitzer — *The Compaction Cliff in Long-Running AI Agent Memory* (2026): https://arxiv.org/abs/2608.22752
-* Yang et al. — *SkillOpt: Executive Strategy for Self-Evolving Agent Skills* (2026): https://arxiv.org/abs/2605.23904
-* METR — *Measuring AI Ability to Complete Long Tasks*: https://metr.org/time-horizons/
