@@ -219,9 +219,9 @@ A/B/C 框架的应用侧已在 `notes/interview/`（银行 Director 岗位面试
 
 ---
 
-## 草稿：The Long-Horizon Gap（harness-engineering 系列第 07 篇，英文，2026-12-10）
+## 草稿：The r^H Law（harness-engineering 系列第 07 篇，英文，2026-12-10）
 
-- 位置：`content/blog/AI_study/harness-engineering/07-The-Long-Horizon-Gap-Dependency-Chains-Horizon-Compression-and-the-Limits-of-Context-Management.md`
+- 位置：`content/blog/AI_study/harness-engineering/07-The-rH-Law-Why-Long-Horizon-Reliability-Is-a-Dependency-Chain-Problem.md`
 - 状态：草稿（`draft: true`），2026-12-10 建，未发布。
 - 背景：源自早期 `1.md` 与 long-running research 文件夹（已蒸馏进正文并删除源文件，五-harness 对比矩阵已并入 Synthesis）。作为 harness 系列第 07 篇，把系列从「边界设计」扩展到「时间 / horizon 长度」：核心是 r^H 依赖链 + horizon 压缩（最大空白），并对 02/04 已覆盖的 context 布局只回指、不重复。
 - 待办：

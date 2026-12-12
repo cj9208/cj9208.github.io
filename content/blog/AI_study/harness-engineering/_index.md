@@ -1,7 +1,7 @@
 ---
 title: "Harness Engineering 合集"
 date: 2026-07-17T22:34:14+08:00
-lastmod: 2026-12-10T18:10:28+08:00
+lastmod: 2026-12-12T15:42:45+08:00
 draft: false
 
 categories:
@@ -36,8 +36,8 @@ The seven articles progress from *why* to *what* to *how* to *closed-loop*, then
   Designing the harness like an operating system: deterministic prefix caching as memory layout optimization, unified graceful fallback as distributed exception management.
 * [06 · The Comparator Trap](https://cj9208.github.io/blog/ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails/)
   Why high-stakes domains fail: open-loop toaster designs versus closed-loop control; coding agents succeed because of an observability dividend, not easier tasks.
-* [07 · The Long-Horizon Gap](https://cj9208.github.io/blog/ai_study/harness-engineering/long-horizon-reliability-dependency-chains/)
-  An extension from boundary design to time: success decays as r^H, so context engineering is necessary but not sufficient. Introduces horizon reduction as the underbuilt exponential lever, plus durable state, compaction and memory governance, recovery and attribution, and how to evaluate long-horizon systems. Built as the delta on articles 02 and 04, which already own context layout.
+* [07 · The r^H Law](https://cj9208.github.io/blog/ai_study/harness-engineering/long-horizon-reliability-dependency-chains/)
+  An extension from boundary design to time: once a run lasts hours or days, reliability is governed by the length of the dependency chain, and success decays as r^H. Covers lowering the effective horizon, keeping state across a long chain (durable state, reset vs compaction), and a runtime loop that locates, contains, and verifies failures. A delta on articles 02 and 04, which own the single-loop context layer.
 
 ## Related Notes On This Site
 
