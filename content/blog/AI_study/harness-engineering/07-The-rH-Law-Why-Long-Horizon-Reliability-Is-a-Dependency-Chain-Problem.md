@@ -1,7 +1,7 @@
 ---
 title: "The r^H Law: Why Long-Horizon Reliability Is a Dependency-Chain Problem"
 date: 2026-12-10T12:44:57+08:00
-lastmod: 2026-12-13T01:10:00+08:00
+lastmod: 2026-12-13T14:57:31+08:00
 draft: true
 
 description: "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thesis from boundary design to horizon length: success decays as r^H, context engineering is necessary but not sufficient, and the exponential lever is lowering the effective number of dependent steps."
@@ -17,16 +17,18 @@ tags:
 slug: "long-horizon-reliability-dependency-chains"
 ---
 
-This article extends the [Harness Engineering series](https://cj9208.github.io/blog/ai_study/harness-engineering/) from boundary design to time. Earlier pieces ask what makes a single loop reliable. This one asks what changes when a loop must run for hours or days. The answer is not another guardrail. Once runs get long, the dominant failure is the compounding probability of a long dependency chain, and the decisive variable is how many dependent steps a task forces to run in series.
+This article extends the [Harness Engineering series](https://cj9208.github.io/blog/ai_study/harness-engineering/) from boundary design to time. Earlier pieces ask what makes a single loop reliable. This one asks what changes when a loop must run for hours or days. The observation is that once runs get long, the dominant failure is the compounding probability of a long dependency chain, and the decisive variable is how many dependent steps a task forces to run in series.
 
 The central claim is falsifiable: long-horizon reliability depends primarily on the length of that chain, not on wall-clock time or context size. The unit of analysis moves from the single turn to the chain of decisions that must all be right, and every system below is an attempt to keep that chain from collapsing under its own compounding.
 
-> **A running example.** An agent migrates a 50-endpoint legacy service to a new framework over a six-hour run. The same run can break in three distinct ways, and §2–§4 take one each:
+The series reads the harness through one framework, laid out in [01](https://cj9208.github.io/blog/ai_study/harness-engineering/from-prompts-to-autopilot-why-harness-engineering-is-the-true-key-to-llm-reliability/): the **ETCLOVG** seven-layer taxonomy, mapped one-to-one onto a classic control loop — Execution environment (the plant), Tool interface (the actuator), Context and memory (the state estimator), Lifecycle and orchestration (the controller clock), Observability (the sensors), Verification (the comparator), and Governance (the saturation limiter). Later pieces deepen individual layers: [02](https://cj9208.github.io/blog/ai_study/harness-engineering/the-algorithm-of-compute-why-modern-agent-harnesses-focus-80-of-their-design-on-context-management/) and [04](https://cj9208.github.io/blog/ai_study/harness-engineering/the-systems-engineering-of-llm-context-management/) the Context layer, [03](https://cj9208.github.io/blog/ai_study/harness-engineering/beyond-the-echo-chamber-engineering-resilient-llm-agent-harnesses/) Lifecycle and deterministic guardrails, [06](https://cj9208.github.io/blog/ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails/) the Verification comparator. This article takes the whole seven-layer map as given and asks a single question: when the horizon stretches to hours or days, which layers change, and how?
+
+> **A running example.** An agent migrates a 50-endpoint legacy service to a new framework over a six-hour run. The same run can break in three distinct ways:
 > - **Compounding (§2).** A wiring decision made wrong at endpoint 12 is silently inherited by every later step, so one early error poisons the next 38 endpoints.
 > - **Lost continuity (§3).** The run crashes at endpoint 34. Without durable state it restarts from zero instead of resuming from 33.
-> - **Silent drift (§4: locate, contain).** A schema is misread at endpoint 4, but the broken routes only surface twenty steps later, and nothing in the trace says which step introduced the error.
+> - **Silent drift (§3: attribution, containment).** A schema is misread at endpoint 4, but the broken routes only surface twenty steps later, and nothing in the trace says which step introduced the error.
 
-These map to three engineering responses: **change the chain**, **keep the state**, and **close the loop**. The $r^H$ arithmetic below shows where this compounding comes from.
+The first is answered by reorganizing three layers (§2); the other two are deltas on the remaining four (§3). The $r^H$ arithmetic below shows where this compounding comes from.
 
 ## 1. The r^H Law: Long Is a Dependency Chain
 
@@ -42,7 +44,7 @@ A simple model makes the trade-off visible:
 
 Even at 95% per-step reliability, a level that looks excellent in a demo, a 100-step run has only about a 1-in-170 chance of staying error-free without intermediate correction. Treat $r^H$ as illustrative and directional, not a precise prediction.
 
-The arithmetic leaves two levers: raise $r$, or lower the effective $H$. Raising $r$ comes from stronger models or from keeping $r$ from decaying across a long run; lowering $H$ comes from how the task is organized. Section 2 shortens the chain, section 3 keeps $r$ from decaying, and section 4 closes the loop — locating, containing, and verifying failures.
+The arithmetic leaves exactly two levers, and they organize everything that follows: raise $r$, or lower the effective $H$. Raising $r$ comes from stronger models or from keeping $r$ from decaying across a long run; lowering $H$ comes from how the task is organized. Section 2 lowers $H$ by reorganizing three of the seven layers (E, T, L). Section 3 keeps $r$ from decaying and measures it across the other four (C, O, G, V). Section 4 collapses it onto a single closing claim.
 
 ## 2. Changing the Chain: Horizon Reduction
 
@@ -50,10 +52,10 @@ The compounding failure above is not really about the 50 endpoints. It is about 
 
 Horizon reduction lowers the number of dependent steps $H$ by changing how a task is organized, not how demanding it is; it is not satisfied by declaring partial success "done". The naive chain migrates endpoints one at a time, so each adds a dependent step; even at $r = 0.95$ a 50-step chain succeeds with probability $0.95^{50} \approx 8\%$.
 
-Two common moves that shorten the chain:
+In the ETCLOVG map, horizon reduction is not a new layer. It is what long horizon does to three of them — the **Tool interface (T)**, **Lifecycle and orchestration (L)**, and **Execution environment (E)** — turning each from a single-loop helper into chain-shortening machinery. Two common moves:
 
-* **Action abstraction** (fewer steps). Wrap build, typecheck, test, and rollback into one `migrate_and_verify` tool. Five fragile decisions become one atomic step with one failure surface.
-* **Planner–Worker split** (independent chains). A frontier model maps the dependencies once and emits isolated per-endpoint specs. Cheaper workers migrate endpoints in parallel sandboxes.
+* **Action abstraction (T, fewer steps).** Wrap build, typecheck, test, and rollback into one `migrate_and_verify` tool. Five fragile decisions become one atomic step with one failure surface, and the Tool layer absorbs what would otherwise be five separate chances to fail.
+* **Planner–Worker split (L + E, independent chains).** A frontier model maps the dependencies once and emits isolated per-endpoint specs; cheaper workers migrate endpoints in parallel sandboxes. Orchestration (L) fans the serial chain out, and the Execution environment (E) isolates each worker so one failure cannot reach another.
 
 ```mermaid
 flowchart LR
@@ -65,21 +67,29 @@ flowchart LR
     subgraph Reduced ["Reduced: plan, fan out, gate at each seam"]
         direction LR
         Plan["1. Planner: dependency map"] --> Fan["2. Isolated workers + atomic tools"]
-        Fan --> Gate{"3. Seam gate (§4)"}
+        Fan --> Gate{"3. Seam gate (§3)"}
     end
 ```
 
-The illustration reframes the task into 50 isolated subtasks that can be tested independently and re-run until each passes, so the serial chain collapses to a 3-step backbone — reliability moves from $0.95^{50}$ toward $0.95^3$.
+The illustration reframes the task into 50 isolated subtasks that can be tested independently and re-run until each passes, so the serial chain collapses to a 3-step backbone — reliability moves from $0.95^{50}$ toward $0.95^3$. That is the long-horizon change to E, T, and L: the same layers, doing new work on the chain's shape. The remaining four layers are not about the chain's shape but about keeping $r$ from decaying along it and seeing that it has — section 3.
 
-## 3. Keeping the State: Maintaining r Across a Long Chain
+## 3. What Long Horizon Changes in the Rest of the Stack
 
-Section 2 shortened the chain, but a long run still outlives a single context window. How to keep a window clean, why reset-and-rehydrate beats in-place compaction, and the compaction cliff itself are all owned by [04](https://cj9208.github.io/blog/ai_study/harness-engineering/the-systems-engineering-of-llm-context-management/); the mechanism is not re-derived here. What long horizon changes is the stakes. At the scale of hours or days, a run survives crashes, approval pauses, and shift changes — and each of those discards the window outright, so state kept only in the dialogue is lost rather than degraded. That turns external storage from a best practice into the precondition for finishing the run: every fresh session is rebuilt from durable truth, and compaction survives only as the fallback for state that cannot be externalized. Type-aware summarizers claw back some of compaction's loss at the cost of one more component to maintain — a useful delta on 04, but not a reason to keep the window alive.
+Section 2 covered E, T, and L, because horizon reduction is precisely the long-horizon change to the action side. The four remaining layers — Context (C), Observability (O), Governance (G), Verification (V) — do not reshape the chain. They change what the harness must guarantee so that $r$ holds across it, and so that you can tell when it does not. The table is the full seven-layer sweep in one view, the first three rows pointing back to §2; the paragraphs after it argue the four that follow.
 
-## 4. Closing the Loop: The Long-Horizon Delta
+| Layer (control role) | Short-horizon | Long-horizon shift | Lever |
+| :--- | :--- | :--- | :--- |
+| Execution sandbox (E · plant) | Isolates one worker | Isolates parallel workers, so the fan-out cannot cross-contaminate | lower $H$ (§2) |
+| Tool interface (T · actuator) | Thin wrappers over commands | Action abstraction folds fragile steps into one atomic tool | lower $H$ (§2) |
+| Lifecycle / orchestration (L · controller clock) | One loop at a time | Planner–worker fan-out with a gate at each seam | lower $H$ (§2) |
+| Context / memory (C · state estimator) | External storage and reset-from-truth already standard | Interruptions discard the window outright → external truth moves from routine to the precondition for finishing | defend $r$ |
+| Observability (O · sensors) | Last few steps still on screen; diagnosed by eye | The poisoned step is buried thousands of decisions back → step-level attribution becomes the prerequisite for every other fix | enables all |
+| Governance / guardrails (G · saturation limiter) | Blast radius bounded by the run being short | An early error is inherited downstream → guardrails must also contain, cutting the chain at run time | lower $H$ |
+| Verification / comparator (V · comparator) | A single pass rate | Per-step conditional success probability; watch whether it decays across the run | measure $r$ |
 
-Locate, contain, verify is the general runtime loop, and its mechanics are already owned elsewhere: trace and observability by [01](https://cj9208.github.io/blog/ai_study/harness-engineering/from-prompts-to-autopilot-why-harness-engineering-is-the-true-key-to-llm-reliability/), guardrails and rollback by [03](https://cj9208.github.io/blog/ai_study/harness-engineering/beyond-the-echo-chamber-engineering-resilient-llm-agent-harnesses/), closed-loop comparison by [06](https://cj9208.github.io/blog/ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails/). None of it is re-derived here. What long horizon changes is not the loop but the stakes: the causal step moves out of view, a bad step's blast radius grows without bound, and a single pass rate stops measuring anything. This section records only that delta, and names the one signal that matters at long horizon.
+**Context management (C): from best practice to precondition.** Context management is already routine at short horizon — a plan in strict JSON, progress in a concise log, a reset-and-rehydrate loop. What long horizon changes is not the tooling but its necessity: the interruption rate rises, and the cost of losing the window rises with it. At the scale of hours or days, a run survives crashes, approval pauses, and shift changes, and each of those discards the window outright rather than letting it degrade, so state kept only in the dialogue is gone, not stale. That turns external storage from a best practice into the precondition for finishing the run: every fresh session is rebuilt from durable truth, reset is the default, and [04](https://cj9208.github.io/blog/ai_study/harness-engineering/the-systems-engineering-of-llm-context-management/) compaction survives only as the fallback for state that cannot be externalized. Type-aware summarizers claw back some of compaction's loss at the cost of one more component to maintain — a useful delta on [04](https://cj9208.github.io/blog/ai_study/harness-engineering/the-systems-engineering-of-llm-context-management/), but not a reason to keep the window alive. This defends $r$; it does not lower $H$.
 
-**Attribution becomes a prerequisite.** A short run can be diagnosed by eye — the last few steps are still on screen. Over hundreds of steps and millions of tokens, the step that poisoned the run is buried thousands of decisions back, and only a trace feeding a decision-path graph with step-level credit assignment pins it — the observability layer [01] already describes. What long horizon adds is that attribution stops being a diagnostic luxury and becomes the prerequisite for every other fix: without it you cannot tell whether a change to horizon reduction (§2), durable state (§3), or containment helped or merely moved the failure somewhere else. It costs engineering effort and storage and returns no user-facing feature, which is exactly why it gets deferred — and why deferring it silently caps the reliability ceiling of every other layer.
+**Observability (O): from diagnostic to prerequisite.** A short run can be diagnosed by eye — the last few steps are still on screen. Over hundreds of steps and millions of tokens, the step that poisoned the run is buried thousands of decisions back, and only a trace feeding a decision-path graph with step-level credit assignment pins it — the observability layer [01](https://cj9208.github.io/blog/ai_study/harness-engineering/from-prompts-to-autopilot-why-harness-engineering-is-the-true-key-to-llm-reliability/) already describes. What long horizon adds is that attribution stops being a diagnostic luxury and becomes the prerequisite for every other fix: without it you cannot tell whether a change to horizon reduction (§2), context management, or guardrails helped or merely moved the failure somewhere else. It costs engineering effort and storage and returns no user-facing feature, which is exactly why it gets deferred — and why deferring it silently caps the reliability ceiling of every other layer.
 
 ```mermaid
 graph LR
@@ -89,19 +99,15 @@ graph LR
     Fix --> Trace
 ```
 
-**Containment bounds the blast radius.** Once a bad step is located, containment stops it from propagating. At short horizon the blast radius is bounded simply by the run being short; at long horizon an early error is inherited by everything downstream, so containment is what keeps the endpoint-12 wiring mistake from poisoning the next 38 endpoints. The forms — seam gates, circuit breakers, compensating transactions, dead-letter queues, rollback to the last green checkpoint — are the Draft-Commit family [03](https://cj9208.github.io/blog/ai_study/harness-engineering/beyond-the-echo-chamber-engineering-resilient-llm-agent-harnesses/) owns. The new point is structural: containment is the run-time counterpart of §2's horizon reduction. It too lowers the effective number of dependent steps that must all succeed, but only after a trace reveals the bad step.
+**Guardrails (G): from prevention to containment.** Once a bad step is located, containment stops it from propagating. At short horizon the blast radius is bounded simply by the run being short; at long horizon an early error is inherited by everything downstream, so containment is what keeps the endpoint-12 wiring mistake from poisoning the next 38 endpoints. The forms — seam gates, circuit breakers, compensating transactions, dead-letter queues, rollback to the last green checkpoint — are the Draft-Commit family [03](https://cj9208.github.io/blog/ai_study/harness-engineering/beyond-the-echo-chamber-engineering-resilient-llm-agent-harnesses/) owns. The new point is structural: containment is the run-time counterpart of §2's horizon reduction. It too lowers the effective number of dependent steps that must all succeed, but only after a trace reveals the bad step — which is why attribution comes first.
 
-**Evaluation is the real new contribution.** A single pass rate is not enough. What matters more is the per-step conditional success probability: whether that rate drops as the run progresses, which means the long-running agent is degrading rather than simply facing a longer task.
+**Closed-loop comparison (V): from a pass rate to a conditional rate.** The comparison layer [06](https://cj9208.github.io/blog/ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails/) already covers how to judge a run; long horizon changes what the judgement has to measure. A single pass rate is not enough, because it conflates a task that is merely longer with an agent that is wearing down. What matters is the per-step conditional success probability — whether it drops as the run progresses. Under a constant per-step rate the success curve is fixed by $r^H$, so a decaying rate is the signature of a long-running agent degrading rather than a longer task. That decay is the signal the series has not yet named, and the measurement every other fix depends on.
 
-## 5. Synthesis: What Long Horizon Changes
+## 4. Synthesis: One Law, Two Levers, One Signal
 
-Strip away the individual mechanisms and the article makes three deltas, each on a layer the earlier pieces already own:
+Section 2 lowers $H$ by reorganizing E, T, and L; section 3 defends $r$ and measures it across C, O, G, and V. The whole article therefore reduces to a single testable claim: long horizon adds neither a new layer nor a new vocabulary — the seven are the ones the series already named — it changes which lever dominates, and adds one signal, the conditional success rate, that shows you which is happening.
 
-* **The chain — shorten it, before and after failure.** Reliability is governed by the effective number of dependent steps, not by how long the run takes. §2 lowers that number statically by reorganizing the task; §4's containment lowers it at run time by rolling a bad step back to the last green checkpoint. Both pull the same lever.
-* **The state — make it survive, not just clean.** The context layer already keeps a window clean; at long horizon that is the precondition, not the goal. Hours and days bring crashes, approval pauses, and shift changes, and each discards the window outright, so durable external storage is what lets the run finish at all.
-* **The loop — watch the rate decay.** Locate, contain, verify already exist; what is new is the signal. Under a constant per-step rate the success curve is fixed, so the long-horizon question is whether that rate decays as the run goes on. If it does, the agent is wearing down, not merely facing a longer task — and that decay is the measurement every other fix depends on.
-
-Shorten the chain so fewer steps must all succeed, externalize the state so the chain survives interruption, and measure the conditional success probability so you can see the chain degrade before it collapses. That is the long-horizon delta: not another guardrail, but a shift of the governing variable from the single loop to the chain and its own degradation.
+A short run can ship on a clean window and a good per-step rate. A long run cannot: the chain compounds, the window is discarded, and a single pass rate hides the decay. Shorten the chain so fewer steps must all succeed, externalize the state so the chain survives interruption, and report the conditional rate so you can see the chain degrade before it collapses. That is the long-horizon delta: not another guardrail, but a shift of the governing variable from the single loop to the chain and its own degradation.
 
 ## Appendix A: Builder Checklist
 
@@ -115,7 +121,7 @@ A checklist distilled from the above:
 
 ## Appendix B: Cross-Harness Comparison
 
-The systems below place their emphasis differently, but the shape of the solution is the same.
+The systems below place their emphasis differently, but the shape of the solution is the same. Where §3's table compares short against long horizon, this one compares systems against each other — same shape, different axis.
 
 | Harness / System | Durable state & memory | Loop / session strategy | Context & tool control | Verification |
 | :--- | :--- | :--- | :--- | :--- |
