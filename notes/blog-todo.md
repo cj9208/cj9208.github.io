@@ -247,6 +247,19 @@ A/B/C 框架的应用侧已在 `notes/interview/`（银行 Director 岗位面试
 
 ---
 
+## 草稿：晋升是验证，不是选拔——两种人才管理取向的成本账（2026-12-12 起稿）
+
+- 位置：`content/blog/systems_and_governance/corporate/晋升是验证不是选拔-两种人才管理取向的成本账.md`
+- 状态：草稿（`draft: true`），2026-12-12 建，未发布；slug `promotion-verification-vs-selection`
+- 背景（2026-12-12）：由 `3.md`（已移至 `notes/promotion-orientation-raw-draft.md`）压缩成的短对照文。原长稿的"标准缺位 / 评价权集中 / 退出机制"主线已于 2026-12-11 归档（`notes/archive/2026-12-11-tencent-promotion-defense-cancellation.md`），本篇不重开那条论证，只做"发展导向 vs 筛选导向"的对照与成本核算。
+- 站内关系：重复部分一律引用不重述——信息透明引《组织架构的系统重构》、材料包装引《职场的解耦与紧耦合》、评委会初衷与 PDD 引《神话的黄昏》《走出工单驱动》、Tenure 引《工业第一会自动结出科学霸权吗》、外企岗位制引《从身份编到岗位编》。
+- 增量：把“验证”与“名额竞争”分开（能力验证由标准+培养义务承担，名额由预算/编制与跨团队校准承担），并回应“委员会防一言堂”与“名额硬约束”两个反例。
+- 待办：
+  - [ ] 用户通读后决定去留；若发布，翻 `draft: false`、复核站内公开链接与 slug、`systems_and_governance/_index.md` 或 `corporate` 上级索引补 relref、Hugo 构建。
+  - [ ] 发布前补一节“适用边界”或明确局限：外企观察为单一样本，Tenure 与岗位制只作制度参照。
+
+---
+
 ## 草稿：金融产品的风险体检——空间、时间与激励（2026-12-13 起稿）
 
 - 位置：`content/blog/investment/金融产品的风险体检-空间时间与激励.md`
