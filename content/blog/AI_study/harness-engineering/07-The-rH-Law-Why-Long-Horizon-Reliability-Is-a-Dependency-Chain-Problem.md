@@ -1,7 +1,7 @@
 ---
 title: "The r^H Law: Why Long-Horizon Reliability Is a Dependency-Chain Problem"
 date: 2026-12-10T12:44:57+08:00
-lastmod: 2026-12-15T13:39:43+08:00
+lastmod: 2026-12-15T19:44:04+08:00
 draft: false
 
 description: "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thesis from boundary design to horizon length: success decays as r^H, context engineering is necessary but not sufficient, and the exponential lever is lowering the effective number of dependent steps."
@@ -19,7 +19,7 @@ slug: "long-horizon-reliability-dependency-chains"
 
 This article extends the [Harness Engineering series](https://cj9208.github.io/blog/ai_study/harness-engineering/) from boundary design to time. [01](https://cj9208.github.io/blog/ai_study/harness-engineering/from-prompts-to-autopilot-why-harness-engineering-is-the-true-key-to-llm-reliability/) introduced the **ETCLOVG** seven-layer framework and laid out each layer; later pieces deepened individual layers ([02](https://cj9208.github.io/blog/ai_study/harness-engineering/the-algorithm-of-compute-why-modern-agent-harnesses-focus-80-of-their-design-on-context-management/)/[04](https://cj9208.github.io/blog/ai_study/harness-engineering/the-systems-engineering-of-llm-context-management/) Context, [03](https://cj9208.github.io/blog/ai_study/harness-engineering/beyond-the-echo-chamber-engineering-resilient-llm-agent-harnesses/) Lifecycle and deterministic guardrails, [06](https://cj9208.github.io/blog/ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails/) Verification). This piece takes that map as given and asks a single question: what changes when **a run must last hours or days**? The key observation is that once runs get long, the dominant failure is the compounding probability of a long dependency chain, and the decisive variable is how many dependent steps a task forces to run in series.
 
-Section 1 derives the $r^H$ law and the two levers it leaves — lower the effective $H$, or keep $r$ from decaying. Section 2 covers the layers that lower $H$ (E, T, L, G), section 3 the layers that defend and measure $r$ (C, O, V), and section 4 closes with the synthesis.
+Section 1 derives the $r^H$ law and the two levers it leaves — lower the effective $H$ (**horizon reduction**) or keep $r$ from decaying (**reliability preservation**). Section 2 covers horizon reduction across E, T, L, and G; section 3 covers reliability preservation across C, O, and V; and section 4 closes with the synthesis.
 
 ## 1. The r^H Law: Long Is a Dependency Chain
 
@@ -37,7 +37,7 @@ Even at 95% per-step reliability, a level that looks excellent in a demo, a 100-
 
 The arithmetic leaves exactly two levers:
 
-* **Raise $r$** — stronger models, or harness choices that keep $r$ from decaying over a long run.
+* **Preserve $r$** — harness choices that keep $r$ from decaying over a long run; call this **reliability preservation**. Stronger base models raise $r$ itself, but that is upstream of harness design.
 * **Lower the effective $H$** — reorganize the task so fewer steps depend on each other; call this **horizon reduction**.
 
 ## 2. Changing the Chain: Horizon Reduction
@@ -66,9 +66,9 @@ flowchart LR
 
 The illustration shows how the arithmetic changes. The 50 serial endpoints become 50 short, isolated subtasks that can be tested and retried independently, so the chain collapses to a short plan–fan-out–gate backbone; the 50-step product is no longer paid in one pass, and residual risk sits at the gates and the integration seams.
 
-## 3. What Long Horizon Changes in the Rest of the Stack
+## 3. Defending the Rate: Reliability Preservation
 
-The three remaining layers do not reshape the chain. They address what happens after $H$ is lowered: long runs lose state across interruptions (C), bury the step that broke $r$ (O), and hide a decaying $r$ behind a single pass rate (V).
+Reliability preservation does not reshape the chain; it keeps $r$ from decaying and makes that decay visible. The three remaining layers address what happens after $H$ is lowered: long runs lose state across interruptions (C), bury the step that broke $r$ (O), and hide a decaying $r$ behind a single pass rate (V).
 
 **Context management (C): durability is the precondition.** Context management techniques — structured plans, concise progress logs, reset-and-rehydrate loops — are routine at short horizon. At long horizon durability becomes a precondition: crashes, approval pauses, and shift changes discard the window outright, so external truth must survive what the window cannot — durability matters more than cleanliness. Both Anthropic's long-running harness (`feature_list.json`, progress log, `init.sh`, git) and OpenAI's agent-first repository (versioned execution plans with progress and decision logs) make this concrete: the artifact, not the window, is the system of record.
 
@@ -78,7 +78,7 @@ The three remaining layers do not reshape the chain. They address what happens a
 
 ## 4. Synthesis: One Law, Two Levers, One Signal
 
-Long horizon adds neither a new layer nor a new vocabulary — the seven ETCLOVG layers are the ones the series already named. What changes is which lever dominates and what must be measured: lowering $H$ across E, T, L, and G becomes the exponential move, while C and O keep $r$ from decaying and V measures how well it does through the conditional success rate.
+Long horizon adds neither a new layer nor a new vocabulary — the seven ETCLOVG layers are the ones the series already named. What changes is which lever dominates and what must be measured: horizon reduction across E, T, L, and G becomes the exponential move, while reliability preservation across C, O, and V keeps $r$ from decaying and measures how well it does through the conditional success rate.
 
 The seven layers in one view, with the lever each pulls:
 
@@ -88,11 +88,11 @@ The seven layers in one view, with the lever each pulls:
 | Tool interface (T · actuator) | Thin wrappers over commands | Action abstraction folds fragile steps into one atomic tool | lower $H$ (§2) |
 | Lifecycle / orchestration (L · controller clock) | One loop at a time | Planner–worker fan-out with a gate at each seam | lower $H$ (§2) |
 | Governance / guardrails (G · saturation limiter) | Blast radius bounded by the run being short | An early error is inherited downstream → guardrails must also contain, cutting the chain at run time | lower $H$ (§2) |
-| Context / memory (C · state estimator) | External storage and reset-from-truth already standard | Interruptions discard the window outright → external truth moves from routine to the precondition for finishing | defend $r$ |
+| Context / memory (C · state estimator) | External storage and reset-from-truth already standard | Interruptions discard the window outright → external truth moves from routine to the precondition for finishing | preserve $r$ (§3) |
 | Observability (O · sensors) | Recent steps still in trace; easy to localize | The poisoned step is buried thousands of decisions back → step-level attribution becomes the prerequisite for every other fix | enables all |
 | Verification / comparator (V · comparator) | A single pass rate | Per-step conditional success probability; watch whether it decays across the run | measure $r$ |
 
-A short run can ship on a clean window and a good per-step rate. A long run cannot: the chain compounds, the window is discarded, and a single pass rate hides the decay. Lower the chain so fewer steps must all succeed, externalize the state so it survives interruption, and report the conditional rate so decay is visible before collapse. The long-horizon delta is not another mechanism, but a shift of the governing variable from the single loop to the chain and its own degradation.
+A short run can ship on a clean window and a good per-step rate. A long run cannot: the chain compounds, the window is discarded, and a single pass rate hides the decay. Lower the chain so fewer steps must all succeed, preserve $r$ by externalizing the state so it survives interruption, and report the conditional rate so decay is visible before collapse. The long-horizon delta is not another mechanism, but a shift of the governing variable from the single loop to the chain and its own degradation.
 
 ## Appendix A: Builder Checklist
 
