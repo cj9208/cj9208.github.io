@@ -1,7 +1,7 @@
 # Blog 写作待办
 
 > 只记录**未完成**的草稿与写作计划；完成后直接从清单移除，日期留在 git commit / `notes/archive/`。
-> 当前 `content/` 下 `draft: true` 的 5 篇文章与本清单「草稿」一节一一对应。
+> 当前 `content/` 下 `draft: true` 的 6 篇文章与本清单「草稿」一节一一对应。
 
 ---
 
@@ -43,6 +43,15 @@
   - [ ] 发布前补"适用边界"/局限：外企观察为单一样本，Tenure 与岗位制只作制度参照
   - [ ] 若发布：翻 `draft: false`、复核站内公开链接与 slug、`systems_and_governance/_index.md` 或 `corporate` 上级索引补 relref、Hugo 构建
 
+### harness-engineering 08：Memory 记忆系统（英文）
+- 位置：`content/blog/AI_study/harness-engineering/08-Memory-Is-Compression-Why-Agent-Memory-Is-Bounded-by-Its-Future-Relevance-Prior.md`
+- 标题：Memory Is Compression: Why Agent Memory Is Bounded by Its Future-Relevance Prior（slug `memory-is-compression-future-relevance-prior`）
+- 定位：方案 A，正文 1–4（第一性原理 / 七张力 / 六轴与家族）+ 开放问题 5；RecMem 例子放 Appendix A，标注为 illustration 而非 evidence；讲跨 run 的持久层，与 02/04/05 的上下文内布局、07 的任务内 durable state 区分；暂不纳入 n=1 删除实测与 Raw-RAG 反证
+- 参考笔记：`notes/reading/2026-12-10-memory-systems-first-principles-recmm-notes.md`、`notes/reading/2026-10-27-agent-memory-landscape-notes.md`、`notes/reading/2026-10-20-dream-rsi-replay-simulator-notes.md`
+- 待办：
+  - [ ] 发布前通读、核对二手引用（Bemula / OWASP ASI06 / STALE / 有损记忆 / sleep-time / 2603.07670 等）并补一手确认；RecMem 与 Raw-RAG 已核
+  - [ ] 发布轮：翻 `draft: false`、`harness-engineering/_index.md` 加条目并替换 `(TO DO) 08 · Memory`、复核交叉链接、Hugo 构建
+
 ---
 
 ## 写作计划（未建正文）
@@ -66,10 +75,3 @@
   - [ ] 《信任的终结与重生》L164：同上限定
   - [ ] 知乎标注：《分布式共生》L20、《零余量》L17、《缓冲垫》L17
 
-### harness-engineering 08：Memory 记忆系统（英文，尚未建正文）
-- 拟承接 07，从第一性原理讲记忆系统（率失真视角、七张力、六轴与家族横向、RecMem worked case）
-- 参考笔记：`notes/reading/2026-12-10-memory-systems-first-principles-recmm-notes.md`、`notes/reading/2026-10-27-agent-memory-landscape-notes.md`、`notes/reading/2026-10-20-dream-rsi-replay-simulator-notes.md`
-- 待办：
-  - [ ] 定大纲：综述式长文还是系列 08 单篇；与 02/04/05 的 context 布局只回指不重复
-  - [ ] 建正文、补 front matter、`draft: true`、登记路径与 slug
-  - [ ] 发布轮：翻 `draft: false`、`harness-engineering/_index.md` 加条目、复核交叉链接、Hugo 构建
