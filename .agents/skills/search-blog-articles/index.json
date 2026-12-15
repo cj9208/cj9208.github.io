@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-15T12:51:33+08:00",
+ "generated_at": "2026-12-15T13:44:29+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "a90b1feb279b6dacc91d940a7f608d4f15d2009f",
- "count": 250,
+ "source_fingerprint": "63587c24681903dc370113b910e3a2c50ebb38f6",
+ "count": 249,
  "articles": [
   {
    "title": "AI 时代的商业困境：从分发共赢到“答案经济”的结构性矛盾",
@@ -497,16 +497,16 @@
     "Staff Level"
    ],
    "date": "2026-12-08T19:41:24+08:00",
-   "lastmod": "2026-12-10T13:46:10+08:00",
-   "excerpt": "技术最强的人常当不好负责人，因为他们还在用\"自己解决问题\"的方式工作，最后把组织能力锁死在一个人身上。 我理解的中层，夹在三样东西之间：对上是业务目标，向内是技术系统，向下是团队。技术攻关、懂业务、团队管理，就是这三个放大方向。跨团队影响力和向上沟通我不单列，它们贯穿其中。FDE 像特种兵，单兵深入客户就能打；中层 tech lead 更像带兵的指挥官——衡量你的不是自己多能打，而是这支队伍能不能",
+   "lastmod": "2026-12-10T18:11:17+08:00",
+   "excerpt": "同一个问题，站在不同位置会问出两句话。 需求来了，交付者问\"这单怎么实现、怎么按时闭环、怎么不出错\"；owner 问\"这件事该不该做、做完能不能持续\"。 我理解的中层技术负责人，分水岭就在这一问之差，而不在技能表。绝大多数 IT，包括不少高职级，长期被岗位训练成只回答第一类问题：需求从上游来，你负责正确实现、按时交付。这套\"接单交付\"的逻辑不是能力缺陷，是站位。它能把人焊在流水线上——单子一直有，",
    "out_links": [
-    "ai_era_engineering_careers/hardcore-worship-system-design",
-    "ai_era_engineering_careers/staff-accountability-ai-era",
-    "ai_era_engineering_careers/order-and-system-evolution",
     "ai_era_engineering_careers/polya-problem-solving-technical-expert",
     "ai_era_engineering_careers/complete-architecture-vs-trial-and-error",
     "ai_era_engineering_careers/bug-fixer-to-tech-leader",
     "ai_era_engineering_careers/fde-consulting-playbook",
+    "ai_era_engineering_careers/hardcore-worship-system-design",
+    "ai_era_engineering_careers/staff-accountability-ai-era",
+    "ai_era_engineering_careers/order-and-system-evolution",
     "ai_era_engineering_careers/distributed-symbiosis-tit-for-tat",
     "systems_and_governance/48-hour-workweek-paradox",
     "ai_era_engineering_careers/disenchantment-tech-management",
@@ -1153,7 +1153,7 @@
     "AI Agents"
    ],
    "date": "2026-12-10T12:44:57+08:00",
-   "lastmod": "2026-12-14T23:05:03+08:00",
+   "lastmod": "2026-12-15T13:39:43+08:00",
    "excerpt": "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thes",
    "out_links": [
     "ai_study/harness-engineering",
@@ -4889,36 +4889,6 @@
    "out_links": []
   },
   {
-   "title": "不是逃离，是退出：论“润”作为一种个体权利",
-   "slug": "exit-as-individual-right",
-   "url": "https://cj9208.github.io/blog/systems_and_governance/exit-as-individual-right/",
-   "path": "systems_and_governance/exit-as-individual-right",
-   "dir": "content/blog/systems_and_governance",
-   "section": "systems_and_governance",
-   "categories": [
-    "Systems and Governance"
-   ],
-   "tags": [
-    "Migration Strategy",
-    "Institutional Friction",
-    "Individual Rights"
-   ],
-   "date": "2026-09-11T13:46:45+08:00",
-   "lastmod": "2026-09-13T11:28:28+08:00",
-   "excerpt": "“要不要润”是一个被普遍误置的问题。它预设了国家之间存在一套可排序的优劣坐标，个体只需找到排名最高的那一格。但任何经历过真实权衡的人都会发现，这个问题在数学上无解——因为“更好”缺少统一的度量衡：一个在 A 系统损失心理带宽、在 B 系统损失职业天花板的人，无法通过任何加权公式得到唯一解。 可解的问题不是“哪里更好”，而是 “我的目标函数，与这套系统的默认值（System Defaults）是否兼",
-   "out_links": [
-    "systems_and_governance/freedom-from-vigilance",
-    "systems_and_governance/order-compliance-mobilization",
-    "systems_and_governance/global-server-list-tradeoff-friction",
-    "systems_and_governance/chinese_government/macro-transition-individual-strategy",
-    "systems_and_governance/singapore-tech-middle-class",
-    "systems_and_governance/declarative-imperative-governance",
-    "systems_and_governance/why-we-need-welfare-state",
-    "systems_and_governance/meritocracy-to-social-pua"
-   ],
-   "shorttitle": "不是逃离，是退出"
-  },
-  {
    "title": "从预期理论到社会秩序：规则的确定性如何塑造文明与冷漠",
    "slug": "expectation-certainty-civilization",
    "url": "https://cj9208.github.io/blog/systems_and_governance/expectation-certainty-civilization/",
@@ -5106,7 +5076,7 @@
     "Platform Regulation"
    ],
    "date": "2026-11-21T11:38:42+08:00",
-   "lastmod": "2026-11-23T23:10:58+08:00",
+   "lastmod": "2026-11-24T08:32:54+08:00",
    "excerpt": "机制设计把提问方向反过来：不再给定规则算结果，而是给定结果反推规则，于是目标写成四条性质——一条管东西归谁（事后效率），三条管钱怎么走（说真话、自愿参加、不贴钱）。Myerson–Satterthwaite 证明后三条一起守住时，第一条必然让，而漏掉那笔的损失全落在买卖双方只差一点的那档交易上——钱由最弱的一方垫付。反过来，换一条腿放弃，得到的是四种不同的机制，而声明放弃的那条与实际付账的那条可以",
    "out_links": [
     "systems_and_governance/game_theory/tied-hands-credible-commitment",

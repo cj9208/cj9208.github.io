@@ -1,7 +1,7 @@
 # Blog 写作待办
 
 > 只记录**未完成**的草稿与写作计划；完成后直接从清单移除，日期留在 git commit / `notes/archive/`。
-> 当前 `content/` 下 `draft: true` 的 6 篇文章与本清单「草稿」一节一一对应。
+> 当前 `content/` 下 `draft: true` 的 5 篇文章与本清单「草稿」一节一一对应。
 
 ---
 
@@ -29,13 +29,6 @@
   - [ ] 发布前通读、核对判据（"承诺写在条件层"）与五轮表口径，Hugo 构建
   - [ ] 翻 `draft: false`；`investment/_index.md` 补链接
   - [ ] 第二篇《不交点阵：2026 年新任美联储主席的沟通重置与遗留问题》（slug `no-dot-plot-fed-communication-reset-2026`）目前只有大纲，需按大纲起稿（已核事实／我们的分析／我们的预测三分）
-
-### 不是逃离，是退出：论"润"作为一种个体权利
-- 位置：`content/blog/systems_and_governance/不是逃离是退出-论润作为一种个体权利.md`
-- 状态：2026-09-11 起稿，长期搁置
-- 待办：
-  - [ ] 决定去留：补完发布，或按 `notes/archive/` 格式归档"决定不写"（先确认与《免于提防的自由》《威权治理系统总纲》边界不重复）
-  - [ ] 若发布：通读、核对站内链接、翻 `draft: false`、`systems_and_governance/_index.md` 补 relref
 
 ### 四条腿的桌子：定规则的人放弃了哪一条（博弈论系列卡 5）
 - 位置：`content/blog/systems_and_governance/game_theory/四条腿的桌子-定规则的人放弃了哪一条.md`（slug `mechanism-design-who-sets-the-rules`）
@@ -80,11 +73,3 @@
   - [ ] 定大纲：综述式长文还是系列 08 单篇；与 02/04/05 的 context 布局只回指不重复
   - [ ] 建正文、补 front matter、`draft: true`、登记路径与 slug
   - [ ] 发布轮：翻 `draft: false`、`harness-engineering/_index.md` 加条目、复核交叉链接、Hugo 构建
-
-### 思考：什么是乘法工作、什么是加法工作（2026-11-20）
-- [ ] 把"做乘法端的事"从例子推进到可逐件事跑的判据；**暂不写文章**，先用候选判据扫一周真实工作验证，再决定是否重开归档
-- 候选判据与残差：`notes/archive/2026-11-20-architecture-multiplier-and-presence.md`（概念已并入 `ai-coding-evolution` §五）
-- 口径护栏：乘法只描述工作性质，不作个人价值标签
-
-### 杂项
-- [ ] 单例 tag 历史存量（约 280 个）收敛：仅当想让 `/tags/` 页面承担导航功能时才做
