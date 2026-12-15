@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-15T13:44:29+08:00",
+ "generated_at": "2026-12-15T21:16:31+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "63587c24681903dc370113b910e3a2c50ebb38f6",
+ "source_fingerprint": "016436a73fba2807eb274f569f802d6da5f54ae9",
  "count": 249,
  "articles": [
   {
@@ -497,8 +497,8 @@
     "Staff Level"
    ],
    "date": "2026-12-08T19:41:24+08:00",
-   "lastmod": "2026-12-10T18:11:17+08:00",
-   "excerpt": "同一个问题，站在不同位置会问出两句话。 需求来了，交付者问\"这单怎么实现、怎么按时闭环、怎么不出错\"；owner 问\"这件事该不该做、做完能不能持续\"。 我理解的中层技术负责人，分水岭就在这一问之差，而不在技能表。绝大多数 IT，包括不少高职级，长期被岗位训练成只回答第一类问题：需求从上游来，你负责正确实现、按时交付。这套\"接单交付\"的逻辑不是能力缺陷，是站位。它能把人焊在流水线上——单子一直有，",
+   "lastmod": "2026-12-15T19:51:00+08:00",
+   "excerpt": "同一个问题，站在不同位置会问出两句话。需求来了，交付者问\"这单怎么实现、怎么按时闭环、怎么不出错\"；owner 问\"这件事该不该做、做完能不能持续\"。 我理解的中层技术负责人，分水岭就在这一问之差，而不在技能表。绝大多数 IT，包括不少高职级，长期被岗位训练成只回答第一类问题：需求从上游来，你负责正确实现、按时交付。这套\"接单交付\"的逻辑不是能力缺陷，是站位。它能把人焊在流水线上——单子一直有，你",
    "out_links": [
     "ai_era_engineering_careers/polya-problem-solving-technical-expert",
     "ai_era_engineering_careers/complete-architecture-vs-trial-and-error",
@@ -508,6 +508,7 @@
     "ai_era_engineering_careers/staff-accountability-ai-era",
     "ai_era_engineering_careers/order-and-system-evolution",
     "ai_era_engineering_careers/distributed-symbiosis-tit-for-tat",
+    "ai_era_engineering_careers",
     "systems_and_governance/48-hour-workweek-paradox",
     "ai_era_engineering_careers/disenchantment-tech-management",
     "ai_era_engineering_careers/dunning-kruger-ticket-driven",
@@ -1153,7 +1154,7 @@
     "AI Agents"
    ],
    "date": "2026-12-10T12:44:57+08:00",
-   "lastmod": "2026-12-15T13:39:43+08:00",
+   "lastmod": "2026-12-15T19:44:04+08:00",
    "excerpt": "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thes",
    "out_links": [
     "ai_study/harness-engineering",
@@ -1162,6 +1163,32 @@
     "ai_study/harness-engineering/the-systems-engineering-of-llm-context-management",
     "ai_study/harness-engineering/beyond-the-echo-chamber-engineering-resilient-llm-agent-harnesses",
     "ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails"
+   ]
+  },
+  {
+   "title": "Memory Is Compression: Why Agent Memory Is Bounded by Its Future-Relevance Prior",
+   "slug": "memory-is-compression-future-relevance-prior",
+   "url": "https://cj9208.github.io/blog/ai_study/harness-engineering/memory-is-compression-future-relevance-prior/",
+   "path": "ai_study/harness-engineering/memory-is-compression-future-relevance-prior",
+   "dir": "content/blog/AI_study/harness-engineering",
+   "section": "AI_study",
+   "categories": [
+    "AI Study"
+   ],
+   "tags": [
+    "Harness Engineering",
+    "LLM",
+    "AI Agents"
+   ],
+   "date": "2026-12-15T19:47:26+08:00",
+   "lastmod": "2026-12-15T20:03:17+08:00",
+   "excerpt": "Agent memory is not a storage problem. Under a bounded decision-time capacity, every memory system is a lossy compressor of an unbounded past, and its ceiling is set by the quality of its future-relev",
+   "out_links": [
+    "ai_study/harness-engineering",
+    "ai_study/harness-engineering/the-algorithm-of-compute-why-modern-agent-harnesses-focus-80-of-their-design-on-context-management",
+    "ai_study/harness-engineering/the-systems-engineering-of-llm-context-management",
+    "ai_study/harness-engineering/harness-as-os-reasonix",
+    "ai_study/harness-engineering/long-horizon-reliability-dependency-chains"
    ]
   },
   {
@@ -4671,33 +4698,6 @@
    "lastmod": "2026-08-23T21:39:10+08:00",
    "excerpt": "在现代科技大厂或高精尖组织里，每天都在上演一出荒诞的幕间剧：一个手握高薪、背景光鲜的正式员工（FTE），正愁眉苦脸地盯着工单系统，与外包服务人员进行着长达数小时的拉扯。 起因可能只是一个极其常规的 IT 设备配置。在正常的工程逻辑下，这种高频、重复的流程早该被一段自动化脚本一键解决，并在遇到新坑时不断优化、沉淀为组织的基建。然而现实却是：每一次设备更换、每一次权限申请，永远是纯手动的刀耕火种。 伴",
    "out_links": []
-  },
-  {
-   "title": "晋升是验证，不是选拔：两种人才管理取向的成本账",
-   "slug": "promotion-verification-vs-selection",
-   "url": "https://cj9208.github.io/blog/systems_and_governance/corporate/promotion-verification-vs-selection/",
-   "path": "systems_and_governance/corporate/promotion-verification-vs-selection",
-   "dir": "content/blog/systems_and_governance/corporate",
-   "section": "systems_and_governance",
-   "categories": [
-    "Organizational Systems"
-   ],
-   "tags": [
-    "Career Strategy",
-    "Tech Management",
-    "Organizational Design",
-    "Information Asymmetry"
-   ],
-   "date": "2026-12-12T16:02:00+08:00",
-   "lastmod": "2026-12-13T10:25:00+08:00",
-   "excerpt": "近期关于腾讯取消晋升答辩的讨论（公开信息有限，本文只取它作为引子），提供了一次重新审视组织人才评价机制的机会。一些内部员工对此表示欢迎，理由是终于不必再花大量时间准备晋升材料和答辩。 这反而引出一个问题：如果晋升答辩只是为了验证员工是否具备下一职级的能力，为什么需要如此多的额外准备？员工平时的工作成果，为什么不能直接作为评价依据，而要在考核季重新组织材料、包装成果、向评委证明自己？ 这背后可能不只",
-   "out_links": [
-    "systems_and_governance/corporate/organizational-restructuring-context-over-control",
-    "ai_era_engineering_careers/workplace-decoupling-alignment",
-    "systems_and_governance/corporate/google-technical-bureaucracy",
-    "systems_and_governance/industrial-first-science-hegemony",
-    "systems_and_governance/chinese_government/identity-post-career-security"
-   ]
   },
   {
    "title": "论迹不论心：用系统级法治，拆解互联网巨头的“安全伪善”",

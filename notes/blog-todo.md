@@ -1,7 +1,7 @@
 # Blog 写作待办
 
 > 只记录**未完成**的草稿与写作计划；完成后直接从清单移除，日期留在 git commit / `notes/archive/`。
-> 当前 `content/` 下 `draft: true` 的 6 篇文章与本清单「草稿」一节一一对应。
+> 当前 `content/` 下 `draft: true` 的 5 篇文章与本清单「草稿」一节一一对应。
 
 ---
 
@@ -35,13 +35,6 @@
 - 相关：`notes/game-theory-series/05-卡5-谁定规则-大纲.md`、`附件-四条腿的桌子-v1开场备份.md`（均未入库）；**工作区有未提交改动**
 - 待办：
   - [ ] 发布轮同一 commit：翻 `draft: false`、`game_theory/_index.md` 加"已发布"、执行《破局》L63 修订
-
-### 晋升是验证，不是选拔：两种人才管理取向的成本账
-- 位置：`content/blog/systems_and_governance/corporate/晋升是验证不是选拔-两种人才管理取向的成本账.md`（slug `promotion-verification-vs-selection`）
-- 待办：
-  - [ ] 用户通读后决定去留
-  - [ ] 发布前补"适用边界"/局限：外企观察为单一样本，Tenure 与岗位制只作制度参照
-  - [ ] 若发布：翻 `draft: false`、复核站内公开链接与 slug、`systems_and_governance/_index.md` 或 `corporate` 上级索引补 relref、Hugo 构建
 
 ### harness-engineering 08：Memory 记忆系统（英文）
 - 位置：`content/blog/AI_study/harness-engineering/08-Memory-Is-Compression-Why-Agent-Memory-Is-Bounded-by-Its-Future-Relevance-Prior.md`
