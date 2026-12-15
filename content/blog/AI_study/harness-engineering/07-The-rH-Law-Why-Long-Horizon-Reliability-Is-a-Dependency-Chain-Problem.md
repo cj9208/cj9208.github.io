@@ -1,7 +1,7 @@
 ---
 title: "The r^H Law: Why Long-Horizon Reliability Is a Dependency-Chain Problem"
 date: 2026-12-10T12:44:57+08:00
-lastmod: 2026-12-15T13:14:57+08:00
+lastmod: 2026-12-15T13:39:43+08:00
 draft: false
 
 description: "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thesis from boundary design to horizon length: success decays as r^H, context engineering is necessary but not sufficient, and the exponential lever is lowering the effective number of dependent steps."
@@ -73,14 +73,6 @@ The three remaining layers do not reshape the chain. They address what happens a
 **Context management (C): durability is the precondition.** Context management techniques — structured plans, concise progress logs, reset-and-rehydrate loops — are routine at short horizon. At long horizon durability becomes a precondition: crashes, approval pauses, and shift changes discard the window outright, so external truth must survive what the window cannot — durability matters more than cleanliness. Both Anthropic's long-running harness (`feature_list.json`, progress log, `init.sh`, git) and OpenAI's agent-first repository (versioned execution plans with progress and decision logs) make this concrete: the artifact, not the window, is the system of record.
 
 **Observability (O): step-level attribution is the prerequisite.** In a short run the failing step is still in the recent trace; but in a long run, it is buried thousands of decisions back, and only step-level attribution — the trace and decision-path graph — pins it. At long horizon attribution becomes the prerequisite for every other fix: without it you cannot tell whether a change to horizon reduction, context, or verification helped or merely moved the failure. The surface must also be machine-readable: OpenAI's agent-first setup, for example, gives Codex its own per-worktree logs, metrics, and traces so it can diagnose changes without a human relaying them. It ships no user-facing feature, which is why it gets deferred — and why deferring it silently caps every other layer.
-
-```mermaid
-graph LR
-    Trace["Trace as source of truth"] --> Graph["Decision-path graph"]
-    Graph --> Credit["Step-level credit assignment"]
-    Credit --> Fix["Targeted fix in the right cell"]
-    Fix --> Trace
-```
 
 **Verification (V): measure whether $r$ decays.** The comparison layer [06](https://cj9208.github.io/blog/ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails/) covers how to judge a run; long horizon changes what must be measured. A single pass rate conflates a task that is merely longer with an agent that is wearing down; what matters is the per-step conditional success probability and whether it decays as the run progresses. Under a constant per-step rate the curve is fixed by $r^H$ (consecutive pass rates give the conditional rate directly: $r_{H+1} = P_{H+1}/P_H$), so a decay is a signal of degradation — one that separates a longer task from a decaying agent.
 
