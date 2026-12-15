@@ -1,8 +1,8 @@
 ---
 title: "The r^H Law: Why Long-Horizon Reliability Is a Dependency-Chain Problem"
 date: 2026-12-10T12:44:57+08:00
-lastmod: 2026-12-14T23:05:03+08:00
-draft: true
+lastmod: 2026-12-15T13:14:57+08:00
+draft: false
 
 description: "Once an agent must run for hours or days, the dominant failure stops being a missing guardrail and becomes the compounding probability of a long dependency chain. This article extends the harness thesis from boundary design to horizon length: success decays as r^H, context engineering is necessary but not sufficient, and the exponential lever is lowering the effective number of dependent steps."
 summary: "Success decays as r^H. Context engineering is necessary but not sufficient; the exponential lever is reducing the effective number of dependent steps (horizon reduction)."
@@ -42,12 +42,12 @@ The arithmetic leaves exactly two levers:
 
 ## 2. Changing the Chain: Horizon Reduction
 
-The compounding failure above is not really about the number of steps. It is about their **serial dependency**: each decision becomes a premise for the next. Take a concrete case: an agent migrating a 50-endpoint legacy service to a new framework, one endpoint per dependent step. The naive chain migrates endpoints one at a time, so each adds a dependent step; even at $r = 0.95$, the 50-step chain succeeds with probability $0.95^{50} \approx 8\%$. Horizon reduction works by reorganizing the task, not by making it less demanding.
+The compounding failure above is not really about the number of steps. It is about their **serial dependency**: each decision becomes a premise for the next. Take a concrete case: an agent migrating a 50-endpoint legacy service to a new framework, one endpoint per dependent step. The naive harness migrates endpoints one at a time, so each adds a dependent step; even at $r = 0.95$, the 50-step chain succeeds with probability $0.95^{50} \approx 8\%$. Horizon reduction works by reorganizing the task, not by making it less demanding.
 
-In the ETCLOVG map, horizon reduction is not a new layer. It is what long horizon does to four of them — the **Tool interface (T)**, **Lifecycle and orchestration (L)**, and **Execution environment (E)** at design time, and **Governance (G)** at run time — turning each from a single-loop helper into chain-shortening machinery. Three representative moves, applied to the migration case:
+Horizon reduction is not a new layer. It reassigns work to four existing layers — the **Tool interface (T)**, **Lifecycle and orchestration (L)**, and **Execution environment (E)** at design time, and **Governance (G)** at run time — turning each from a single-loop helper into chain-shortening machinery. Three representative moves, applied to the migration case:
 
-* **Action abstraction (T, fewer steps).** Fold several fragile steps into one atomic tool — here, wrapping build, typecheck, test, and rollback into a single `migrate_and_verify` tool. The five decisions collapse into one failure surface, and the Tool layer absorbs what would otherwise be five separate chances to fail.
-* **Planner–Worker split (L + E, independent chains).** In this migration, a frontier model maps the dependencies once and emits isolated per-endpoint specs; cheaper workers migrate endpoints in parallel sandboxes. Orchestration (L) fans the serial chain out, and the Execution environment (E) isolates each worker so one failure cannot reach another. This only works where the dependency map really splits cleanly.
+* **Action abstraction (T, fewer steps).** Fold several fragile steps into one atomic tool — here, wrapping build, typecheck, test, and rollback into a single `migrate_and_verify` tool. The five serial steps collapse into one failure surface, and the Tool layer absorbs what would otherwise be five separate chances to fail.
+* **Planner–Worker split (L + E, independent chains).** In this migration, a frontier model maps the dependencies once and emits isolated per-endpoint specs; cheaper workers migrate endpoints in parallel sandboxes. Orchestration (L) fans the serial chain out, and the Execution environment (E) isolates each worker so one failure cannot reach another, turning one 50-step chain into 50 short, independently retryable chains. This only works where the dependency map really splits cleanly — Anthropic's parallel-Claude experiment shows the boundary: independent failing tests parallelized cleanly across 16 agents, while one kernel-wide task made every agent collide on the same bug.
 * **Containment (G, cut the chain at run time).** These are the Draft-Commit mechanisms [03](https://cj9208.github.io/blog/ai_study/harness-engineering/beyond-the-echo-chamber-engineering-resilient-llm-agent-harnesses/) owns: a seam gate verifies each stage before the next consumes its output; once a bad step is located, the run rolls back to the last green checkpoint — and, where a step has already produced external side effects, applies a compensating action — rather than rerunning from the failed step alone, which would leave those effects in place. Structurally this is the same lever as the two moves above, applied after the run starts rather than when the task is planned.
 
 ```mermaid
@@ -57,22 +57,22 @@ flowchart LR
         E1["EP 1"] --> E2["EP 2"] --> E3["..."] --> E50["EP 50"]
     end
 
-    subgraph Reduced ["Reduced: plan, fan out, gate at each seam"]
+    subgraph Reduced ["Reduced: plan, fan out, retry behind gates"]
         direction LR
         Plan["1. Planner: dependency map"] --> Fan["2. Isolated workers + atomic tools"]
         Fan --> Gate{"3. Seam gate / rollback"}
     end
 ```
 
-The illustration shows how the arithmetic changes. The 50 serial endpoints become 50 isolated subtasks that can be tested independently and re-run until each passes, so the chain collapses to a short plan–fan-out–gate backbone; with $r = 0.95$, reliability moves from $0.95^{50}$ toward $0.95^3$, and run-time containment cuts it further when a bad step appears.
+The illustration shows how the arithmetic changes. The 50 serial endpoints become 50 short, isolated subtasks that can be tested and retried independently, so the chain collapses to a short plan–fan-out–gate backbone; the 50-step product is no longer paid in one pass, and residual risk sits at the gates and the integration seams.
 
 ## 3. What Long Horizon Changes in the Rest of the Stack
 
 The three remaining layers do not reshape the chain. They address what happens after $H$ is lowered: long runs lose state across interruptions (C), bury the step that broke $r$ (O), and hide a decaying $r$ behind a single pass rate (V).
 
-**Context management (C): durability is the precondition.** Context management techniques — strict-JSON plans, concise progress logs, reset-and-rehydrate loops — are routine at short horizon. At long horizon durability becomes a precondition: crashes, approval pauses, and shift changes discard the window outright, so external truth must survive what the window cannot — durability matters more than cleanliness.
+**Context management (C): durability is the precondition.** Context management techniques — structured plans, concise progress logs, reset-and-rehydrate loops — are routine at short horizon. At long horizon durability becomes a precondition: crashes, approval pauses, and shift changes discard the window outright, so external truth must survive what the window cannot — durability matters more than cleanliness. Both Anthropic's long-running harness (`feature_list.json`, progress log, `init.sh`, git) and OpenAI's agent-first repository (versioned execution plans with progress and decision logs) make this concrete: the artifact, not the window, is the system of record.
 
-**Observability (O): step-level attribution is the prerequisite.** In a short run the failing step is still in the recent trace; but in a long run, it is buried thousands of decisions back, and only step-level attribution — the trace and decision-path graph — pins it. At long horizon attribution becomes the prerequisite for every other fix: without it you cannot tell whether a change to horizon reduction, context, or verification helped or merely moved the failure. It ships no user-facing feature, which is why it gets deferred — and why deferring it silently caps every other layer.
+**Observability (O): step-level attribution is the prerequisite.** In a short run the failing step is still in the recent trace; but in a long run, it is buried thousands of decisions back, and only step-level attribution — the trace and decision-path graph — pins it. At long horizon attribution becomes the prerequisite for every other fix: without it you cannot tell whether a change to horizon reduction, context, or verification helped or merely moved the failure. The surface must also be machine-readable: OpenAI's agent-first setup, for example, gives Codex its own per-worktree logs, metrics, and traces so it can diagnose changes without a human relaying them. It ships no user-facing feature, which is why it gets deferred — and why deferring it silently caps every other layer.
 
 ```mermaid
 graph LR
@@ -82,7 +82,7 @@ graph LR
     Fix --> Trace
 ```
 
-**Verification (V): measure whether $r$ decays.** The comparison layer [06](https://cj9208.github.io/blog/ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails/) covers how to judge a run; long horizon changes what must be measured. A single pass rate conflates a task that is merely longer with an agent that is wearing down; what matters is the per-step conditional success probability and whether it decays as the run progresses. Under a constant per-step rate the curve is fixed by $r^H$, so a decay is the signature of degradation — the one signal that separates a longer task from a decaying agent.
+**Verification (V): measure whether $r$ decays.** The comparison layer [06](https://cj9208.github.io/blog/ai_study/harness-engineering/the-comparator-trap-why-high-stakes-ai-fails/) covers how to judge a run; long horizon changes what must be measured. A single pass rate conflates a task that is merely longer with an agent that is wearing down; what matters is the per-step conditional success probability and whether it decays as the run progresses. Under a constant per-step rate the curve is fixed by $r^H$ (consecutive pass rates give the conditional rate directly: $r_{H+1} = P_{H+1}/P_H$), so a decay is a signal of degradation — one that separates a longer task from a decaying agent.
 
 ## 4. Synthesis: One Law, Two Levers, One Signal
 
@@ -110,7 +110,7 @@ A checklist distilled from the above:
 2. **Contain failures at run time.** Verify at each seam before downstream consumes the output; roll back to the last green checkpoint, and compensate for side effects that cannot be undone.
 3. **Make state durable.** Keep plans in strict JSON, progress in a concise log, and payloads on disk; rebuild fresh sessions from external truth instead of trusting the context window.
 4. **Attribute failures to a step.** Maintain a trace that feeds a decision-path graph with step-level credit assignment; without it, fixes cannot be shown to work rather than move the failure.
-5. **Measure conditional success, not a pass rate.** Track the per-step conditional success probability and watch whether it decays across the trajectory; a single pass rate hides exactly that drop.
+5. **Measure conditional success probability, not just a pass rate.** Track the per-step conditional success probability and watch whether it decays across the trajectory; a single pass rate hides exactly that drop.
 
 ## Appendix B: Cross-Harness Comparison
 
@@ -118,17 +118,20 @@ The systems below place their emphasis differently, but the shape of the solutio
 
 | Harness / System | Durable state & memory | Loop / session strategy | Context & tool control | Verification |
 | :--- | :--- | :--- | :--- | :--- |
-| **Anthropic reference harness** (Claude Agent SDK) | `feature_list.json`, progress log, `init.sh`, git | Initializer once, incremental worker in fresh sessions, one feature per shift | Server-side compaction + `cache_control` breakpoints | Separate evaluator/judge plus unit and browser tests |
-| **Ralph Wiggum loop** | Progress log, JSON task list, git | External shell loop spawning a fresh context per task | Minimal startup ritual; context reset as garbage collection | Hard local backpressure (typecheck, tests, browser) + iteration guard |
-| **Manus** | Filesystem offloading, evolving `todo.md` | Long single or multi-agent run in a cloud sandbox | Immutable prefixes, logit masking, never dropping tool schemas mid-run | Environment execution feedback, planner/executor separation |
-| **LangChain Deep Agents** | Disk and sandbox files plus external memory | Parent orchestrator with isolated subagents | Filesystem offloading, subagent context isolation, compaction | Subagent summary contracts and validator middleware |
-| **Grok Bot** (`pstack`) | Persistent Linux VM and Chrome session (cloud-synced) plus workplace context | Event-driven or scheduled bots with coding-agent handoffs | Opt-in skills under the ~100 ceiling, task restatement | "Corrections as Code", secondary review agent, blind evals |
+| **Anthropic initializer/worker** (Claude Agent SDK) | `feature_list.json`, progress log, `init.sh`, git | Initializer once, incremental worker in fresh sessions, one feature per shift | Reset with structured handoff; feature JSON blocks premature "done" | Self-verify against feature list; unit and browser automation tests |
+| **Anthropic planner–generator–evaluator** (Claude Agent SDK) | Planner spec, sprint contracts, git | Planner once, generator in sprints (v1) or continuously (v2), independent evaluator | Automatic compaction (Opus 4.5+); negotiated "done" contracts | Separate evaluator with Playwright, hard-threshold criteria, bug reports |
+| **OpenAI Codex** (agent-first repository) | Repository as system of record: `docs/`, execution plans with progress/decision logs, git | Single runs up to ~6 hours; agent opens and merges PRs, agent-to-agent review | `AGENTS.md` as map (~100 lines), progressive disclosure, per-worktree app and local observability stack | Custom linters and structural tests, Chrome DevTools validation, doc-gardening and cleanup agents |
+| **Manus** | Filesystem as external memory, evolving `todo.md` | Long agent loop in a cloud VM sandbox | Append-only KV-cache-stable prefix, logit masking instead of removing tools, errors kept in context | Environment execution feedback; recitation keeps goals in recent attention |
+| **LangChain Deep Agents** | Virtual filesystem (disk, sandbox, or store) plus `AGENTS.md` memory | Parent orchestrator with isolated subagents | Filesystem offloading, subagent context isolation, summarization/compaction | Single-report subagent handoff; middleware for permissions and human interrupts |
 
-The differences are real but secondary. Anthropic and Ralph Wiggum concentrate on the shift-change loop. Manus focuses on append-only prefixes and logit masking. Deep Agents focuses on subagent isolation. Grok Bot focuses on runtime, identity, and ingress, which is a product trade-off rather than a harness technique.
+The differences are real but secondary. Anthropic's two harness generations concentrate on the shift-change loop and on separating generation from evaluation. OpenAI concentrates on turning the repository itself into durable, legible state with mechanical verification. Manus focuses on append-only prefixes, logit masking, and filesystem memory. Deep Agents focuses on subagent isolation.
 
 ## References
 
 * Anthropic — *Effective harnesses for long-running agents*: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
-* Anthropic — *Harness design for long-running application development*: https://www.anthropic.com/engineering/harness-design-for-long-running-application-development
+* Anthropic — *Harness design for long-running application development*: https://www.anthropic.com/research/harness-design-long-running-apps
+* Anthropic — *Building a C compiler with a team of parallel Claudes*: https://www.anthropic.com/research/building-c-compiler
+* Anthropic — *Effective context engineering for AI agents*: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+* OpenAI — *Harness engineering: leveraging Codex in an agent-first world*: https://openai.com/index/harness-engineering/
 * Manus — *Context Engineering for AI Agents: Lessons from Building Manus*: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
-* Geoffrey Huntley — *Ralph Wiggum Technique*: https://ghuntley.com/ralph/
+* LangChain — *Deep Agents overview*: https://docs.langchain.com/oss/python/deepagents/overview

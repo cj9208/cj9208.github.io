@@ -1,7 +1,7 @@
 # Blog 写作待办
 
 > 只记录**未完成**的草稿与写作计划；完成后直接从清单移除，日期留在 git commit / `notes/archive/`。
-> 当前 `content/` 下 `draft: true` 的 7 篇文章与本清单「草稿」一节一一对应。
+> 当前 `content/` 下 `draft: true` 的 6 篇文章与本清单「草稿」一节一一对应。
 
 ---
 
@@ -42,13 +42,6 @@
 - 相关：`notes/game-theory-series/05-卡5-谁定规则-大纲.md`、`附件-四条腿的桌子-v1开场备份.md`（均未入库）；**工作区有未提交改动**
 - 待办：
   - [ ] 发布轮同一 commit：翻 `draft: false`、`game_theory/_index.md` 加"已发布"、执行《破局》L63 修订
-
-### The r^H Law（harness-engineering 系列 07）
-- 位置：`content/blog/AI_study/harness-engineering/07-The-rH-Law-Why-Long-Horizon-Reliability-Is-a-Dependency-Chain-Problem.md`
-- 待办：
-  - [ ] 用户通读后翻 `draft: false`（`_index.md` 条目与 04 交叉链接已加）
-  - [ ] §1 的 r^H 表已按 p=0.9/0.95/0.99 重算；勿再用旧 `1.md` 的 0.42/0.33/0.24
-  - [ ] 旧 `1.md` 中无出处断言（Google 7 天持久化 / 99.999% / 97.3% / trace 3x 等）未采用；若要恢复须先补来源
 
 ### 晋升是验证，不是选拔：两种人才管理取向的成本账
 - 位置：`content/blog/systems_and_governance/corporate/晋升是验证不是选拔-两种人才管理取向的成本账.md`（slug `promotion-verification-vs-selection`）
