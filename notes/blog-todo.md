@@ -39,7 +39,7 @@
 ### harness-engineering 08：Memory 记忆系统（英文）
 - 位置：`content/blog/AI_study/harness-engineering/08-Memory-Is-Compression-Why-Agent-Memory-Is-Bounded-by-Its-Future-Relevance-Prior.md`
 - 标题：Memory Is Compression: Why Agent Memory Is Bounded by Its Future-Relevance Prior（slug `memory-is-compression-future-relevance-prior`）
-- 定位：方案 A，正文 1–4（第一性原理 / 七张力 / 六轴与家族）+ 开放问题 5；RecMem 例子放 Appendix A，标注为 illustration 而非 evidence；讲跨 run 的持久层，与 02/04/05 的上下文内布局、07 的任务内 durable state 区分；暂不纳入 n=1 删除实测与 Raw-RAG 反证
+- 定位：方案 A，正文 1–4（记忆回路与约束 / 七张力作为回路绑定点 / 六轴与家族 / 结论）+ Appendix A RecMem worked example + Appendix B cross-family checks；RecMem 例子标注为 illustration 而非 evidence；讲跨 run 的持久层，与 02/04/05 的上下文内布局、07 的任务内 durable state 区分；暂不纳入 n=1 删除实测与 Raw-RAG 反证
 - 参考笔记：`notes/reading/2026-12-10-memory-systems-first-principles-recmm-notes.md`、`notes/reading/2026-10-27-agent-memory-landscape-notes.md`、`notes/reading/2026-10-20-dream-rsi-replay-simulator-notes.md`
 - 待办：
   - [ ] 发布前通读、核对二手引用（Bemula / OWASP ASI06 / STALE / 有损记忆 / sleep-time / 2603.07670 等）并补一手确认；RecMem 与 Raw-RAG 已核
