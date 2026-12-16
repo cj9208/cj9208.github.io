@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-15T21:16:31+08:00",
+ "generated_at": "2026-12-16T08:34:49+08:00",
  "base_url": "https://cj9208.github.io/blog/",
- "source_fingerprint": "016436a73fba2807eb274f569f802d6da5f54ae9",
+ "source_fingerprint": "c58b93c16dd4d0c75b28aa61444eb8d8a7e21658",
  "count": 249,
  "articles": [
   {
@@ -481,7 +481,7 @@
    ]
   },
   {
-   "title": "我理解的中层技术负责人：三条能力主线",
+   "title": "我理解的中层技术负责人：从交付到结果的三条能力主线",
    "slug": "mid-level-tech-lead-capabilities",
    "url": "https://cj9208.github.io/blog/ai_era_engineering_careers/mid-level-tech-lead-capabilities/",
    "path": "ai_era_engineering_careers/mid-level-tech-lead-capabilities",
@@ -497,20 +497,20 @@
     "Staff Level"
    ],
    "date": "2026-12-08T19:41:24+08:00",
-   "lastmod": "2026-12-15T19:51:00+08:00",
-   "excerpt": "同一个问题，站在不同位置会问出两句话。需求来了，交付者问\"这单怎么实现、怎么按时闭环、怎么不出错\"；owner 问\"这件事该不该做、做完能不能持续\"。 我理解的中层技术负责人，分水岭就在这一问之差，而不在技能表。绝大多数 IT，包括不少高职级，长期被岗位训练成只回答第一类问题：需求从上游来，你负责正确实现、按时交付。这套\"接单交付\"的逻辑不是能力缺陷，是站位。它能把人焊在流水线上——单子一直有，你",
+   "lastmod": "2026-12-16T08:34:44+08:00",
+   "excerpt": "同一个问题，站在不同位置会问出不同的话。需求来了，只关注交付的人问\"这个需求怎么实现、怎么按时完成、怎么不出错\"；对结果负责的人会多问一层：\"这么做在约束下是否成立、完成后能否持续\"。 我理解的中层技术负责人，差别往往就在这里，不在技能表上。绝大多数 IT 从业者，包括不少高职级，长期被岗位训练成只回答第一类问题：需求从上游来，你负责正确实现、按时交付。接单本身没有问题：中层很多时候仍然接单，收到",
    "out_links": [
     "ai_era_engineering_careers/polya-problem-solving-technical-expert",
     "ai_era_engineering_careers/complete-architecture-vs-trial-and-error",
+    "ai_era_engineering_careers/distributed-symbiosis-tit-for-tat",
     "ai_era_engineering_careers/bug-fixer-to-tech-leader",
     "ai_era_engineering_careers/fde-consulting-playbook",
     "ai_era_engineering_careers/hardcore-worship-system-design",
     "ai_era_engineering_careers/staff-accountability-ai-era",
     "ai_era_engineering_careers/order-and-system-evolution",
-    "ai_era_engineering_careers/distributed-symbiosis-tit-for-tat",
-    "ai_era_engineering_careers",
     "systems_and_governance/48-hour-workweek-paradox",
     "ai_era_engineering_careers/disenchantment-tech-management",
+    "ai_era_engineering_careers",
     "ai_era_engineering_careers/dunning-kruger-ticket-driven",
     "systems_and_governance/corporate/why-non-tech-giant-it-fails",
     "ai_era_engineering_careers/two-overrated-engineering-maxims"
@@ -1181,7 +1181,7 @@
     "AI Agents"
    ],
    "date": "2026-12-15T19:47:26+08:00",
-   "lastmod": "2026-12-15T20:03:17+08:00",
+   "lastmod": "2026-12-15T22:42:18+08:00",
    "excerpt": "Agent memory is not a storage problem. Under a bounded decision-time capacity, every memory system is a lossy compressor of an unbounded past, and its ceiling is set by the quality of its future-relev",
    "out_links": [
     "ai_study/harness-engineering",
